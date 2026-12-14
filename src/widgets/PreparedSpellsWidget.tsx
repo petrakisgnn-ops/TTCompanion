@@ -1,154 +1,66 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { db } from '../data/db';
 import type { StoredSpell } from '../data/db';
-import { refKey } from '../domain/reference/types';
-import { useCharacterStore } from '../stores/characterStore';
+import { refKey, type RefId } from '../domain/reference/types';
 import { registerWidget } from './registry';
 import type { WidgetProps } from './registry';
 
-const SCHOOL_SHORT: Record<string, string> = {
-  A: 'Abj', C: 'Con', D: 'Div', E: 'Enc',
-  V: 'Evo', I: 'Ill', N: 'Nec', T: 'Tra',
-};
+const SCHOOL_SHORT: Record<string, string> = { A: 'Abj', C: 'Con', D: 'Div', E: 'Enc', V: 'Evo', I: 'Ill', N: 'Nec', T: 'Tra' };
 
-const LEVEL_LABEL = ['Cantrip', '1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th', '9th'];
-
-function PreparedSpellsWidget({ character }: WidgetProps) {
+/**
+ * What this character can cast today: cantrips and known spells, prepared spells, and spells
+ * granted by species / feats / subclass (always prepared). Choosing them happens on the
+ * character sheet's Spells tab; here you can unprepare one or open its description.
+ */
+function PreparedSpellsWidget({ ch }: WidgetProps) {
   const navigate = useNavigate();
-  const { addPreparedSpell, removePreparedSpell } = useCharacterStore();
-  const [resolvedSpells, setResolvedSpells] = useState<StoredSpell[]>([]);
-  const [knownSpells, setKnownSpells] = useState<StoredSpell[]>([]);
-  const [searchQuery, setSearchQuery] = useState('');
-  const [showSearch, setShowSearch] = useState(false);
+  // Lookup result tagged with the list it was computed for, so a stale result is never shown.
+  const [lookup, setLookup] = useState<{ key: string; spells: Map<string, StoredSpell> }>({ key: '', spells: new Map() });
+  const prepared = ch.record.play.preparedSpells;
+  const rows = useMemo(() => {
+    const out = new Map<string, { ref: RefId; tag?: string; removable: boolean }>();
+    for (const s of ch.record.learnedSpells) out.set(refKey(s), { ref: s, removable: false });
+    for (const s of prepared) out.set(refKey(s), { ref: s, removable: true });
+    for (const g of ch.sheet.spells) if (g.mode !== 'expanded') out.set(refKey(g.spell), { ref: g.spell, tag: g.source.label, removable: false });
+    return [...out.values()];
+  }, [ch.record.learnedSpells, prepared, ch.sheet.spells]);
+  const key = rows.map(r => refKey(r.ref)).sort().join(',');
+  const resolved = lookup.key === key ? lookup.spells : new Map<string, StoredSpell>();
 
-  // Resolve prepared spell RefIds → full spell data
   useEffect(() => {
-    if (character.preparedSpells.length === 0) { setResolvedSpells([]); return; }
-    const keys = character.preparedSpells.map(refKey);
-    db.spells.bulkGet(keys).then(spells =>
-      setResolvedSpells(spells.filter((s): s is StoredSpell => s !== undefined)),
-    );
-  }, [character.preparedSpells]);
+    if (!rows.length) return;
+    let cancelled = false;
+    void db.spells.bulkGet(rows.map(r => refKey(r.ref))).then(list => {
+      if (!cancelled) setLookup({ key, spells: new Map(list.filter((s): s is StoredSpell => !!s).map(s => [s._key, s])) });
+    });
+    return () => { cancelled = true; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `key` captures the rows' contents
+  }, [key]);
 
-  // Resolve known spell RefIds → available pool for preparation. Granted spells
-  // (e.g. an innate feat cantrip) aren't "prepared" in the traditional sense — they're
-  // castable on their own regardless of prep — so only normally-learned ones apply here.
-  useEffect(() => {
-    const normalRefs = character.knownSpells.filter(s => !s.grantedBy);
-    if (normalRefs.length === 0) { setKnownSpells([]); return; }
-    const keys = normalRefs.map(refKey);
-    db.spells.bulkGet(keys).then(spells =>
-      setKnownSpells(spells.filter((s): s is StoredSpell => s !== undefined)),
-    );
-  }, [character.knownSpells]);
-
-  // Filter known spells: not yet prepared, matching query
-  const preparedKeys = new Set(character.preparedSpells.map(refKey));
-  const searchResults = knownSpells.filter(s =>
-    !preparedKeys.has(s._key) &&
-    (searchQuery.trim() === '' || s.name.toLowerCase().includes(searchQuery.toLowerCase())),
-  );
-
-  // Sort prepared spells: cantrips first, then ascending level
-  const sorted = [...resolvedSpells].sort((a, b) => a.level - b.level || a.name.localeCompare(b.name));
+  const sorted = rows
+    .map(r => ({ ...r, spell: resolved.get(refKey(r.ref)) }))
+    .sort((a, b) => (a.spell?.level ?? 0) - (b.spell?.level ?? 0) || a.ref.name.localeCompare(b.ref.name));
+  const unprepare = (ref: RefId) => ch.act.play(p => ({ ...p, preparedSpells: p.preparedSpells.filter(s => refKey(s) !== refKey(ref)) }));
 
   return (
     <div className="p-3 space-y-2">
-      {/* Header */}
       <div className="flex items-center justify-between">
         <p className="text-xs font-semibold text-[var(--color-text-3)] uppercase tracking-wide">
-          Prepared Spells
-          {sorted.length > 0 && (
-            <span className="ml-1.5 text-[var(--color-faint)] normal-case font-normal">
-              ({sorted.length})
-            </span>
-          )}
+          Spells {sorted.length > 0 && <span className="ml-1.5 text-[var(--color-faint)] normal-case font-normal">({sorted.length})</span>}
         </p>
-        {knownSpells.length > 0 && (
-          <button
-            onClick={() => { setShowSearch(v => !v); setSearchQuery(''); }}
-            className="text-xs text-amber-500 hover:text-amber-400 font-semibold"
-          >
-            {showSearch ? 'Done' : '+ Add'}
-          </button>
-        )}
+        <button onClick={() => void navigate(`/characters/${ch.id}`)} className="text-xs text-amber-500 hover:text-amber-400 font-semibold">Manage</button>
       </div>
-
-      {/* Inline spell search */}
-      {showSearch && (
-        <div>
-          <input
-            type="search"
-            autoFocus
-            placeholder="Search spells…"
-            value={searchQuery}
-            onChange={e => setSearchQuery(e.target.value)}
-            className="w-full bg-[var(--color-raised)] rounded-lg px-3 py-1.5 text-sm outline-none focus:ring-1 focus:ring-amber-500 placeholder:text-[var(--color-faint)]"
-          />
-          {searchResults.length > 0 && (
-            <div className="mt-1 bg-[var(--color-raised)] rounded-xl overflow-hidden divide-y divide-[var(--color-border)]">
-              {searchResults.map(spell => (
-                <button
-                  key={spell._key}
-                  onClick={() => {
-                    addPreparedSpell(character.id, { name: spell.name, source: spell.source });
-                    setSearchQuery('');
-                  }}
-                  className="w-full flex items-center justify-between px-3 py-2 text-left hover:bg-white/5"
-                >
-                  <span className="text-sm">{spell.name}</span>
-                  <span className="text-xs text-[var(--color-muted)] ml-2 shrink-0">
-                    {LEVEL_LABEL[spell.level]} · {SCHOOL_SHORT[spell.school] ?? spell.school}
-                  </span>
-                </button>
-              ))}
-            </div>
-          )}
-          {searchQuery.trim() && searchResults.length === 0 && (
-            <p className="text-xs text-[var(--color-faint)] mt-1 text-center">No spells found</p>
-          )}
-        </div>
-      )}
-
-      {/* Prepared list */}
-      {sorted.length === 0 && !showSearch && (
-        <p className="text-xs text-[var(--color-faint)] py-2 text-center">
-          {knownSpells.length === 0
-            ? 'Add spells to your Known Spells list first.'
-            : 'No spells prepared. Tap + Add to start.'}
-        </p>
-      )}
-
+      {!sorted.length && <p className="text-xs text-[var(--color-faint)] py-2 text-center">No spells yet — pick them on the character sheet's Spells tab.</p>}
       <div className="space-y-0.5">
-        {sorted.map(spell => (
-          <div key={spell._key} className="flex items-center gap-2 group">
-            {/* Level badge */}
-            <span className="text-xs font-bold text-amber-500 w-5 text-center shrink-0">
-              {spell.level === 0 ? 'C' : spell.level}
-            </span>
-
-            {/* Tap name → detail page */}
-            <button
-              onClick={() => navigate(`/spells/${encodeURIComponent(spell._key)}`)}
-              className="flex-1 text-left text-sm text-[var(--color-text)] hover:text-amber-300 transition-colors min-w-0 truncate"
-            >
-              {spell.name}
+        {sorted.map(({ ref, spell, tag, removable }) => (
+          <div key={refKey(ref)} className="flex items-center gap-2">
+            <span className="text-xs font-bold text-amber-500 w-5 text-center shrink-0">{spell ? (spell.level === 0 ? 'C' : spell.level) : '?'}</span>
+            <button onClick={() => void navigate(`/spells/${encodeURIComponent(refKey(ref))}`)} className="flex-1 text-left text-sm text-[var(--color-text)] hover:text-amber-300 transition-colors min-w-0 truncate capitalize">
+              {spell?.name ?? ref.name}
             </button>
-
-            {/* School */}
-            <span className="text-xs text-[var(--color-faint)] shrink-0">
-              {SCHOOL_SHORT[spell.school] ?? spell.school}
-            </span>
-
-            {/* Remove */}
-            <button
-              onClick={() => removePreparedSpell(character.id, { name: spell.name, source: spell.source })}
-              className="text-[var(--color-faint)] hover:text-red-400 transition-colors text-xs shrink-0 opacity-0 group-hover:opacity-100"
-              aria-label="Remove"
-            >
-              ✕
-            </button>
+            <span className="text-xs text-[var(--color-faint)] shrink-0 truncate max-w-[40%]">{tag ?? (spell ? SCHOOL_SHORT[spell.school] ?? spell.school : '')}</span>
+            {removable && <button onClick={() => unprepare(ref)} className="text-[var(--color-faint)] hover:text-red-400 text-xs shrink-0 w-6 h-6" aria-label={`Unprepare ${ref.name}`}>✕</button>}
           </div>
         ))}
       </div>
@@ -156,11 +68,4 @@ function PreparedSpellsWidget({ character }: WidgetProps) {
   );
 }
 
-registerWidget({
-  typeId: 'prepared-spells',
-  label: 'Prepared Spells',
-  icon: 'menu_book',
-  defaultConfig: {},
-  defaultSpan: 2,
-  component: PreparedSpellsWidget,
-});
+registerWidget({ typeId: 'prepared-spells', label: 'Spells', icon: 'menu_book', defaultConfig: {}, defaultSpan: 2, component: PreparedSpellsWidget });

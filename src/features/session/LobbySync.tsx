@@ -1,7 +1,6 @@
 import { useEffect, useRef } from 'react';
-import { useCharacterStore } from '../../stores/characterStore';
 import { useSessionStore } from '../../stores/sessionStore';
-import { snapshotOf } from '../../domain/session/snapshot';
+import { useLobbyCharacter } from './useLobbyCharacter';
 
 /**
  * Renders nothing. While this device is a joined player, it mirrors the active character's snapshot
@@ -13,9 +12,7 @@ export function LobbySync() {
   const role = useSessionStore(s => s.role);
   const code = useSessionStore(s => s.code);
   const syncCharacter = useSessionStore(s => s.syncCharacter);
-  const characters = useCharacterStore(s => s.characters);
-  const activeId = useCharacterStore(s => s.activeId);
-  const active = characters.find(c => c.id === activeId) ?? characters[0];
+  const active = useLobbyCharacter();
 
   const lastSent = useRef('');
 
@@ -24,7 +21,7 @@ export function LobbySync() {
 
   useEffect(() => {
     if (role !== 'player' || !code || !active) return;
-    const snap = snapshotOf(active);
+    const snap = active.snapshot;
     const key = JSON.stringify(snap);
     if (key === lastSent.current) return;
     lastSent.current = key;

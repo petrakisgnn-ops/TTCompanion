@@ -1,17 +1,17 @@
 ﻿import { getAllWidgets } from '../../widgets/registry';
-import type { Character } from '../../domain/character/types';
+import type { ActiveCharacter } from '../character/engine/useActiveCharacter';
 import type { WidgetInstance } from '../../domain/widgets/types';
 import type { ResourceTrackerConfig } from '../../widgets/ResourceTrackerWidget';
 
 interface AddWidgetSheetProps {
-  character: Character;
+  ch: ActiveCharacter;
   existingWidgets: WidgetInstance[];
   onAdd: (instance: WidgetInstance) => void;
   onClose: () => void;
 }
 
 export function AddWidgetSheet({
-  character,
+  ch,
   existingWidgets,
   onAdd,
   onClose,
@@ -32,7 +32,7 @@ export function AddWidgetSheet({
       const usedIds = existingWidgets
         .filter(w => w.type === 'resource-tracker')
         .map(w => (w.config as ResourceTrackerConfig).resourceId);
-      const available = character.resources.find(r => !usedIds.includes(r.id));
+      const available = ch.view.resources.find(r => !usedIds.includes(r.id));
       if (!available) return null;
       config = { resourceId: available.id } satisfies ResourceTrackerConfig;
     }
@@ -46,7 +46,7 @@ export function AddWidgetSheet({
     };
   };
 
-  const availableResourceCount = character.resources.filter(r => {
+  const availableResourceCount = ch.view.resources.filter(r => {
     const used = existingWidgets
       .filter(w => w.type === 'resource-tracker')
       .map(w => (w.config as ResourceTrackerConfig).resourceId);

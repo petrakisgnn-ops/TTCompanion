@@ -1,6 +1,7 @@
 import Dexie, { type Table } from 'dexie';
 import type { Spell, Monster, Item } from '../domain/reference/types';
 import type { Character } from '../domain/character/types';
+import type { CharacterRecord } from '../domain/character/record';
 import type { NpcDefinition, EncounterGroup, SessionNote } from '../domain/dm/types';
 
 // Stored records add a _key = "name|source" (lowercase) primary key
@@ -13,6 +14,8 @@ export class DndDb extends Dexie {
   monsters!: Table<StoredMonster>;
   items!: Table<StoredItem>;
   characters!: Table<Character>;
+  /** Schema-2 characters (rules engine: decisions + table state). See plan-rules-engine.md. */
+  characterRecords!: Table<CharacterRecord>;
   meta!: Table<{ key: string; value: unknown }>;
   npcs!: Table<NpcDefinition>;
   encounterGroups!: Table<EncounterGroup>;
@@ -32,6 +35,9 @@ export class DndDb extends Dexie {
       npcs:            'id, groupId',
       encounterGroups: 'id',
       sessionNotes:    'id, createdAt',
+    });
+    this.version(3).stores({
+      characterRecords: 'id, name',
     });
   }
 }

@@ -1,15 +1,13 @@
 import { useState } from 'react';
 import { useSessionStore } from '../../stores/sessionStore';
 import { useModeStore } from '../../stores/modeStore';
-import { useCharacterStore } from '../../stores/characterStore';
-import { snapshotOf } from '../../domain/session/snapshot';
+import { useLobbyCharacter } from './useLobbyCharacter';
 import { LOBBY_ENABLED } from '../../data/repositories/sessionBackend';
 
 export function SessionPage() {
   const { mode } = useModeStore();
   const { lobby, role, myUid, busy, error, createLobby, joinLobby, leave, close } = useSessionStore();
-  const { characters, activeId } = useCharacterStore();
-  const activeCharacter = characters.find(c => c.id === activeId) ?? characters[0];
+  const activeCharacter = useLobbyCharacter();
 
   const [dmName, setDmName] = useState('');
   const [joinCode, setJoinCode] = useState('');
@@ -120,7 +118,7 @@ export function SessionPage() {
             </p>
           )}
           <button
-            onClick={() => joinLobby(joinCode, playerName || activeCharacter?.name || '', activeCharacter ? snapshotOf(activeCharacter) : undefined)}
+            onClick={() => joinLobby(joinCode, playerName || activeCharacter?.name || '', activeCharacter?.snapshot)}
             disabled={busy || joinCode.length !== 5 || !LOBBY_ENABLED}
             style={primaryBtn(busy || joinCode.length !== 5 || !LOBBY_ENABLED)}
           >

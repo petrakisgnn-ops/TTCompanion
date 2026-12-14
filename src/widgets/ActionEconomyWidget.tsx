@@ -6,7 +6,7 @@ interface ActionState { action: boolean; bonus: boolean; reaction: boolean; }
 
 const DEFAULT: ActionState = { action: false, bonus: false, reaction: false };
 
-function ActionEconomyWidget({ }: WidgetProps) {
+function ActionEconomyWidget(_props: WidgetProps) {
   const [used, setUsed] = useState<ActionState>(DEFAULT);
 
   const toggle = (key: keyof ActionState) =>

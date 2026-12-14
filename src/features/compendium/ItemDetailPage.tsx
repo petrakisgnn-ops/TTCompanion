@@ -4,7 +4,7 @@ import { db } from '../../data/db';
 import type { StoredItem } from '../../data/db';
 import { renderEntries } from '../../rendering';
 import { resolveItemMasteries, type ItemMastery } from './itemMasteryCache';
-import { useCharacterStore } from '../../stores/characterStore';
+import { useCharacterRecordStore } from '../../stores/characterRecordStore';
 import { CUSTOM_ITEM_SOURCE } from '../../domain/character/customItems';
 import { resolveItems } from '../character/useResolvedItems';
 import type { Item } from '../../domain/reference/types';
@@ -54,7 +54,8 @@ export function ItemDetailPage() {
   const { key } = useParams<{ key: string }>();
   const navigate = useNavigate();
   const [item, setItem] = useState<StoredItem | Item | null>(null);
-  const characters = useCharacterStore(st => st.characters);
+  // Player-made items live on a character.
+  const characters = useCharacterRecordStore(st => st.records);
   const [notFound, setNotFound] = useState(false);
   const [masteries, setMasteries] = useState<ItemMastery[]>([]);
 

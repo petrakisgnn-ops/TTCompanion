@@ -1,14 +1,10 @@
-import type { Character } from '../character/types';
-import { effectiveMaxHp } from '../rules/hitPoints';
-import { classSummary } from '../character/format';
-import { abilityMod, characterAc, passiveScore, proficiencyBonus, totalLevel } from '../rules';
 import type { LobbyPlayer } from '../session/types';
 import type { DeployedInstance, Disposition, PcCombatMeta } from './types';
 
 /**
  * The one shape the combat tracker/roster UI is allowed to depend on — never on
- * Character or DeployedInstance directly. A PC row is a read-only projection; an
- * NPC row is DM-editable. Built via the two adapters below.
+ * a character record or DeployedInstance directly. A PC row is a read-only projection; an
+ * NPC row is DM-editable. Built by recordToCombatant (domain/character/projections) and the adapters below.
  */
 export interface CombatantView {
   id: string;
@@ -24,28 +20,6 @@ export interface CombatantView {
   editable: boolean;
   /** Snapshot dex mod, used only for the initiative tiebreak — not displayed. */
   dexMod: number;
-}
-
-export function pcToCombatant(character: Character, meta: PcCombatMeta | undefined): CombatantView {
-  const level = totalLevel(character.classes);
-  const pb = proficiencyBonus(level);
-  const wisMod = abilityMod(character.abilityScores.wis);
-  const proficient = character.proficiencies.skills.includes('Perception');
-
-  return {
-    id: character.id,
-    kind: 'pc',
-    name: character.name,
-    subtitle: `${character.race.name} · ${classSummary(character.classes)}`,
-    ac: characterAc(character),
-    hp: { current: character.hp.current, max: effectiveMaxHp(character.hp) },
-    passivePerception: passiveScore(wisMod, pb, proficient, character.proficiencies.expertise?.includes('Perception') ?? false),
-    conditions: character.conditions ?? [],
-    initiative: meta?.initiative ?? null,
-    disposition: null,
-    editable: false,
-    dexMod: abilityMod(character.abilityScores.dex),
-  };
 }
 
 export function npcToCombatant(instance: DeployedInstance): CombatantView {

@@ -1,58 +1,54 @@
-﻿import { useEffect, useState } from 'react';
-import { useCharacterStore } from '../stores/characterStore';
+import { useEffect, useMemo, useState } from 'react';
 import { registerWidget } from './registry';
 import type { WidgetProps } from './registry';
 import { db } from '../data/db';
-import { refKey } from '../domain/reference/types';
+import { refKey, type RefId } from '../domain/reference/types';
 import type { StoredSpell } from '../data/db';
 
-function ConcentrationWidget({ character }: WidgetProps) {
-  const { setConcentration } = useCharacterStore();
-  const [picking, setPicking] = useState(false);
-  const [concSpells, setConcSpells] = useState<StoredSpell[]>([]);
+/** Spells this character can cast: learned, prepared and granted (race / feat / subclass). */
+function castableRefs(ch: WidgetProps['ch']): RefId[] {
+  const all = [...ch.record.learnedSpells, ...ch.record.play.preparedSpells, ...ch.sheet.spells.map(s => s.spell)];
+  const seen = new Map<string, RefId>();
+  for (const r of all) seen.set(refKey(r), r);
+  return [...seen.values()];
+}
 
-  // Resolve known/prepared spells that have concentration. A spell can appear twice
-  // in knownSpells (a granted copy + a normal copy) — dedupe by key since concentration
-  // doesn't distinguish how a spell was learned.
-  const refs = character.knownSpells.length > 0 ? character.knownSpells : character.preparedSpells;
+function isConcentration(s: StoredSpell): boolean {
+  const duration = (s as unknown as { duration?: { concentration?: boolean }[] }).duration;
+  return Array.isArray(duration) && duration.some(d => d?.concentration);
+}
+
+function ConcentrationWidget({ ch }: WidgetProps) {
+  const [picking, setPicking] = useState(false);
+  // Lookup result tagged with the spell list it was computed for, so a stale result is never shown.
+  const [lookup, setLookup] = useState<{ key: string; spells: StoredSpell[] }>({ key: '', spells: [] });
+  const refs = useMemo(() => castableRefs(ch), [ch]);
+  const refsKey = refs.map(refKey).sort().join(',');
+  const concSpells = lookup.key === refsKey ? lookup.spells : [];
+  const current = ch.record.play.concentration;
+  const setConcentration = (spell: RefId | null) => ch.act.play(p => ({ ...p, concentration: spell }));
 
   useEffect(() => {
-    if (refs.length === 0) { setConcSpells([]); return; }
-    const keys = [...new Set(refs.map(refKey))];
-    db.spells.bulkGet(keys).then(results => {
-      const conc = results.filter((s): s is StoredSpell => {
-        if (!s) return false;
-        // concentration spells: components.c = true
-        const c = s as unknown as Record<string, unknown>;
-        const comps = c.components as Record<string, unknown> | undefined;
-        return !!(comps?.c) || !!(c.meta);
-      });
-      setConcSpells(conc);
+    if (!refs.length) return;
+    let cancelled = false;
+    void db.spells.bulkGet(refs.map(refKey)).then(results => {
+      if (!cancelled) setLookup({ key: refsKey, spells: results.filter((s): s is StoredSpell => !!s && isConcentration(s)) });
     });
-  }, [refs.length]);
+    return () => { cancelled = true; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- refsKey captures the list's contents
+  }, [refsKey]);
 
-  if (character.concentration) {
+  if (current) {
     return (
       <div style={{ padding: '11px 14px 13px', display: 'flex', alignItems: 'center', gap: 12 }}>
         <div style={{ flex: 1, minWidth: 0 }}>
-          <p style={{ fontSize: 10.5, fontWeight: 800, textTransform: 'uppercase', letterSpacing: '.06em', color: '#a78bfa', marginBottom: 3 }}>
-            Concentrating
-          </p>
-          <p style={{ fontSize: 14, fontWeight: 700, color: 'var(--color-text)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-            {character.concentration.name}
-          </p>
+          <p style={{ fontSize: 10.5, fontWeight: 800, textTransform: 'uppercase', letterSpacing: '.06em', color: '#a78bfa', marginBottom: 3 }}>Concentrating</p>
+          <p style={{ fontSize: 14, fontWeight: 700, color: 'var(--color-text)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', textTransform: 'capitalize' }}>{current.name}</p>
         </div>
-        <button
-          onClick={() => setConcentration(character.id, null)}
-          style={{
-            flexShrink: 0, padding: '8px 14px', borderRadius: 10,
-            background: 'rgba(224,85,107,.12)', border: '1px solid rgba(224,85,107,.3)',
-            color: '#e0556b', fontSize: 12.5, fontWeight: 700,
-            cursor: 'pointer', fontFamily: 'inherit',
-          }}
-        >
-          End
-        </button>
+        <button onClick={() => setConcentration(null)} style={{
+          flexShrink: 0, padding: '8px 14px', borderRadius: 10, background: 'rgba(224,85,107,.12)', border: '1px solid rgba(224,85,107,.3)',
+          color: '#e0556b', fontSize: 12.5, fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit',
+        }}>End</button>
       </div>
     );
   }
@@ -62,55 +58,30 @@ function ConcentrationWidget({ character }: WidgetProps) {
       {!picking ? (
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
           <p style={{ fontSize: 13, color: 'var(--color-faint)', fontStyle: 'italic' }}>Not concentrating.</p>
-          {concSpells.length > 0 && (
-            <button
-              onClick={() => setPicking(true)}
-              style={{
-                flexShrink: 0, display: 'flex', alignItems: 'center', gap: 5,
-                padding: '7px 12px', borderRadius: 10,
-                background: 'rgba(167,139,250,.12)', border: '1px solid rgba(167,139,250,.3)',
-                color: '#a78bfa', fontSize: 12, fontWeight: 700,
-                cursor: 'pointer', fontFamily: 'inherit',
-              }}
-            >
-              <span className="msym" style={{ fontSize: 15 }}>lens_blur</span>
-              Concentrate
+          {concSpells.length > 0 ? (
+            <button onClick={() => setPicking(true)} style={{
+              flexShrink: 0, display: 'flex', alignItems: 'center', gap: 5, padding: '7px 12px', borderRadius: 10,
+              background: 'rgba(167,139,250,.12)', border: '1px solid rgba(167,139,250,.3)', color: '#a78bfa', fontSize: 12, fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit',
+            }}>
+              <span className="msym" style={{ fontSize: 15 }}>lens_blur</span>Concentrate
             </button>
-          )}
-          {concSpells.length === 0 && refs.length === 0 && (
-            <span style={{ fontSize: 11, color: 'var(--color-disabled)' }}>No spells known</span>
-          )}
+          ) : refs.length === 0 && <span style={{ fontSize: 11, color: 'var(--color-disabled)' }}>No spells</span>}
         </div>
       ) : (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 7 }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-            <span style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '.05em', color: 'var(--color-muted)' }}>
-              Choose a spell
-            </span>
-            <button onClick={() => setPicking(false)} style={{ fontSize: 12, color: 'var(--color-faint)', background: 'none', border: 'none', cursor: 'pointer', fontFamily: 'inherit' }}>
-              Cancel
-            </button>
+            <span style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '.05em', color: 'var(--color-muted)' }}>Choose a spell</span>
+            <button onClick={() => setPicking(false)} style={{ fontSize: 12, color: 'var(--color-faint)', background: 'none', border: 'none', cursor: 'pointer', fontFamily: 'inherit' }}>Cancel</button>
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 5, maxHeight: 180, overflowY: 'auto' }}>
             {concSpells.map(spell => (
-              <button
-                key={spell._key}
-                onClick={() => {
-                  setConcentration(character.id, { name: spell.name, source: spell.source });
-                  setPicking(false);
-                }}
-                style={{
-                  display: 'flex', alignItems: 'center', gap: 8,
-                  padding: '9px 11px', borderRadius: 10, textAlign: 'left',
-                  background: 'var(--color-card-inner)', border: '1px solid var(--color-border)',
-                  cursor: 'pointer', fontFamily: 'inherit',
-                }}
-              >
+              <button key={spell._key} onClick={() => { setConcentration({ name: spell.name, source: spell.source }); setPicking(false); }} style={{
+                display: 'flex', alignItems: 'center', gap: 8, padding: '9px 11px', borderRadius: 10, textAlign: 'left',
+                background: 'var(--color-card-inner)', border: '1px solid var(--color-border)', cursor: 'pointer', fontFamily: 'inherit',
+              }}>
                 <span className="msym" style={{ fontSize: 16, color: '#a78bfa' }}>lens_blur</span>
                 <span style={{ fontSize: 13, fontWeight: 600, color: 'var(--color-text-2)', flex: 1 }}>{spell.name}</span>
-                <span style={{ fontSize: 11, color: 'var(--color-faint)' }}>
-                  {spell.level === 0 ? 'Cantrip' : `Lv ${spell.level}`}
-                </span>
+                <span style={{ fontSize: 11, color: 'var(--color-faint)' }}>{spell.level === 0 ? 'Cantrip' : `Lv ${spell.level}`}</span>
               </button>
             ))}
           </div>
@@ -120,11 +91,4 @@ function ConcentrationWidget({ character }: WidgetProps) {
   );
 }
 
-registerWidget({
-  typeId: 'concentration',
-  label: 'Concentration',
-  icon: 'lens_blur',
-  defaultConfig: {},
-  defaultSpan: 2,
-  component: ConcentrationWidget,
-});
+registerWidget({ typeId: 'concentration', label: 'Concentration', icon: 'lens_blur', defaultConfig: {}, defaultSpan: 2, component: ConcentrationWidget });

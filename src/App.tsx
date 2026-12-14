@@ -23,8 +23,9 @@ import { ConditionsPage }    from './features/compendium/ConditionsPage';
 
 // Characters
 import { CharacterListPage } from './features/character/CharacterListPage';
-import { CharacterWizard }   from './features/character/creation/CharacterWizard';
-import { CharacterSheetPage } from './features/character/sheet/CharacterSheetPage';
+import { CharacterWizardV2 } from './features/character/v2/CharacterWizardV2';
+import { CharacterSheetV2 }  from './features/character/v2/CharacterSheetV2';
+import { LegacyConversion }  from './features/character/engine/LegacyConversion';
 
 // Dashboard / Tools / Settings
 import { DashboardPage } from './features/dashboard/DashboardPage';
@@ -65,6 +66,9 @@ function AppRoutes() {
   if (!ready) return <LoadingScreen progress={progress} error={error} />;
 
   return (
+    <>
+    {/* One-time conversion of classic characters (idempotent; originals kept as a backup). */}
+    <LegacyConversion />
     <Routes>
       <Route element={<AppShell />}>
         <Route index element={<Navigate to="/dashboard" replace />} />
@@ -89,8 +93,8 @@ function AppRoutes() {
 
         {/* Characters */}
         <Route path="characters"       element={<CharacterListPage />} />
-        <Route path="characters/new"   element={<CharacterWizard />} />
-        <Route path="characters/:id"   element={<CharacterSheetPage />} />
+        <Route path="characters/new"   element={<CharacterWizardV2 />} />
+        <Route path="characters/:id"   element={<CharacterSheetV2 />} />
 
         {/* DM mode — NPCs / Settings */}
         <Route path="npcs"           element={<NpcsPage />} />
@@ -109,6 +113,7 @@ function AppRoutes() {
         <Route path="*" element={<Navigate to="/dashboard" replace />} />
       </Route>
     </Routes>
+    </>
   );
 }
 

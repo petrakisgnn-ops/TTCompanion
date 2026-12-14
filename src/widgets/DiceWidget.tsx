@@ -4,7 +4,7 @@ import type { WidgetProps } from './registry';
 
 const DICE = [4, 6, 8, 10, 12, 20] as const;
 
-function DiceWidget({ }: WidgetProps) {
+function DiceWidget(_props: WidgetProps) {
   const [die, setDie] = useState(20);
   const [result, setResult] = useState<number | null>(null);
 

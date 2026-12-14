@@ -7,8 +7,7 @@ import type { Disposition, NpcDefinition } from '../../domain/dm/types';
 import { UNASSIGNED_GROUP_ID } from '../../domain/dm/types';
 import { useNpcStore } from '../../stores/npcStore';
 import { useSceneStore } from '../../stores/sceneStore';
-import { useCharacterStore } from '../../stores/characterStore';
-import { totalLevel } from '../../domain/rules';
+import { useDerivedParty } from '../character/engine/useDerivedParty';
 import { computeDifficulty, DIFFICULTY_LABELS } from '../../domain/dm/xpBudget';
 import { Sheet } from '../../ui/Sheet';
 import { NameGeneratorButton } from './NameGeneratorButton';
@@ -45,14 +44,14 @@ interface AddNpcSheetProps {
 export function AddNpcSheet({ defaultGroupId, deployToScene, onClose, onCreated }: AddNpcSheetProps) {
   const { groups, loaded: npcLoaded, load: loadNpcs, createNpc } = useNpcStore();
   const { scene, deployNpcDefinitions } = useSceneStore();
-  const { characters, loaded: charsLoaded, load: loadChars } = useCharacterStore();
+  const party = useDerivedParty();
+  const partyLevels = party.map(m => m.sheet.level);
   const [tab, setTab] = useState<Tab>('compendium');
   const [groupId, setGroupId] = useState(defaultGroupId);
   const [disposition, setDisposition] = useState<Disposition>('hostile');
   const [count, setCount] = useState(1);
 
   useEffect(() => { if (!npcLoaded) loadNpcs(); }, [npcLoaded, loadNpcs]);
-  useEffect(() => { if (!charsLoaded) loadChars(); }, [charsLoaded, loadChars]);
 
   // ── Compendium path ──────────────────────────────────────────────────────
   const [query, setQuery] = useState('');
@@ -197,9 +196,9 @@ export function AddNpcSheet({ defaultGroupId, deployToScene, onClose, onCreated 
                 <label style={label}>Name</label>
                 <input value={compName} onChange={e => setCompName(e.target.value)} style={{ ...inputStyle, width: '100%' }} />
               </div>
-              {charsLoaded && characters.length > 0 && (() => {
+              {partyLevels.length > 0 && (() => {
                 const { budget, adjustedXp, difficultyIndex } = computeDifficulty(
-                  characters.map(c => totalLevel(c.classes)),
+                  partyLevels,
                   [{ cr: selected.cr, count }],
                 );
                 return (

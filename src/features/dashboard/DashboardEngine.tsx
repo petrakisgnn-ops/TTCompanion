@@ -17,7 +17,7 @@ import {
 import { CSS } from '@dnd-kit/utilities';
 import { getWidget } from '../../widgets/registry';
 import type { WidgetInstance } from '../../domain/widgets/types';
-import type { Character } from '../../domain/character/types';
+import type { ActiveCharacter } from '../character/engine/useActiveCharacter';
 
 /* ── Widget context menu ─────────────────────────────────────────────────── */
 
@@ -76,13 +76,13 @@ const menuItem: React.CSSProperties = {
 
 interface SortableWidgetProps {
   instance: WidgetInstance;
-  character: Character;
+  ch: ActiveCharacter;
   editMode: boolean;
   onRemove: (id: string) => void;
   onConfigure: (id: string) => void;
 }
 
-function SortableWidget({ instance, character, editMode, onRemove, onConfigure }: SortableWidgetProps) {
+function SortableWidget({ instance, ch, editMode, onRemove, onConfigure }: SortableWidgetProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const {
     attributes,
@@ -160,7 +160,7 @@ function SortableWidget({ instance, character, editMode, onRemove, onConfigure }
         </div>
 
         {/* Widget body */}
-        <WidgetComponent instance={instance} character={character} />
+        <WidgetComponent instance={instance} ch={ch} />
       </div>
 
       {/* Context menu */}
@@ -179,7 +179,7 @@ function SortableWidget({ instance, character, editMode, onRemove, onConfigure }
 
 interface DashboardEngineProps {
   instances: WidgetInstance[];
-  character: Character;
+  ch: ActiveCharacter;
   editMode: boolean;
   onReorder: (instances: WidgetInstance[]) => void;
   onRemove: (id: string) => void;
@@ -188,7 +188,7 @@ interface DashboardEngineProps {
 
 export function DashboardEngine({
   instances,
-  character,
+  ch,
   editMode,
   onReorder,
   onRemove,
@@ -229,7 +229,7 @@ export function DashboardEngine({
             <SortableWidget
               key={instance.id}
               instance={instance}
-              character={character}
+              ch={ch}
               editMode={editMode}
               onRemove={onRemove}
               onConfigure={onConfigure}

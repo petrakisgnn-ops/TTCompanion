@@ -2,7 +2,7 @@ import type { Lobby, PlayerSnapshot } from '../../domain/session/types';
 
 /**
  * The session-lobby backend, behind an interface so the Firebase implementation is a swap, not a
- * rewrite (same pattern as CharacterRepository). A mock in-memory impl backs local dev/UI work.
+ * rewrite (same pattern as CharacterRecordRepository). A mock in-memory impl backs local dev/UI work.
  */
 export interface LobbyRepository {
   /** This device's stable id (anonymous Firebase uid, or a mock id). */

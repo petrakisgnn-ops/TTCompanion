@@ -1,10 +1,14 @@
 import type { ComponentType } from 'react';
 import type { WidgetInstance } from '../domain/widgets/types';
-import type { Character } from '../domain/character/types';
+import type { ActiveCharacter } from '../features/character/engine/useActiveCharacter';
 
+/**
+ * A widget gets the active character as one object (record + derived sheet + table state +
+ * bound actions). Widgets never import a store or recompute rules — the engine did that.
+ */
 export interface WidgetProps {
   instance: WidgetInstance;
-  character: Character;
+  ch: ActiveCharacter;
 }
 
 export interface WidgetRegistration {

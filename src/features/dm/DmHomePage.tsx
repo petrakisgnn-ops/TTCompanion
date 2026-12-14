@@ -5,10 +5,12 @@ import {
 } from '@dnd-kit/core';
 import { SortableContext, useSortable, verticalListSortingStrategy, arrayMove } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
-import { useCharacterStore } from '../../stores/characterStore';
+import { useDerivedParty } from '../character/engine/useDerivedParty';
+import { recordToCombatant } from '../../domain/character/projections';
 import { useSceneStore } from '../../stores/sceneStore';
 import { useSessionStore } from '../../stores/sessionStore';
-import { pcToCombatant, npcToCombatant, lobbyPlayerToCombatant, sortByInitiative } from '../../domain/dm/combatant';
+import { useCharacterRecordStore } from '../../stores/characterRecordStore';
+import { npcToCombatant, lobbyPlayerToCombatant, sortByInitiative } from '../../domain/dm/combatant';
 import type { CombatantView } from '../../domain/dm/combatant';
 import { UNASSIGNED_GROUP_ID } from '../../domain/dm/types';
 import { CONDITIONS } from '../../domain/rules/conditions';
@@ -44,7 +46,8 @@ function SortableRosterRow({ view, ...rest }: { view: CombatantView } & RowProps
 
 export function DmHomePage() {
   const navigate = useNavigate();
-  const { characters, loaded: charsLoaded, load: loadChars } = useCharacterStore();
+  const party = useDerivedParty();
+  const charsLoaded = useCharacterRecordStore(s => s.loaded);
   const {
     scene, loaded: sceneLoaded, load: loadScene,
     clearScene, updateInstanceHp, toggleInstanceCondition,
@@ -56,7 +59,6 @@ export function DmHomePage() {
   const [showNotes, setShowNotes] = useState(false);
   const [conditionPickerFor, setConditionPickerFor] = useState<string | null>(null);
 
-  useEffect(() => { if (!charsLoaded) loadChars(); }, [charsLoaded, loadChars]);
   useEffect(() => { if (!sceneLoaded) loadScene(); }, [sceneLoaded, loadScene]);
 
   const { lobby, role } = useSessionStore();
@@ -67,8 +69,8 @@ export function DmHomePage() {
     () =>
       hostingLobby
         ? lobby!.players.map(p => lobbyPlayerToCombatant(p, scene.pcMeta[`lobby-${p.uid}`]))
-        : characters.map(c => pcToCombatant(c, scene.pcMeta[c.id])),
-    [hostingLobby, lobby, characters, scene.pcMeta],
+        : party.map(m => recordToCombatant(m.record, m.sheet, scene.pcMeta[m.record.id])),
+    [hostingLobby, lobby, party, scene.pcMeta],
   );
   const npcViews = useMemo(() => scene.deployed.map(npcToCombatant), [scene.deployed]);
   const allViews = [...pcViews, ...npcViews];
