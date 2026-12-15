@@ -8,6 +8,7 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "test": "vitest",
+    "test:truth": "vitest run src/test/truth",
     "lint": "eslint ."
   },
   "devDependencies": {

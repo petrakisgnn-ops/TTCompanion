@@ -376,3 +376,136 @@ Found along the way (pre-existing, not fixed): the build is served from `/TTComp
 - Still dead from before this work (left alone): `ReferenceRepository`/`DexieReferenceRepository`,
   `rules/backgroundRewards.ts`, `compendium/SpellDetail.tsx`. Later: drop the `characters` table in a
   future Dexie version once you're happy with the converted characters.
+
+## 9. Backlog (reported 2026-12-14, after F3)
+
+1. **Item bonuses beyond armor AC aren't applied.** Magic items that give AC, saving throws or
+   spell save DC / spell attack (e.g. Staff of Power: +2 AC, saves, spell attacks) don't show on the
+   sheet. Only armor/shield `bonusAc` and custom items' AC bonus feed the engine today
+   (`domain/character/deriveRecord.ts`). Fix: compile equipped (and attuned, where required) items'
+   `bonusAc`, `bonusSavingThrow`, `bonusSpellAttack`, `bonusSpellSaveDc` (+ ability-check ones) into
+   modifiers, so they show with their source in the AC/save/DC breakdowns. Needs targets for saves and
+   spell DC/attack in `ModifierTarget`, and attunement tracking on inventory items.
+2. **Links should open as a popup.** Clicking a reference link (spell, item, feat, condition…) should
+   show its details in a sheet/popup; closing it returns to the same page and scroll position,
+   instead of navigating away. Applies everywhere `rendering/entryRenderer` makes links.
+3. **Visible "remove character" button.** Deleting exists but is hidden at the bottom of the sheet's
+   Notes tab. Add a clear delete action (e.g. in the sheet header menu and/or on the Party card),
+   with a confirmation.
+4. **Custom max HP adjustment.** A button to raise or lower max HP for curses/blessings (e.g. −10
+   from a curse, +5 from a boon), with a note of why. The engine already supports an `hpMax`
+   modifier via the build's overrides; this needs UI on the HP panel showing the adjustment
+   separately from the computed max so it's easy to undo.
+5. **Wizard's Scholar gives no Expertise choice.** The 2024 Wizard's Scholar feature (level 2) should
+   ask for Expertise in one of Arcana, History, Investigation, Medicine, Nature or Religion (a skill
+   you're proficient in). Cause: the compiler only adds an expertise choice to features literally
+   named "Expertise" (`compileClasses.ts`); Scholar's grant is only in its text. Fix: a patch in
+   `classPatches.ts` with a 1-pick expertise choice limited to those skills. While there, sweep for
+   other features that grant expertise only in text (e.g. Ranger's Deft Explorer, Knowledge Domain's
+   Blessings of Knowledge, Skill Expert/Prodigy-style feats) and add a regression test per class.
+6. **Wizard needs a spellbook.** The app currently treats the Wizard like a Cleric or Druid: you can
+   prepare any wizard spell of a level you can cast, straight from the whole class list
+   (`ClassSpells.tsx`, prepared count from `preparedSpellsProgression`). Wizards should instead:
+   - have a **spellbook**: 6 level-1 spells at level 1, +2 free spells each wizard level (of a level
+     they can cast), recorded as build decisions so level-up asks for them;
+   - be able to **copy found spells** (scrolls, other spellbooks) into the book at any time, with the
+     cost noted (2014: 50 gp + 2 h per spell level; 2024: 50 gp + 2 h per level) — a play-time action,
+     not tied to levelling;
+   - **prepare only from the spellbook** (count from the class table in 2024, Int mod + level in 2014);
+   - keep cantrips as known spells as now; Ritual Adept: cast rituals from the book without preparing.
+   Likely shape: a `spellbook` option on the spellcasting effect (`mode: 'spellbook'`, spells gained
+   per level) driving a "Spellbook" list in the Spells tab, with "prepare" picking from it.
+
+### Backlog done (2026-12-15)
+1. **Item bonuses** — the compiler turns each magic item's data into effects (`compileItemEffects`,
+   `data/compile/items.ts`): non-armor AC, `save` (all saves), `spellAttack`, `spellSaveDc` (new
+   `ModifierTarget`s), fixed ability scores (belts, Amulet of Health), +N ability items that need
+   attunement (Ioun stones, max 20), resistances/immunities. Bracers of Defense only count without
+   armor/shield. The engine applies an equipped item's effects (origin `item`) — only while attuned
+   if it needs attunement; >3 attuned warns. Inventory rows show Attune/Attuned for such items;
+   custom items gained Saves / Spell attack / Spell DC bonuses. Breakdowns list the item.
+2. **Links open a popup** — `{@spell|item|creature|condition|feat|race|background|optfeature|skill|
+   sense|action|variantrule …}` open `ReferencePopup` over the current page (stacked: a link in a popup
+   opens on top; close returns to the one below, then the page). Spell/item buttons on the sheet and
+   widgets use it too. Spell/Item/Monster pages now share `SpellView`/`ItemView`/`MonsterView`.
+   Classes/subclasses/deities/tables stay plain text (no popup view yet).
+3. **Delete character** — trash button in the sheet header and on each Party card, with confirmation.
+4. **Max HP adjustment** — "Adjust max" on the HP panel: labelled ± entries stored as `hpMax` overrides,
+   listed in the HP breakdown, removable.
+5. **Prose-only expertise** — patches for Wizard Scholar, Ranger Deft Explorer (2024 + TCE Canny),
+   Knowledge Domain (2014 + FRHoF), Scout Survivalist, Purple Dragon Knight Royal Envoy, homebrew
+   Demon Hunter Deft Explorer — incl. the languages/tools those features also grant.
+6. **Wizard spellbook** — a "Spellbook" class feature with one choice per wizard level (6 first-level
+   spells, then 2 of a castable level; no repeats), grants with mode `spellbook`. Spells tab shows the
+   book and "Copy a spell" (50 gp + 2 h per level, optional payment from the purse; stored in
+   `learnedSpells`). Wizard prepares only from the book; the dashboard spell list hides unprepared
+   book spells.
+Checks: 28 test files / 280 tests; tsc, lint (changed files) and build clean; headless Chrome on a
+converted Wizard 5: delete (card + header), max HP −5 (32→27), Staff of Power attune (AC 12→14,
+saves +2), copy Shield → book → preparable, spell and rule-link popups close back to the sheet,
+Scholar + 10 spellbook choices listed, no console errors.
+Not done: ritual casting from the book isn't marked; "choose" ability items (Book of Vile Darkness)
+and Robe of the Archmagi's base AC aren't modelled.
+
+## 10. Acceptance tests against web-sourced truth (2026-12-15)
+`tools/truth-oracle/` builds 48 characters, one per 2024 Player's Handbook subclass, from rules read
+on D&D Beyond's class pages and the 2024 wiki (never the app's data): random level 3–20, species,
+background, ASIs, skill/expertise picks, armor, shield and up to four attunement items. It computes
+each expected sheet. `src/test/truth/` rebuilds them in the companion through level-up and the
+inventory and compares ~60 values each. Two oracle errors were found and fixed by rechecking sources
+(Sea druid's Shatter, order of "+2" vs "becomes 19" items). The app now refuses a 4th attunement and
+the engine ignores extras.
+
+Bugs found (all fixed — see below):
+- 2024 Paladin/Ranger features resolve to the homebrew Death Knight / Demon Hunter copies: 2014-style
+  feat choice, no Fighting Style (level 2), no Weapon Mastery.
+- Epic Boon (19) offers only boons — the 2024 rule allows any feat you qualify for (e.g. ASI).
+- Missing class features: Barbarian Fast Movement and Primal Knowledge, Ranger Roving, Monk
+  Disciplined Survivor, Paladin Aura of Protection, Champion's level-7 Fighting Style.
+- Jack of All Trades wrongly adds to Initiative in 2024.
+- Divine Order Thaumaturge / Primal Order Magician check bonuses missing.
+- Subclasses: College of Dance AC, College of Lore skills, Circle of the Land spells, Battle Master
+  dice + skill, Psi Warrior/Soulknife dice, Warrior of Mercy skills, Oath of Glory speed, Gloom Stalker
+  (initiative, darkvision, save, uses), Fey Wanderer (spells, skill, Cha bonus), Draconic Resilience.
+- Wood Elf speed 35; heavy armor Strength speed penalty; Robe of the Archmagi base AC.
+- Untracked limited uses: Innate Sorcery, species uses (Stonecunning, Giant Ancestry, Adrenaline Rush,
+  Relentless Endurance) and 13 subclass ones.
+
+### Bugs fixed (2026-12-15, same day)
+All 26 bugs above are fixed; all 48 truth characters match (the only entry left in `knownGaps.ts` is
+the Arcane Trickster cantrip count, which is a counting convention, not a bug).
+- Class features borrowed by another class file are now copied per class (`…@class:<ref>` ids); the
+  owning class keeps the plain id and its own choices. Patches apply to the copies too.
+  **Side effect:** a homebrew character (Death Knight, Demon Hunter…) loses its saved picks on the
+  borrowed features (ASI etc.) and is asked again.
+- Engine: `skill.<name>` modifier target, `notWearingHeavyArmor` condition, heavy armor Strength
+  requirement (-10 ft Speed), senses that extend an existing range (Umbral Sight).
+- Epic Boon (2024) also offers General/Origin (and Fighting Style) feats.
+- Patches for the class, subclass, species and item features listed above (`classPatches.ts`,
+  `patches.ts`, `items.ts`), and a test that every patch targets an existing feature.
+
+## 11. D&D: World of Warcraft as an official book (2026-12-15)
+
+The WoW sourcebook (source `WoW`) counts as official 2024 content, next to XPHB/XDMG/XMM
+(`SOURCES_2024`, `entryEdition`). It is hidden from 2014 characters.
+
+- **Shortcut classes.** Druid, Evoker, Mage, Monk, Paladin, Priest, Rogue, Warlock and Warrior are
+  WoW names for 2024 classes (`WOW_CLASS_BASES`: Mage → Wizard, Priest → Cleric, Evoker → Sorcerer,
+  Warrior → Fighter, the rest → same name). They are not separate classes: the creation wizard
+  offers them as shortcuts that pick the 2024 class, and the record keeps `wowClass` for display
+  ("Mage (Wizard 5)").
+- **Own classes.** Death Knight (Paladin), Demon Hunter and Hunter (Ranger) and Shaman (Barbarian)
+  stay their own classes. They `_copy` their 2024 base from another file, which is now resolved
+  (class and subclass copy pools across files), so they inherit hit die, proficiencies,
+  spellcasting and tables. `includeSubclassesFrom` offers the base class's subclasses too; a class's
+  own subclass beats an included one of the same name (the Hunter's own Beast Master).
+- **Subclasses.** WoW subclasses that copy another unchanged are pointers and are not listed twice.
+  Ones with content of their own are offered under the 2024 class (Draconic Sorcery from the
+  Evoker → Sorcerer, labelled "(D&D: World of Warcraft)" when names clash).
+- Tests: `data/compile/wow.realData.test.ts`.
+- Side effect: WoW characters made before this change pointed at the pointer classes; they may be
+  asked their choices again.
+- **TODO:** acceptance tests for WoW against web-sourced characters (as in §10): the four WoW
+  classes with their subclasses and the WoW subclasses under 2024 classes. Public sources are thin
+  (paid book); subclasses without an independent source should be marked untested, not checked
+  against our own data.

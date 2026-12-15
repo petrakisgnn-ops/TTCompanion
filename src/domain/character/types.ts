@@ -30,6 +30,8 @@ export interface InventoryItem {
   itemRef: RefId;
   quantity: number;
   equipped: boolean;
+  /** Attuned to it (magic items that require attunement only work while attuned). */
+  attuned?: boolean;
 }
 
 export interface Currency {

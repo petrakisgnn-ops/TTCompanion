@@ -1,8 +1,21 @@
 /** The rules edition a character or piece of content follows. `5e` = 2014 PHB, `5.5e` = 2024 PHB. */
 export type Edition = '5e' | '5.5e';
 
-/** Sources that belong to the 2024 (5.5e / One D&D) core rules. */
-const SOURCES_2024 = new Set(['XPHB', 'XDMG', 'XMM']);
+/**
+ * Sources built on the 2024 (5.5e) rules: the three core books, and official books written for
+ * them — D&D: World of Warcraft (WoW), whose classes are built on the 2024 Paladin, Ranger, etc.
+ */
+export const SOURCES_2024: ReadonlySet<string> = new Set(['XPHB', 'XDMG', 'XMM', 'WoW']);
+
+/**
+ * The edition a data entry follows: its own `edition` field ("one" = 2024, "classic" = 2014),
+ * else 2024 for entries from a 2024 book and 2014 for everything else.
+ */
+export function entryEdition(entry: { source?: unknown; edition?: unknown }): Edition {
+  if (entry.edition === 'one') return '5.5e';
+  if (entry.edition === 'classic') return '5e';
+  return typeof entry.source === 'string' && SOURCES_2024.has(entry.source) ? '5.5e' : '5e';
+}
 
 /**
  * Returns true if an entry should be shown for the given edition.

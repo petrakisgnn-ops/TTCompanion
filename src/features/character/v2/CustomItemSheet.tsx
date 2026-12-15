@@ -302,6 +302,11 @@ export function CustomItemSheet({ ch, item, initialName, onClose }: CustomItemSh
           )}
           <Stepper label="AC bonus" value={draft.acBonus} onChange={n => set('acBonus', n)} />
         </div>
+        <div className="grid grid-cols-2 gap-2">
+          <Stepper label="Saves" value={draft.saveBonus ?? 0} onChange={n => set('saveBonus', n)} />
+          <Stepper label="Spell attack" value={draft.spellAttackBonus ?? 0} onChange={n => set('spellAttackBonus', n)} />
+          <Stepper label="Spell DC" value={draft.spellDcBonus ?? 0} onChange={n => set('spellDcBonus', n)} />
+        </div>
 
         {/* Rarity / attunement / weight */}
         <div className="grid grid-cols-2 gap-2">

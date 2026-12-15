@@ -88,6 +88,7 @@ describe('golden characters, all-real data', () => {
     expect(sheet.skills.Athletics.bonus).toBe(6);
     expect(Object.fromEntries(sheet.resources.map(x => [x.id, [x.max, x.recharge, x.shortRestRegain ?? null]]))).toEqual({
       'second-wind': [3, 'longRest', 1], 'action-surge': [1, 'shortRest', null],
+      stonecunning: [3, 'longRest', null], // Dwarf: Proficiency Bonus uses
     });
     expect(sheet.weaponMasteryCount).toBe(4);
     const names = sheet.features.map(f => f.name);

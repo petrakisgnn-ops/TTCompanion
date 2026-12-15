@@ -37,6 +37,8 @@ export function CharacterWizardV2() {
   const [lineage, setLineage] = useState<RefId | null>(null);
   const [background, setBackground] = useState<RefId | null>(null);
   const [cls, setCls] = useState<RefId | null>(null);
+  /** Picked through a D&D: World of Warcraft shortcut ("Mage" → Wizard), shown on the sheet. */
+  const [wowClass, setWowClass] = useState<string | null>(null);
   const [decisions, setDecisions] = useState<Record<string, string[]>>({});
   const [saving, setSaving] = useState(false);
 
@@ -48,10 +50,10 @@ export function CharacterWizardV2() {
     if (!species || !background || !cls) return null;
     const r = newCharacterRecord({
       id: 'draft', name: name || 'Unnamed', edition, abilityBase: scores, species, lineage, background, firstClass: cls,
-      dashboard: { widgets: [] },
+      dashboard: { widgets: [] }, wowClass,
     });
     return { ...r, build: { ...r.build, decisions } };
-  }, [name, edition, scores, species, lineage, background, cls, decisions]);
+  }, [name, edition, scores, species, lineage, background, cls, decisions, wowClass]);
 
   const result = useMemo(() => (draft && compiled ? derive(toEngineBuild(draft), compiled.content) : null), [draft, compiled]);
 
@@ -71,7 +73,7 @@ export function CharacterWizardV2() {
   // Changing edition invalidates content picks.
   const pickEdition = (e: Edition) => {
     if (e === edition) return;
-    setEdition(e); setSpecies(null); setLineage(null); setBackground(null); setCls(null); setDecisions({});
+    setEdition(e); setSpecies(null); setLineage(null); setBackground(null); setCls(null); setWowClass(null); setDecisions({});
   };
 
   if (error) return <p className="p-4 text-[var(--color-bad)]">Couldn't load rules content: {error}</p>;
@@ -131,7 +133,26 @@ export function CharacterWizardV2() {
         {step === 'background' && catalog && <RefPicker items={catalog.backgrounds} value={background} onChange={setBackground} placeholder="Search backgrounds…" />}
 
         {step === 'class' && catalog && (
-          <RefPicker items={catalog.classes.map(c => c.ref)} value={cls} onChange={c => { setCls(c); setDecisions({}); }} placeholder="Search classes…" />
+          <>
+            <RefPicker items={catalog.classes.map(c => c.ref)} value={wowClass ? null : cls} onChange={c => { setCls(c); setWowClass(null); setDecisions({}); }} placeholder="Search classes…" />
+            {catalog.wowClasses.length > 0 && (
+              <section className="flex flex-col gap-1.5 mt-2">
+                <h2 className="text-[11px] font-extrabold uppercase tracking-wider text-[var(--color-muted)]">D&amp;D: World of Warcraft</h2>
+                <p className="text-xs text-[var(--color-faint)]">These are D&amp;D classes with a World of Warcraft specialization (pick it as the subclass at level 3).</p>
+                {catalog.wowClasses.map(w => {
+                  const on = wowClass === w.name;
+                  return (
+                    <button key={w.name} type="button" aria-pressed={on} onClick={() => { setCls(w.base); setWowClass(w.name); setDecisions({}); }}
+                      className={`min-h-[44px] rounded-xl px-3 py-2 text-left border ${on ? 'bg-[var(--color-gold)] text-[var(--color-gold-on)] border-transparent' : 'bg-[var(--color-raised)] text-[var(--color-text-2)] border-[var(--color-border)]'}`}>
+                      <span className="text-sm font-semibold">{w.name}</span>
+                      <span className="text-xs opacity-75"> → {w.base.name}</span>
+                      {w.specializations.length > 0 && <span className="block text-[11px] opacity-70">{w.specializations.join(', ')}</span>}
+                    </button>
+                  );
+                })}
+              </section>
+            )}
+          </>
         )}
 
         {step === 'choices' && compiled && result && (

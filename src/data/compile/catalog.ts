@@ -8,6 +8,8 @@ export interface Catalog {
   lineages: Map<string, RefId[]>;
   backgrounds: RefId[];
   classes: { ref: RefId; hitDie: number }[];
+  /** D&D: World of Warcraft classes built as a D&D class (2024 only): "Mage" → Wizard. */
+  wowClasses: { name: string; base: RefId; specializations: string[] }[];
 }
 
 const byName = (a: { name: string }, b: { name: string }) => a.name.localeCompare(b.name);
@@ -28,5 +30,6 @@ export function catalogFor(compiled: CompiledContent, edition: Edition): Catalog
     lineages,
     backgrounds: compiled.origins.catalog.filter(c => c.kind === 'background' && visible(c.ref, c.reprintedAs)).map(c => c.ref).sort(byName),
     classes: compiled.classes.classList.filter(c => visible(c.ref, c.reprintedAs)).map(c => ({ ref: c.ref, hitDie: c.hitDie })).sort((a, b) => byName(a.ref, b.ref)),
+    wowClasses: edition === '5.5e' ? [...compiled.classes.wowClasses].sort(byName) : [],
   };
 }

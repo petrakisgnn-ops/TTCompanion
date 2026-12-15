@@ -2,14 +2,14 @@
  * Content compiler: raw 5etools JSON → engine Features. The ONLY code that reads raw grant shapes.
  * Pure (no fetch / Dexie): callers pass parsed JSON in. See plan-rules-engine.md §4.
  */
-import { createInMemoryContent, type ContentIndex } from '../../domain/engine';
+import { createInMemoryContent, type ContentIndex, type Feature } from '../../domain/engine';
 import type { SpellSourcesJson } from '../../domain/rules/classSpellList';
 import type { Edition } from '../../domain/rules/edition';
 import type { ClassJson } from '../../domain/reference/classFeatures';
 import { compileClasses, type CompiledClasses } from './compileClasses';
 import { compileOrigins, type CompiledOrigins, type CompileReport } from './compileOrigins';
 import { CompileSink } from './entity';
-import { compileArmorIndex } from './items';
+import { compileArmorIndex, compileItemEffects } from './items';
 import type { Raw } from './piece';
 import { createSpellMatcher, type SpellSummary } from './spellIndex';
 
@@ -42,6 +42,8 @@ export interface CompiledContent {
   spellsMatching: ReturnType<typeof createSpellMatcher>;
   origins: CompiledOrigins;
   classes: CompiledClasses;
+  /** Every compiled feature (for tests and tooling; the engine reads them through `content`). */
+  features: Feature[];
   report: CompileReport;
 }
 
@@ -55,11 +57,12 @@ export function compileContent(raw: RawContent, edition: Edition): CompiledConte
     classes: classes.classes,
     features: sink.features,
     armor: compileArmorIndex(...raw.items),
+    items: compileItemEffects(...raw.items),
     featCategories: origins.featCategories,
     spellsMatching,
   });
   return {
-    content, spellsMatching, origins, classes,
+    content, spellsMatching, origins, classes, features: sink.features,
     report: { ...origins.report, unsupported: sink.unsupported, descriptionOnly: sink.descriptionOnly, patched: sink.patched },
   };
 }

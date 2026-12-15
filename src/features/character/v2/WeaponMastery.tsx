@@ -49,13 +49,15 @@ export function WeaponMastery({ ch }: { ch: ActiveCharacter }) {
         {rows.map(r => {
           const on = mastered.has(refKey(r.ref));
           return (
-            <button key={refKey(r.ref)} type="button" aria-pressed={on} disabled={!on && mastered.size >= limit} onClick={() => toggle(r.ref)}
-              className={`text-left rounded-xl px-3 py-2 border disabled:opacity-40 ${on ? 'border-[var(--color-border-accent)] bg-amber-500/10' : 'border-[var(--color-border)] bg-[var(--color-raised)]'}`}>
-              <p className="text-sm font-semibold text-[var(--color-text-2)]">
-                {on ? '◆ ' : ''}{r.ref.name}{r.mastery && <span className="text-amber-400"> — {r.mastery.name}</span>}
-              </p>
-              {on && r.mastery?.entries && <div className="text-xs text-[var(--color-text-3)] leading-relaxed mt-0.5">{renderEntries(r.mastery.entries)}</div>}
-            </button>
+            <div key={refKey(r.ref)} className={`rounded-xl border ${on ? 'border-[var(--color-border-accent)] bg-amber-500/10' : 'border-[var(--color-border)] bg-[var(--color-raised)]'}`}>
+              <button type="button" aria-pressed={on} disabled={!on && mastered.size >= limit} onClick={() => toggle(r.ref)}
+                className="w-full text-left px-3 py-2 disabled:opacity-40">
+                <span className="text-sm font-semibold text-[var(--color-text-2)]">
+                  {on ? '◆ ' : ''}{r.ref.name}{r.mastery && <span className="text-amber-400"> — {r.mastery.name}</span>}
+                </span>
+              </button>
+              {on && r.mastery?.entries && <div className="text-xs text-[var(--color-text-3)] leading-relaxed px-3 pb-2 -mt-1">{renderEntries(r.mastery.entries)}</div>}
+            </div>
           );
         })}
       </div>

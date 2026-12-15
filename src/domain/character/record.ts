@@ -48,6 +48,8 @@ export interface CharacterRecord {
   notes: string;
   dashboard: DashboardLayout;
   hiddenFeatures?: string[];
+  /** Built as a D&D: World of Warcraft class ("Mage" for a Wizard) — shown as "Mage (Wizard 5)". */
+  wowClass?: string | null;
   /** Set when this record was converted from an old character. */
   migratedFrom?: { id: string; at: string; notes: string[] };
 }
@@ -62,6 +64,6 @@ export const emptyPlayState = (hpCurrent = 0): PlayState => ({
 export function toEngineBuild(record: CharacterRecord): CharacterBuild {
   return {
     ...record.build,
-    equipment: record.inventory.map(i => ({ itemRef: i.itemRef, equipped: i.equipped })),
+    equipment: record.inventory.map(i => ({ itemRef: i.itemRef, equipped: i.equipped, ...(i.attuned ? { attuned: true } : {}) })),
   };
 }

@@ -12,10 +12,15 @@ import { useDerivedCharacter } from '../engine/useDerivedCharacter';
 import { useEngineContent } from '../engine/useEngineContent';
 import { ChoiceList } from './ChoiceList';
 import { ClassSpells } from './ClassSpells';
+import { classDisplay } from '../../../domain/rules/wowClasses';
+import { Spellbook } from './Spellbook';
 import { InventorySection } from './InventorySection';
 import { IdentitySection } from './IdentitySection';
 import { WeaponMastery } from './WeaponMastery';
+import { DeleteCharacterButton } from './DeleteCharacter';
+import { MaxHpAdjustments } from './MaxHpAdjustments';
 import { useActiveCharacter } from '../engine/useActiveCharacter';
+import { openReference } from '../../../stores/referencePopupStore';
 import { fmt } from './CharacterWizardV2';
 import { PageHeader, Pill, Section, SmallButton, StatBox } from './ui';
 
@@ -39,7 +44,7 @@ export function CharacterSheetV2({ id: idProp }: { id?: string }) {
   if (!record || !derived || !view || !compiled) return <p className="p-4 text-sm text-[var(--color-muted)]">Character not found.</p>;
 
   const s = derived.sheet;
-  const classLine = s.classes.map(c => `${c.ref.name} ${c.level}`).join(' / ');
+  const classLine = classDisplay(s.classes, record.wowClass);
   const open = derived.pending.length;
 
   return (
@@ -47,7 +52,10 @@ export function CharacterSheetV2({ id: idProp }: { id?: string }) {
       <PageHeader icon="shield_person" title={record.name}
         subtitle={`${record.build.lineage?.name ?? record.build.species.name} · ${classLine} · Lv ${s.level}`}
         onBack={() => void navigate('/characters')}
-        right={<SmallButton tone="gold" onClick={() => setLevelUp(true)}>Level</SmallButton>} />
+        right={<div className="flex items-center gap-1">
+          <DeleteCharacterButton record={record} onDeleted={() => void navigate('/characters')} />
+          <SmallButton tone="gold" onClick={() => setLevelUp(true)}>Level</SmallButton>
+        </div>} />
 
       <nav className="flex gap-1 overflow-x-auto px-3 py-2 border-b border-[var(--color-border)]">
         {([['stats', 'Stats'], ['choices', open ? `Choices (${open})` : 'Choices'], ['spells', 'Spells'], ['items', 'Items'], ['features', 'Features'], ['notes', 'Notes']] as [Tab, string][]).map(([t, label]) => (
@@ -85,7 +93,7 @@ export function CharacterSheetV2({ id: idProp }: { id?: string }) {
         {tab === 'notes' && (
           <>
             {ch && <Section title="Identity"><IdentitySection ch={ch} /></Section>}
-            <NotesTab record={record} onDeleted={() => void navigate('/characters')} />
+            <NotesTab record={record} />
           </>
         )}
       </main>
@@ -132,7 +140,7 @@ function StatsTab({ record, derived, view }: { record: CharacterRecord; derived:
               <p className="text-[10px] font-bold uppercase text-[var(--color-faint)]">{a}</p>
               <p className="font-mono text-xl font-bold text-[var(--color-text)]">{fmt(s.abilities[a].mod)}</p>
               <p className="text-xs text-[var(--color-muted)]">{s.abilities[a].value}</p>
-              <p className="text-[11px] mt-1 text-[var(--color-text-3)]">{LEVEL_MARK[s.saves[a].level]} save {fmt(s.saves[a].bonus)}</p>
+              <p className="text-[11px] mt-1 text-[var(--color-text-3)]" title={s.saves[a].sources.map(x => x.label).join(', ')}>{LEVEL_MARK[s.saves[a].level]} save {fmt(s.saves[a].bonus)}</p>
             </div>
           ))}
         </div>
@@ -202,7 +210,10 @@ function HpPanel({ record, derived, view }: { record: CharacterRecord; derived: 
   const act = (fn: (p: CharacterRecord['play']) => CharacterRecord['play']) => { void store.playAction(record.id, fn); setAmount(''); };
 
   return (
-    <Section title="Hit points" right={<span className="text-xs text-[var(--color-muted)]">Hit dice {view.hitDiceRemaining}/{view.hitDiceTotal}</span>}>
+    <Section title="Hit points" right={<div className="flex items-center gap-2">
+      <span className="text-xs text-[var(--color-muted)]">Hit dice {view.hitDiceRemaining}/{view.hitDiceTotal}</span>
+      <MaxHpAdjustments record={record} />
+    </div>}>
       <div className="flex items-end gap-3">
         <p className="font-mono text-4xl font-bold" style={{ color }}>{view.hpCurrent}</p>
         <p className="font-mono text-lg text-[var(--color-faint)] mb-1">/ {view.maxHp}</p>
@@ -245,11 +256,15 @@ function SpellsTab({ record, derived, view, compiled }: { record: CharacterRecor
         <Section key={refKey(sc.classRef)} title={`${sc.classRef.name} spellcasting`}>
           <div className="grid grid-cols-4 gap-1.5">
             <StatBox label="Ability" value={sc.ability.toUpperCase()} />
-            <StatBox label="Save DC" value={sc.saveDc} />
-            <StatBox label="Attack" value={fmt(sc.attackBonus)} />
+            <StatBox label="Save DC" value={sc.saveDc} hint={sc.saveDcSources?.map(x => `${x.label} ${fmt(x.amount ?? 0)}`).join(', ')} />
+            <StatBox label="Attack" value={fmt(sc.attackBonus)} hint={sc.attackSources?.map(x => `${x.label} ${fmt(x.amount ?? 0)}`).join(', ')} />
             <StatBox label={sc.prepared !== undefined ? 'Prepared' : 'Known'} value={sc.prepared ?? sc.known ?? '—'} hint={sc.cantrips ? `${sc.cantrips} cantrips` : undefined} />
           </div>
         </Section>
+      ))}
+      {s.spellcasting.filter(sc => sc.spellbook).map(sc => (
+        <Spellbook key={`book-${refKey(sc.classRef)}`} record={record} sheet={s} line={sc} compiled={compiled}
+          maxLevel={Math.max(1, s.spellSlots.reduce((m, n, i) => (n > 0 ? i + 1 : m), 0))} />
       ))}
       {s.spellcasting.map(sc => <ClassSpells key={`pick-${refKey(sc.classRef)}`} record={record} sheet={s} line={sc} compiled={compiled} />)}
 
@@ -279,12 +294,13 @@ function SpellsTab({ record, derived, view, compiled }: { record: CharacterRecor
         </Section>
       )}
 
-      {s.spells.length > 0 && (
+      {s.spells.some(sp => sp.mode !== 'spellbook') && (
         <Section title="Granted spells">
           <ul className="flex flex-col gap-1 text-sm">
-            {s.spells.map((sp, i) => (
+            {s.spells.filter(sp => sp.mode !== 'spellbook').map((sp, i) => (
               <li key={i} className="flex items-baseline gap-2">
-                <span className="flex-1 capitalize text-[var(--color-text-2)]">{sp.spell.name}</span>
+                <button type="button" onClick={() => openReference({ kind: 'spell', name: sp.spell.name, source: sp.spell.source })}
+                  className="flex-1 text-left capitalize text-[var(--color-text-2)] hover:text-amber-300">{sp.spell.name}</button>
                 <span className="text-[11px] text-[var(--color-faint)]">
                   {sp.mode === 'alwaysPrepared' ? 'always prepared' : sp.mode}{sp.uses ? ` · ${sp.uses}/${sp.recharge === 'shortRest' ? 'short' : 'long'} rest` : ''}{sp.ability ? ` · ${sp.ability.toUpperCase()}` : ''} · {sp.source.label}
                 </span>
@@ -322,26 +338,14 @@ function FeaturesTab({ derived }: { derived: DeriveResult }) {
 
 // ── Notes / danger zone ──────────────────────────────────────────────────────
 
-function NotesTab({ record, onDeleted }: { record: CharacterRecord; onDeleted: () => void }) {
+function NotesTab({ record }: { record: CharacterRecord }) {
   const store = useCharacterRecordStore.getState();
   const [text, setText] = useState(record.notes);
-  const [confirm, setConfirm] = useState(false);
   return (
-    <>
-      <Section title="Notes">
-        <textarea value={text} onChange={e => setText(e.target.value)} onBlur={() => void store.update(record.id, r => ({ ...r, notes: text }))}
-          rows={10} className="w-full rounded-xl bg-[var(--color-card-inner)] border border-[var(--color-border)] p-3 text-sm text-[var(--color-text)]" />
-      </Section>
-      <Section title="Delete">
-        {confirm ? (
-          <div className="flex gap-2 items-center text-sm">
-            <span className="text-[var(--color-muted)]">Delete {record.name}? This can't be undone.</span>
-            <SmallButton tone="bad" onClick={() => void store.remove(record.id).then(onDeleted)}>Delete</SmallButton>
-            <SmallButton onClick={() => setConfirm(false)}>Cancel</SmallButton>
-          </div>
-        ) : <SmallButton tone="bad" onClick={() => setConfirm(true)}>Delete character</SmallButton>}
-      </Section>
-    </>
+    <Section title="Notes">
+      <textarea value={text} onChange={e => setText(e.target.value)} onBlur={() => void store.update(record.id, r => ({ ...r, notes: text }))}
+        rows={10} className="w-full rounded-xl bg-[var(--color-card-inner)] border border-[var(--color-border)] p-3 text-sm text-[var(--color-text)]" />
+    </Section>
   );
 }
 

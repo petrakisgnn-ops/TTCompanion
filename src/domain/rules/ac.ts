@@ -11,6 +11,8 @@ export interface ItemArmor {
   dexCap?: number;
   /** Magic AC bonus of this armor/shield (`bonusAc`, e.g. +1 Plate). */
   bonus?: number;
+  /** Heavy armor's Strength requirement. */
+  strength?: number;
 }
 
 /** Raw fields an item record carries for AC purposes (5etools `baseitem`/`item`). */
@@ -19,6 +21,8 @@ interface RawArmorItem {
   ac?: unknown;
   dexterityMax?: unknown;
   bonusAc?: unknown;
+  /** Strength score heavy armor needs ("13" or 13); below it, Speed drops by 10 feet. */
+  strength?: unknown;
 }
 
 /** Parses a `bonusAc` value ("+1" or 1) — 0 when absent. */
@@ -42,7 +46,10 @@ export function parseItemArmor(item: RawArmorItem): ItemArmor | null {
   switch (code) {
     case 'LA': return { kind: 'light', ac, dexCap: dexMax, bonus };
     case 'MA': return { kind: 'medium', ac, dexCap: dexMax ?? 2, bonus };
-    case 'HA': return { kind: 'heavy', ac, dexCap: dexMax ?? 0, bonus };
+    case 'HA': {
+      const strength = Number(item.strength) || undefined;
+      return { kind: 'heavy', ac, dexCap: dexMax ?? 0, bonus, ...(strength ? { strength } : {}) };
+    }
     case 'S':  return { kind: 'shield', ac, bonus };
     default:   return null;
   }

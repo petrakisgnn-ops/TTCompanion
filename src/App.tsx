@@ -26,6 +26,7 @@ import { CharacterListPage } from './features/character/CharacterListPage';
 import { CharacterWizardV2 } from './features/character/v2/CharacterWizardV2';
 import { CharacterSheetV2 }  from './features/character/v2/CharacterSheetV2';
 import { LegacyConversion }  from './features/character/engine/LegacyConversion';
+import { ReferencePopup }    from './features/reference/ReferencePopup';
 
 // Dashboard / Tools / Settings
 import { DashboardPage } from './features/dashboard/DashboardPage';
@@ -69,6 +70,8 @@ function AppRoutes() {
     <>
     {/* One-time conversion of classic characters (idempotent; originals kept as a backup). */}
     <LegacyConversion />
+    {/* Reference links (spells, items, conditions…) open here, over whatever page is showing. */}
+    <ReferencePopup />
     <Routes>
       <Route element={<AppShell />}>
         <Route index element={<Navigate to="/dashboard" replace />} />

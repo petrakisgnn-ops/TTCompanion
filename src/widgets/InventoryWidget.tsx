@@ -1,4 +1,4 @@
-import { useNavigate } from 'react-router-dom';
+import { openReference } from '../stores/referencePopupStore';
 import { useResolvedItems } from '../features/character/useResolvedItems';
 import { registerWidget } from './registry';
 import type { WidgetProps } from './registry';
@@ -11,7 +11,6 @@ const keyOf = (i: InventoryItem) => `${i.itemRef.name}|${i.itemRef.source}`.toLo
 
 /** Equipping armor or a shield here changes AC immediately — the engine reads equipped items. */
 function InventoryWidget({ ch }: WidgetProps) {
-  const navigate = useNavigate();
   const inventory = ch.record.inventory;
   const resolved = useResolvedItems(inventory.map(i => i.itemRef), ch.record.customItems);
   const toggle = (key: string) => ch.act.update(r => ({ ...r, inventory: r.inventory.map(i => (keyOf(i) === key ? { ...i, equipped: !i.equipped } : i)) }));
@@ -28,7 +27,7 @@ function InventoryWidget({ ch }: WidgetProps) {
       <div key={key} className="flex items-center gap-2 px-3 py-2.5 border-b border-[var(--color-border)] last:border-0">
         <button onClick={() => toggle(key)} aria-label={inv.equipped ? `Unequip ${inv.itemRef.name}` : `Equip ${inv.itemRef.name}`}
           className={`w-4 h-4 rounded border-2 shrink-0 transition-colors ${inv.equipped ? 'bg-amber-500 border-amber-500' : 'border-[var(--color-border)] hover:border-amber-500'}`} />
-        <button onClick={() => void navigate(`/items/${encodeURIComponent(key)}`)} className="flex-1 text-left text-sm font-medium min-w-0 truncate">{inv.itemRef.name}</button>
+        <button onClick={() => openReference({ kind: 'item', name: inv.itemRef.name, source: inv.itemRef.source })} className="flex-1 text-left text-sm font-medium min-w-0 truncate">{inv.itemRef.name}</button>
         {rarity && rarity !== 'none' && RARITY_COLOR[rarity] && <span className={`text-xs shrink-0 ${RARITY_COLOR[rarity]}`}>{item?.rarity}</span>}
         {inv.quantity > 1 && <span className="text-xs text-[var(--color-muted)] shrink-0">×{inv.quantity}</span>}
       </div>

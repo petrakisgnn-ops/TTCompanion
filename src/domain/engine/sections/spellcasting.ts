@@ -1,7 +1,7 @@
 import { refKey } from '../../reference/types';
 import { abilityMod } from '../scaling';
 import type { CasterProgression, SpellcastingLine } from '../types';
-import { scale, sourceOf, type SectionContext } from './context';
+import { scale, sourceOf, sumModifiers, type SectionContext } from './context';
 
 /** The multiclass spellcaster table (PHB) — also the full-caster table. Row = caster level 1–20, column = spell level 1–9. */
 const MULTICLASS_SLOTS: readonly number[][] = [
@@ -37,6 +37,8 @@ export function computeSpellcasting(ctx: SectionContext): {
   const pb = ctx.proficiencyBonus;
   const levelOf = (k: string) => ctx.levels.classLevels.get(k) ?? 0;
 
+  const dcBonus = sumModifiers(ctx, 'spellSaveDc');
+  const attackBonus = sumModifiers(ctx, 'spellAttack');
   const lines: SpellcastingLine[] = ctx.acc.spellcasting.map(s => {
     const e = s.effect;
     const mod = abilityMod(scores[e.ability]);
@@ -44,8 +46,11 @@ export function computeSpellcasting(ctx: SectionContext): {
       classRef: e.classRef,
       ability: e.ability,
       progression: e.progression,
-      saveDc: 8 + pb + mod,
-      attackBonus: pb + mod,
+      saveDc: 8 + pb + mod + dcBonus.total,
+      attackBonus: pb + mod + attackBonus.total,
+      ...(e.spellbook ? { spellbook: true } : {}),
+      ...(dcBonus.sources.length ? { saveDcSources: dcBonus.sources } : {}),
+      ...(attackBonus.sources.length ? { attackSources: attackBonus.sources } : {}),
       ...(e.cantrips !== undefined ? { cantrips: scale(ctx, e.cantrips, s.from) } : {}),
       ...(e.prepared !== undefined ? { prepared: scale(ctx, e.prepared, s.from) } : {}),
       ...(e.known !== undefined ? { known: scale(ctx, e.known, s.from) } : {}),

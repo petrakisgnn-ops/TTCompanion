@@ -5,6 +5,7 @@ import type { CharacterRecord } from '../../../domain/character/record';
 import type { CompiledContent } from '../../../data/compile';
 import { useCharacterRecordStore } from '../../../stores/characterRecordStore';
 import { Section } from './ui';
+import { bookSpells } from './spellbook';
 
 const ORD = ['Cantrips', '1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th', '9th'];
 
@@ -17,7 +18,8 @@ function maxSlotLevel(sheet: DerivedSheet): number {
 /**
  * Pick a class's cantrips and its prepared (or known) spells from the real class list, limited by
  * the counts the engine computed. Cantrips and known spells are stored in `learnedSpells`;
- * prepared spells in `play.preparedSpells` (they change on a long rest).
+ * prepared spells in `play.preparedSpells` (they change on a long rest). A spellbook class
+ * (Wizard) prepares only from the spells in its book.
  */
 export function ClassSpells({ record, sheet, line, compiled }: { record: CharacterRecord; sheet: DerivedSheet; line: SpellcastingLine; compiled: CompiledContent }) {
   const update = useCharacterRecordStore(s => s.update);
@@ -55,9 +57,13 @@ export function ClassSpells({ record, sheet, line, compiled }: { record: Charact
     });
   };
 
+  const book = useMemo(() => (line.spellbook ? bookSpells(record, sheet, line, compiled) : []), [record, sheet, line, compiled]);
   const levels = [...(line.cantrips ? [0] : []), ...Array.from({ length: top }, (_, i) => i + 1)];
   const q = query.trim().toLowerCase();
-  const list = (classSpells.get(level) ?? []).filter(s => !q || s.label.toLowerCase().includes(q));
+  const source = line.spellbook && level > 0
+    ? book.filter(b => b.level === level).map(b => ({ ref: b.ref, label: b.ref.name, level: b.level }))
+    : classSpells.get(level) ?? [];
+  const list = source.filter(s => !q || s.label.toLowerCase().includes(q));
 
   if (!levels.length) return null;
   return (
@@ -88,7 +94,7 @@ export function ClassSpells({ record, sheet, line, compiled }: { record: Charact
             </li>
           );
         })}
-        {!list.length && <li className="text-sm text-[var(--color-muted)]">No spells.</li>}
+        {!list.length && <li className="text-sm text-[var(--color-muted)]">{line.spellbook && level > 0 ? 'No spells of this level in your spellbook.' : 'No spells.'}</li>}
       </ul>
     </Section>
   );

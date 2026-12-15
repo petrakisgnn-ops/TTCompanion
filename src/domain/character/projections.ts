@@ -8,9 +8,11 @@ import type { PlayerSnapshot } from '../session/types';
 import type { DerivedSheet } from '../engine';
 import type { CharacterRecord } from './record';
 import { viewPlay } from './play';
+import { classDisplay } from '../rules/wowClasses';
 
-export function classLine(sheet: DerivedSheet): string {
-  return sheet.classes.map(c => `${c.ref.name} ${c.level}`).join(' / ');
+/** "Wizard 5", or "Mage (Wizard 5)" for a character built as a D&D: World of Warcraft class. */
+export function classLine(sheet: DerivedSheet, record?: Pick<CharacterRecord, 'wowClass'>): string {
+  return classDisplay(sheet.classes, record?.wowClass);
 }
 
 export function speciesLine(record: CharacterRecord): string {
@@ -22,7 +24,7 @@ export function snapshotOfRecord(record: CharacterRecord, sheet: DerivedSheet): 
   return {
     name: record.name,
     race: speciesLine(record),
-    classes: classLine(sheet),
+    classes: classLine(sheet, record),
     level: sheet.level,
     hp: { current: view.hpCurrent, max: view.maxHp },
     ac: sheet.ac.value,
@@ -35,7 +37,7 @@ export function recordToCombatant(record: CharacterRecord, sheet: DerivedSheet, 
     id: record.id,
     kind: 'pc',
     name: record.name,
-    subtitle: `${speciesLine(record)} · ${classLine(sheet)}`,
+    subtitle: `${speciesLine(record)} · ${classLine(sheet, record)}`,
     ac: sheet.ac.value,
     hp: { current: view.hpCurrent, max: view.maxHp },
     passivePerception: sheet.passivePerception,

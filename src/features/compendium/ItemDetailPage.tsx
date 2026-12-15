@@ -50,49 +50,43 @@ function MetaRow({ label, value }: MetaRowProps) {
   );
 }
 
-export function ItemDetailPage() {
-  const { key } = useParams<{ key: string }>();
-  const navigate = useNavigate();
-  const [item, setItem] = useState<StoredItem | Item | null>(null);
-  // Player-made items live on a character.
+/**
+ * Loads an item by its key ("name|source", lowercase): the reference DB, or — for player-made
+ * items — the custom items of whichever character owns it.
+ */
+export function useItemByKey(key: string | undefined): { item: StoredItem | Item | null; notFound: boolean } {
   const characters = useCharacterRecordStore(st => st.records);
-  const [notFound, setNotFound] = useState(false);
-  const [masteries, setMasteries] = useState<ItemMastery[]>([]);
+  const [state, setState] = useState<{ key: string; item: StoredItem | Item | null; notFound: boolean }>({ key: '', item: null, notFound: false });
 
   useEffect(() => {
     if (!key) return;
+    let cancelled = false;
+    const done = (item: StoredItem | Item | undefined) => { if (!cancelled) setState({ key, item: item ?? null, notFound: !item }); };
     const decoded = decodeURIComponent(key);
     const [name, source] = decoded.split('|');
-    // Player-made items live on a character, not in the reference DB.
     if (source === CUSTOM_ITEM_SOURCE.toLowerCase()) {
       const owner = characters.find(c => (c.customItems ?? []).some(ci => ci.name.toLowerCase() === name));
-      if (!owner) { setNotFound(true); return; }
-      resolveItems([{ name, source: CUSTOM_ITEM_SOURCE }], owner.customItems).then(m => {
-        const found = [...m.values()][0];
-        if (found) setItem(found); else setNotFound(true);
-      });
-      return;
+      if (!owner) { done(undefined); return; }
+      void resolveItems([{ name, source: CUSTOM_ITEM_SOURCE }], owner.customItems).then(m => done([...m.values()][0]));
+    } else {
+      void db.items.get(decoded).then(done);
     }
-    db.items.get(decoded).then(i => {
-      if (i) setItem(i);
-      else setNotFound(true);
-    });
+    return () => { cancelled = true; };
   }, [key, characters]);
 
-  // Resolve a weapon's mastery property (2024) — e.g. "Sap|XPHB" → what Sap does.
-  useEffect(() => {
-    const refs = item?.mastery as string[] | undefined;
-    if (!refs || refs.length === 0) { setMasteries([]); return; }
-    let cancelled = false;
-    resolveItemMasteries(refs).then(m => { if (!cancelled) setMasteries(m); });
-    return () => { cancelled = true; };
-  }, [item]);
+  return state.key === key ? { item: state.item, notFound: state.notFound } : { item: null, notFound: false };
+}
+
+export function ItemDetailPage() {
+  const { key } = useParams<{ key: string }>();
+  const navigate = useNavigate();
+  const { item, notFound } = useItemByKey(key);
 
   if (notFound) {
     return (
       <div className="p-4 text-slate-400 text-sm">
         Item not found.{' '}
-        <button onClick={() => navigate(-1)} className="text-amber-400 underline">Go back</button>
+        <button onClick={() => void navigate(-1)} className="text-amber-400 underline">Go back</button>
       </div>
     );
   }
@@ -100,6 +94,33 @@ export function ItemDetailPage() {
   if (!item) {
     return <div className="p-4 text-slate-400 text-sm animate-pulse">Loading…</div>;
   }
+
+  return (
+    <div className="p-4 max-w-xl mx-auto">
+      <button
+        onClick={() => void navigate(-1)}
+        className="text-slate-400 text-sm mb-3 flex items-center gap-1 hover:text-slate-200"
+      >
+        ← Items
+      </button>
+      <ItemView item={item} />
+    </div>
+  );
+}
+
+/** An item's rarity, stats, mastery and description — used by the item page and the reference popup. */
+export function ItemView({ item }: { item: StoredItem | Item }) {
+  const [masteryState, setMasteryState] = useState<{ item: StoredItem | Item | null; list: ItemMastery[] }>({ item: null, list: [] });
+
+  // Resolve a weapon's mastery property (2024) — e.g. "Sap|XPHB" → what Sap does.
+  useEffect(() => {
+    const refs = item.mastery as string[] | undefined;
+    if (!refs || refs.length === 0) return;
+    let cancelled = false;
+    void resolveItemMasteries(refs).then(m => { if (!cancelled) setMasteryState({ item, list: m }); });
+    return () => { cancelled = true; };
+  }, [item]);
+  const masteries = masteryState.item === item ? masteryState.list : [];
 
   const rarity = item.rarity && item.rarity !== 'none' ? item.rarity : null;
   const rarityColor = rarity ? (RARITY_COLOR[rarity] ?? 'text-slate-400') : 'text-slate-400';
@@ -119,11 +140,16 @@ export function ItemDetailPage() {
   const weight = item.weight as number | undefined;
   const value = item.value as number | undefined;
   const ac = item.ac as number | undefined;
+  // Bonuses are "+1" strings in the data (numbers in a few homebrew files).
+  const bonus = (v: unknown) => (typeof v === 'string' || typeof v === 'number' ? String(v) : '');
   const bonusLines = [
-    item.bonusWeapon ? `${String(item.bonusWeapon)} to attack and damage rolls` : null,
-    item.bonusWeaponAttack ? `${String(item.bonusWeaponAttack)} to attack rolls` : null,
-    item.bonusWeaponDamage ? `${String(item.bonusWeaponDamage)} to damage rolls` : null,
-    item.bonusAc ? `${String(item.bonusAc)} to AC` : null,
+    bonus(item.bonusWeapon) && `${bonus(item.bonusWeapon)} to attack and damage rolls`,
+    bonus(item.bonusWeaponAttack) && `${bonus(item.bonusWeaponAttack)} to attack rolls`,
+    bonus(item.bonusWeaponDamage) && `${bonus(item.bonusWeaponDamage)} to damage rolls`,
+    bonus(item.bonusAc) && `${bonus(item.bonusAc)} to AC`,
+    bonus(item.bonusSavingThrow) && `${bonus(item.bonusSavingThrow)} to saving throws`,
+    bonus(item.bonusSpellAttack) && `${bonus(item.bonusSpellAttack)} to spell attack rolls`,
+    bonus(item.bonusSpellSaveDc) && `${bonus(item.bonusSpellSaveDc)} to spell save DC`,
   ].filter((l): l is string => !!l);
   const baseItemName = typeof item.baseItem === 'string' ? item.baseItem.split('|')[0] : null;
   const extraDamage = typeof item.extraDamage === 'string' ? item.extraDamage : null;
@@ -131,14 +157,7 @@ export function ItemDetailPage() {
   const masteryNames = (item.mastery as string[] | undefined)?.map(r => r.split('|')[0]);
 
   return (
-    <div className="p-4 max-w-xl mx-auto">
-      <button
-        onClick={() => navigate(-1)}
-        className="text-slate-400 text-sm mb-3 flex items-center gap-1 hover:text-slate-200"
-      >
-        ← Items
-      </button>
-
+    <div>
       <h1 className="text-2xl font-bold tracking-tight">{item.name}</h1>
 
       <div className="flex items-center gap-2 mt-1 mb-4 flex-wrap">

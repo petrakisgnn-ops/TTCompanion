@@ -80,7 +80,7 @@ export function SpellDetailPage() {
 
   useEffect(() => {
     if (!key) return;
-    db.spells.get(decodeURIComponent(key)).then(s => {
+    void db.spells.get(decodeURIComponent(key)).then(s => {
       if (s) setSpell(s);
       else setNotFound(true);
     });
@@ -90,7 +90,7 @@ export function SpellDetailPage() {
     return (
       <div className="p-4 text-slate-400 text-sm">
         Spell not found.{' '}
-        <button onClick={() => navigate(-1)} className="text-amber-400 underline">Go back</button>
+        <button onClick={() => void navigate(-1)} className="text-amber-400 underline">Go back</button>
       </div>
     );
   }
@@ -99,20 +99,28 @@ export function SpellDetailPage() {
     return <div className="p-4 text-slate-400 text-sm animate-pulse">Loading…</div>;
   }
 
+  return (
+    <div className="p-4 max-w-xl mx-auto">
+      {/* Back */}
+      <button
+        onClick={() => void navigate(-1)}
+        className="text-slate-400 text-sm mb-3 flex items-center gap-1 hover:text-slate-200"
+      >
+        ← Spells
+      </button>
+      <SpellView spell={spell} />
+    </div>
+  );
+}
+
+/** A spell's header, casting details and description — used by the spell page and the reference popup. */
+export function SpellView({ spell }: { spell: StoredSpell }) {
   const levelLabel =
     spell.level === 0 ? 'Cantrip' : `${LEVEL_ORDINALS[spell.level] ?? spell.level}-level`;
   const school = SCHOOL_NAMES[spell.school] ?? spell.school;
 
   return (
-    <div className="p-4 max-w-xl mx-auto">
-      {/* Back */}
-      <button
-        onClick={() => navigate(-1)}
-        className="text-slate-400 text-sm mb-3 flex items-center gap-1 hover:text-slate-200"
-      >
-        ← Spells
-      </button>
-
+    <div>
       {/* Header */}
       <h1 className="text-2xl font-bold tracking-tight">{spell.name}</h1>
       <p className="text-slate-400 text-sm mt-0.5">
@@ -121,10 +129,10 @@ export function SpellDetailPage() {
 
       {/* Meta */}
       <section className="space-y-1.5 border-y border-white/10 py-3 my-4">
-        <MetaRow label="Casting time" value={formatTime(spell.time as unknown[])} />
+        <MetaRow label="Casting time" value={formatTime(spell.time)} />
         <MetaRow label="Range"        value={formatRange(spell.range)} />
         <MetaRow label="Components"   value={formatComponents(spell.components)} />
-        <MetaRow label="Duration"     value={formatDuration(spell.duration as unknown[])} />
+        <MetaRow label="Duration"     value={formatDuration(spell.duration)} />
       </section>
 
       {/* Description */}

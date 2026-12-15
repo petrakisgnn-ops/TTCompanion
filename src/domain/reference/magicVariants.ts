@@ -1,4 +1,5 @@
 import type { Entry, Item } from './types';
+import { entryEdition } from '../rules/edition';
 
 /**
  * Generic magic item variants (magicvariants.json — "+1 Weapon", "Weapon of Warning",
@@ -21,10 +22,8 @@ export interface MagicVariant {
   };
 }
 
-const SOURCES_2024 = new Set(['XPHB', 'XDMG', 'XMM']);
-
 const editionOf = (source: unknown, edition: unknown): 'classic' | 'one' =>
-  edition === 'one' || (edition == null && typeof source === 'string' && SOURCES_2024.has(source)) ? 'one' : 'classic';
+  entryEdition({ source, edition }) === '5.5e' ? 'one' : 'classic';
 
 function valueMatches(baseValue: unknown, wanted: unknown): boolean {
   if (Array.isArray(wanted)) return wanted.some(w => valueMatches(baseValue, w));

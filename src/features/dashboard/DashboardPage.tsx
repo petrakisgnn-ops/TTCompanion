@@ -71,7 +71,7 @@ function NoDashboard() {
           {avatar(record.name, 36, 10, 15)}
           <div>
             <p style={{ fontSize: 14, fontWeight: 700, color: 'var(--color-text)' }}>{record.name}</p>
-            <p style={{ fontSize: 11, color: 'var(--color-muted)' }}>{speciesLine(record)} · {classLine(sheet)}</p>
+            <p style={{ fontSize: 11, color: 'var(--color-muted)' }}>{speciesLine(record)} · {classLine(sheet, record)}</p>
           </div>
         </button>
       ))}

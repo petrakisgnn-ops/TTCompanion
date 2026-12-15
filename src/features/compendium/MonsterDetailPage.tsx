@@ -32,7 +32,7 @@ export function MonsterDetailPage() {
 
   useEffect(() => {
     if (!key) return;
-    db.monsters.get(decodeURIComponent(key)).then(m => {
+    void db.monsters.get(decodeURIComponent(key)).then(m => {
       if (m) setMonster(m);
       else setNotFound(true);
     });
@@ -42,7 +42,7 @@ export function MonsterDetailPage() {
     return (
       <div className="p-4 text-slate-400 text-sm">
         Monster not found.{' '}
-        <button onClick={() => navigate(-1)} className="text-amber-400 underline">Go back</button>
+        <button onClick={() => void navigate(-1)} className="text-amber-400 underline">Go back</button>
       </div>
     );
   }
@@ -51,20 +51,28 @@ export function MonsterDetailPage() {
     return <div className="p-4 text-slate-400 text-sm animate-pulse">Loading…</div>;
   }
 
+  return (
+    <div className="p-4 max-w-xl mx-auto text-sm">
+      {/* Back */}
+      <button
+        onClick={() => void navigate(-1)}
+        className="text-slate-400 text-sm mb-3 flex items-center gap-1 hover:text-slate-200"
+      >
+        ← Bestiary
+      </button>
+      <MonsterView monster={monster} />
+    </div>
+  );
+}
+
+/** A monster's stat block — used by the bestiary page and the reference popup. */
+export function MonsterView({ monster }: { monster: StoredMonster }) {
   const sizeLabel = monster.size.join('/');
   const typeLabel = monsterTypeStr(monster.type);
   const align = alignmentStr(monster.alignment);
 
   return (
-    <div className="p-4 max-w-xl mx-auto text-sm">
-      {/* Back */}
-      <button
-        onClick={() => navigate(-1)}
-        className="text-slate-400 text-sm mb-3 flex items-center gap-1 hover:text-slate-200"
-      >
-        ← Bestiary
-      </button>
-
+    <div className="text-sm">
       {/* Name + meta */}
       <h1 className="text-2xl font-bold tracking-tight">{monster.name}</h1>
       <p className="text-slate-400 italic mb-3">

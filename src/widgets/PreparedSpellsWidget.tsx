@@ -1,3 +1,5 @@
+import { openReference } from '../stores/referencePopupStore';
+import { bookSpells } from '../features/character/v2/spellbook';
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { db } from '../data/db';
@@ -20,11 +22,14 @@ function PreparedSpellsWidget({ ch }: WidgetProps) {
   const prepared = ch.record.play.preparedSpells;
   const rows = useMemo(() => {
     const out = new Map<string, { ref: RefId; tag?: string; removable: boolean }>();
-    for (const s of ch.record.learnedSpells) out.set(refKey(s), { ref: s, removable: false });
+    // A spellbook only holds spells you may prepare — they're castable once prepared, not before.
+    const inBook = new Set(ch.sheet.spellcasting.filter(l => l.spellbook)
+      .flatMap(l => bookSpells(ch.record, ch.sheet, l, ch.compiled).map(b => refKey(b.ref))));
+    for (const s of ch.record.learnedSpells) if (!inBook.has(refKey(s))) out.set(refKey(s), { ref: s, removable: false });
     for (const s of prepared) out.set(refKey(s), { ref: s, removable: true });
-    for (const g of ch.sheet.spells) if (g.mode !== 'expanded') out.set(refKey(g.spell), { ref: g.spell, tag: g.source.label, removable: false });
+    for (const g of ch.sheet.spells) if (g.mode !== 'expanded' && g.mode !== 'spellbook') out.set(refKey(g.spell), { ref: g.spell, tag: g.source.label, removable: false });
     return [...out.values()];
-  }, [ch.record.learnedSpells, prepared, ch.sheet.spells]);
+  }, [ch.record, prepared, ch.sheet, ch.compiled]);
   const key = rows.map(r => refKey(r.ref)).sort().join(',');
   const resolved = lookup.key === key ? lookup.spells : new Map<string, StoredSpell>();
 
@@ -56,7 +61,7 @@ function PreparedSpellsWidget({ ch }: WidgetProps) {
         {sorted.map(({ ref, spell, tag, removable }) => (
           <div key={refKey(ref)} className="flex items-center gap-2">
             <span className="text-xs font-bold text-amber-500 w-5 text-center shrink-0">{spell ? (spell.level === 0 ? 'C' : spell.level) : '?'}</span>
-            <button onClick={() => void navigate(`/spells/${encodeURIComponent(refKey(ref))}`)} className="flex-1 text-left text-sm text-[var(--color-text)] hover:text-amber-300 transition-colors min-w-0 truncate capitalize">
+            <button onClick={() => openReference({ kind: 'spell', name: ref.name, source: ref.source })} className="flex-1 text-left text-sm text-[var(--color-text)] hover:text-amber-300 transition-colors min-w-0 truncate capitalize">
               {spell?.name ?? ref.name}
             </button>
             <span className="text-xs text-[var(--color-faint)] shrink-0 truncate max-w-[40%]">{tag ?? (spell ? SCHOOL_SHORT[spell.school] ?? spell.school : '')}</span>

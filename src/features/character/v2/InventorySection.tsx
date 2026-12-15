@@ -1,10 +1,10 @@
+import { openReference } from '../../../stores/referencePopupStore';
 import { useEffect, useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { db } from '../../../data/db';
 import type { StoredItem } from '../../../data/db';
 import type { RefId } from '../../../domain/reference/types';
 import type { ActiveCharacter } from '../engine/useActiveCharacter';
-import { addItem, removeItem, setQuantity, toggleEquipped as toggleEquippedOn } from '../../../domain/character/inventory';
+import { ATTUNEMENT_LIMIT, addItem, attunedCount, removeItem, setQuantity, toggleAttuned, toggleEquipped as toggleEquippedOn } from '../../../domain/character/inventory';
 import { customItemRef, customItemSummary, isCustomRef, type CustomItem } from '../../../domain/character/customItems';
 import { useResolvedItems } from '../useResolvedItems';
 import { searchItems } from '../../../domain/reference/itemSearch';
@@ -24,7 +24,6 @@ interface InventoryTabProps { ch: ActiveCharacter }
 
 /** Inventory management for an engine character. Equipping armor/shields changes AC through the engine. */
 export function InventorySection({ ch }: InventoryTabProps) {
-  const navigate = useNavigate();
   const character = { id: ch.id, inventory: ch.record.inventory, customItems: ch.record.customItems, edition: ch.record.build.edition };
   const addInventoryItem = (_id: string, ref: RefId) => ch.act.update(r => addItem(r, ref));
   const removeInventoryItem = (_id: string, key: string) => ch.act.update(r => removeItem(r, key));
@@ -35,6 +34,9 @@ export function InventorySection({ ch }: InventoryTabProps) {
   const [editing, setEditing] = useState<CustomItem | 'new' | null>(null);
   const customItems = character.customItems ?? [];
   const findCustom = (name: string) => customItems.find(c => c.name.toLowerCase() === name.toLowerCase());
+  const needsAttunement = (inv: (typeof character.inventory)[number]) => (isCustomRef(inv.itemRef)
+    ? !!findCustom(inv.itemRef.name)?.requiresAttunement
+    : !!resolved.get(itemKey(inv.itemRef))?.reqAttune);
   const [query, setQuery] = useState('');
   // Results are tagged with the query they answer, so a cleared or changed query shows nothing stale.
   const [found, setFound] = useState<{ query: string; items: StoredItem[] }>({ query: '', items: [] });
@@ -86,7 +88,7 @@ export function InventorySection({ ch }: InventoryTabProps) {
           onClick={() => {
             const custom = isCustomRef(inv.itemRef) ? findCustom(inv.itemRef.name) : undefined;
             if (custom) setEditing(custom);
-            else void navigate(`/items/${encodeURIComponent(key)}`);
+            else openReference({ kind: 'item', name: inv.itemRef.name, source: inv.itemRef.source });
           }}
           className="flex-1 text-left min-w-0 min-h-[44px] flex flex-col justify-center"
         >
@@ -102,6 +104,17 @@ export function InventorySection({ ch }: InventoryTabProps) {
             )}
           </span>
         </button>
+
+        {/* Attunement — only for items that need it; their bonuses apply only while attuned */}
+        {needsAttunement(inv) && (
+          <button type="button" onClick={() => ch.act.update(r => toggleAttuned(r, key))} aria-pressed={!!inv.attuned}
+            disabled={!inv.attuned && attunedCount(ch.record) >= ATTUNEMENT_LIMIT}
+            title={inv.attuned ? 'Attuned — tap to end attunement'
+              : attunedCount(ch.record) >= ATTUNEMENT_LIMIT ? `Already attuned to ${ATTUNEMENT_LIMIT} items — end one attunement first` : 'Requires attunement — tap to attune'}
+            className={`shrink-0 h-7 px-2 rounded-lg text-[11px] font-bold border disabled:opacity-40 ${inv.attuned ? 'bg-violet-500/20 border-violet-400 text-violet-300' : 'border-[var(--color-border)] text-[var(--color-faint)]'}`}>
+            {inv.attuned ? 'Attuned' : 'Attune'}
+          </button>
+        )}
 
         {/* Quantity */}
         <div className="flex items-center gap-1 shrink-0">

@@ -118,8 +118,9 @@ function applyArrayMod(arr: unknown[], mod: Rec): unknown[] {
   }
 }
 
-function resolveList<T extends object>(list: T[] | undefined): T[] | undefined {
+function resolveList<T extends object>(list: T[] | undefined, pool?: T[]): T[] | undefined {
   if (!list) return list;
+  const lookup = pool ?? list;
   const done = new Map<T, T>();
 
   const resolve = (rec: T, depth: number): T => {
@@ -128,7 +129,7 @@ function resolveList<T extends object>(list: T[] | undefined): T[] | undefined {
     const directive = (rec as Rec)._copy as CopyDirective | undefined;
     if (!directive || depth > 8) { done.set(rec, rec); return rec; }
 
-    const target = list.find(c => c !== rec && matchesCopyTarget(c as Rec, directive));
+    const target = lookup.find(c => c !== rec && matchesCopyTarget(c as Rec, directive));
     if (!target) {
       const { _copy: _ignored, ...rest } = rec as Rec;
       void _ignored;
@@ -154,12 +155,19 @@ function resolveList<T extends object>(list: T[] | undefined): T[] | undefined {
   return list.map(r => resolve(r, 0));
 }
 
-/** Returns the class JSON with every same-file `_copy` record replaced by its resolved form. */
-export function resolveClassJsonCopies(json: ClassJson): ClassJson {
+/**
+ * Returns the class JSON with every `_copy` record replaced by its resolved form. Classes may copy a
+ * class from another file (D&D: World of Warcraft's Death Knight copies the 2024 Paladin), and
+ * subclasses likewise (the WoW Hunter's Beast Master copies the Ranger's): pass every file's
+ * classes and subclasses as the pools to resolve those.
+ */
+export function resolveClassJsonCopies(
+  json: ClassJson, classPool?: NonNullable<ClassJson['class']>, subclassPool?: NonNullable<ClassJson['subclass']>,
+): ClassJson {
   return {
     ...json,
-    class: resolveList(json.class),
-    subclass: resolveList(json.subclass),
+    class: resolveList(json.class, classPool),
+    subclass: resolveList(json.subclass, subclassPool),
     classFeature: resolveList(json.classFeature),
     subclassFeature: resolveList(json.subclassFeature),
   };

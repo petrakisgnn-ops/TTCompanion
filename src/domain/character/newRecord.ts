@@ -14,6 +14,8 @@ export function newCharacterRecord(args: {
   background: RefId;
   firstClass: RefId;
   dashboard: DashboardLayout;
+  /** D&D: World of Warcraft class this character is built as ("Mage" → a Wizard). */
+  wowClass?: string | null;
 }): CharacterRecord {
   return {
     schema: 2,
@@ -29,5 +31,6 @@ export function newCharacterRecord(args: {
     personality: { trait: '', ideal: '', bond: '', flaw: '' },
     appearance: { age: '', height: '', weight: '', eyes: '', skin: '', hair: '' },
     notes: '', dashboard: args.dashboard,
+    ...(args.wowClass ? { wowClass: args.wowClass } : {}),
   };
 }

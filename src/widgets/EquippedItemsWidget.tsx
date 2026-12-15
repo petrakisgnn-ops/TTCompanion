@@ -1,4 +1,4 @@
-import { useNavigate } from 'react-router-dom';
+import { openReference } from '../stores/referencePopupStore';
 import { useResolvedItems } from '../features/character/useResolvedItems';
 import { registerWidget } from './registry';
 import type { WidgetProps } from './registry';
@@ -8,7 +8,6 @@ const RARITY_COLOR: Record<string, string> = {
 };
 
 function EquippedItemsWidget({ ch }: WidgetProps) {
-  const navigate = useNavigate();
   const equipped = ch.record.inventory.filter(i => i.equipped);
   const resolved = useResolvedItems(equipped.map(i => i.itemRef), ch.record.customItems);
 
@@ -22,7 +21,7 @@ function EquippedItemsWidget({ ch }: WidgetProps) {
         const item = resolved.get(key);
         const rarity = (item?.rarity ?? '').toLowerCase();
         return (
-          <button key={key} onClick={() => void navigate(`/items/${encodeURIComponent(key)}`)}
+          <button key={key} onClick={() => openReference({ kind: 'item', name: inv.itemRef.name, source: inv.itemRef.source })}
             className="w-full flex items-center justify-between px-3 py-2.5 text-left hover:bg-white/5 active:bg-[var(--color-raised)] transition-colors">
             <span className="text-sm font-medium truncate">{inv.itemRef.name}</span>
             {rarity && rarity !== 'none' && RARITY_COLOR[rarity] && <span className={`text-xs ml-2 shrink-0 ${RARITY_COLOR[rarity]}`}>{item?.rarity}</span>}

@@ -43,6 +43,7 @@ export function conditionsHold(ctx: SectionContext, conditions: EffectCondition[
   for (const c of conditions ?? []) {
     if (c === 'wearingArmor' && !ctx.gear.armor) return false;
     if (c === 'notWearingArmor' && ctx.gear.armor) return false;
+    if (c === 'notWearingHeavyArmor' && ctx.gear.armor?.stats.kind === 'heavy') return false;
     if (c === 'noShield' && ctx.gear.shield) return false;
   }
   return true;

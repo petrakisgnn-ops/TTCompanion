@@ -1,0 +1,9136 @@
+{
+ "seed": 20241215,
+ "generatedBy": "tools/truth-oracle/generate.py",
+ "characters": [
+  {
+   "id": "barbarian-berserker",
+   "class_": "Barbarian",
+   "subclass": "Path of the Berserker",
+   "level": 7,
+   "species": {
+    "name": "Human",
+    "skill": "Perception",
+    "originFeat": "Tough"
+   },
+   "background": {
+    "name": "Wayfarer",
+    "plus2": "dex",
+    "plus1": "cha"
+   },
+   "skilled": {},
+   "baseScores": {
+    "str": 15,
+    "con": 14,
+    "dex": 13,
+    "wis": 12,
+    "cha": 10,
+    "int": 8
+   },
+   "classSkills": [
+    "Animal Handling",
+    "Intimidation"
+   ],
+   "levelUps": [
+    {
+     "level": 3,
+     "kind": "subclass",
+     "name": "Path of the Berserker"
+    },
+    {
+     "level": 3,
+     "kind": "skills",
+     "feature": "Primal Knowledge",
+     "skills": [
+      "Nature"
+     ]
+    },
+    {
+     "level": 4,
+     "kind": "asi",
+     "abilities": {
+      "str": 1,
+      "con": 1
+     }
+    }
+   ],
+   "equipment": [
+    {
+     "name": "Dagger",
+     "equipped": true,
+     "ref": {
+      "name": "Dagger",
+      "source": "XPHB"
+     }
+    },
+    {
+     "name": "Cloak of Protection",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Cloak of Protection",
+      "source": "XDMG"
+     }
+    }
+   ],
+   "expected": {
+    "level": 7,
+    "proficiencyBonus": 3,
+    "abilities": {
+     "str": 16,
+     "con": 15,
+     "dex": 15,
+     "wis": 12,
+     "cha": 11,
+     "int": 8
+    },
+    "saves": {
+     "str": 7,
+     "dex": 3,
+     "con": 6,
+     "int": 0,
+     "wis": 2,
+     "cha": 1
+    },
+    "skills": {
+     "Acrobatics": 2,
+     "Animal Handling": 4,
+     "Arcana": -1,
+     "Athletics": 3,
+     "Deception": 0,
+     "History": -1,
+     "Insight": 4,
+     "Intimidation": 3,
+     "Investigation": -1,
+     "Medicine": 1,
+     "Nature": 2,
+     "Perception": 4,
+     "Performance": 0,
+     "Persuasion": 0,
+     "Religion": -1,
+     "Sleight of Hand": 2,
+     "Stealth": 5,
+     "Survival": 1
+    },
+    "initiative": 2,
+    "passivePerception": 14,
+    "ac": 15,
+    "hpMax": 82,
+    "speed": 40,
+    "darkvision": 0,
+    "weaponMastery": 3,
+    "spellcasting": null,
+    "alwaysPrepared": [],
+    "resources": {
+     "rage": 4,
+     "luck": 3
+    },
+    "attuned": [
+     "Cloak of Protection"
+    ]
+   },
+   "sources": [
+    "http://dnd2024.wikidot.com/background:wayfarer",
+    "http://dnd2024.wikidot.com/barbarian:main",
+    "http://dnd2024.wikidot.com/barbarian:path-of-the-berserker",
+    "http://dnd2024.wikidot.com/feat:lucky",
+    "http://dnd2024.wikidot.com/feat:tough",
+    "http://dnd2024.wikidot.com/magic-item:cloak-of-protection",
+    "http://dnd2024.wikidot.com/species:human",
+    "https://roll20.net/compendium/dnd5e/Rules:Armor?expansion=33335"
+   ]
+  },
+  {
+   "id": "barbarian-wild-heart",
+   "class_": "Barbarian",
+   "subclass": "Path of the Wild Heart",
+   "level": 18,
+   "species": {
+    "name": "Halfling"
+   },
+   "background": {
+    "name": "Criminal",
+    "plus2": "con",
+    "plus1": "dex"
+   },
+   "skilled": {},
+   "baseScores": {
+    "str": 15,
+    "con": 14,
+    "dex": 13,
+    "wis": 12,
+    "cha": 10,
+    "int": 8
+   },
+   "classSkills": [
+    "Nature",
+    "Athletics"
+   ],
+   "levelUps": [
+    {
+     "level": 3,
+     "kind": "subclass",
+     "name": "Path of the Wild Heart"
+    },
+    {
+     "level": 3,
+     "kind": "skills",
+     "feature": "Primal Knowledge",
+     "skills": [
+      "Perception"
+     ]
+    },
+    {
+     "level": 4,
+     "kind": "asi",
+     "abilities": {
+      "str": 1,
+      "con": 1
+     }
+    },
+    {
+     "level": 8,
+     "kind": "asi",
+     "abilities": {
+      "str": 1,
+      "con": 1
+     }
+    },
+    {
+     "level": 12,
+     "kind": "asi",
+     "abilities": {
+      "str": 1,
+      "con": 1
+     }
+    },
+    {
+     "level": 16,
+     "kind": "asi",
+     "abilities": {
+      "str": 2
+     }
+    }
+   ],
+   "equipment": [
+    {
+     "name": "Chain Shirt",
+     "equipped": true,
+     "ref": {
+      "name": "Chain Shirt",
+      "source": "XPHB"
+     }
+    },
+    {
+     "name": "Dagger",
+     "equipped": true,
+     "ref": {
+      "name": "Dagger",
+      "source": "XPHB"
+     }
+    },
+    {
+     "name": "Ioun Stone of Agility",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Ioun Stone, Agility",
+      "source": "XDMG"
+     }
+    },
+    {
+     "name": "Bracers of Defense",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Bracers of Defense",
+      "source": "XDMG"
+     }
+    },
+    {
+     "name": "Ioun Stone of Fortitude",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Ioun Stone, Fortitude",
+      "source": "XDMG"
+     }
+    }
+   ],
+   "expected": {
+    "level": 18,
+    "proficiencyBonus": 6,
+    "abilities": {
+     "str": 20,
+     "con": 20,
+     "dex": 16,
+     "wis": 12,
+     "cha": 10,
+     "int": 8
+    },
+    "saves": {
+     "str": 11,
+     "dex": 3,
+     "con": 11,
+     "int": -1,
+     "wis": 1,
+     "cha": 0
+    },
+    "skills": {
+     "Acrobatics": 3,
+     "Animal Handling": 1,
+     "Arcana": -1,
+     "Athletics": 11,
+     "Deception": 0,
+     "History": -1,
+     "Insight": 1,
+     "Intimidation": 0,
+     "Investigation": -1,
+     "Medicine": 1,
+     "Nature": 5,
+     "Perception": 7,
+     "Performance": 0,
+     "Persuasion": 0,
+     "Religion": -1,
+     "Sleight of Hand": 9,
+     "Stealth": 9,
+     "Survival": 1
+    },
+    "initiative": 9,
+    "passivePerception": 17,
+    "ac": 15,
+    "hpMax": 221,
+    "speed": 40,
+    "darkvision": 0,
+    "weaponMastery": 4,
+    "spellcasting": null,
+    "alwaysPrepared": [],
+    "resources": {
+     "rage": 6
+    },
+    "attuned": [
+     "Ioun Stone of Agility",
+     "Bracers of Defense",
+     "Ioun Stone of Fortitude"
+    ]
+   },
+   "sources": [
+    "http://dnd2024.wikidot.com/background:criminal",
+    "http://dnd2024.wikidot.com/barbarian:main",
+    "http://dnd2024.wikidot.com/barbarian:path-of-the-wild-heart",
+    "http://dnd2024.wikidot.com/feat:alert",
+    "http://dnd2024.wikidot.com/magic-item:bracers-of-defense",
+    "http://dnd2024.wikidot.com/magic-item:ioun-stone",
+    "http://dnd2024.wikidot.com/species:halfling",
+    "https://roll20.net/compendium/dnd5e/Rules:Armor?expansion=33335",
+    "https://www.dndbeyond.com/forums/rules-game-mechanics/49966-double-advantage-is-there-any-rule-against-it/next"
+   ]
+  },
+  {
+   "id": "barbarian-world-tree",
+   "class_": "Barbarian",
+   "subclass": "Path of the World Tree",
+   "level": 8,
+   "species": {
+    "name": "Orc"
+   },
+   "background": {
+    "name": "Soldier",
+    "plus2": "str",
+    "plus1": "con"
+   },
+   "skilled": {},
+   "baseScores": {
+    "str": 15,
+    "con": 14,
+    "dex": 13,
+    "wis": 12,
+    "cha": 10,
+    "int": 8
+   },
+   "classSkills": [
+    "Survival",
+    "Animal Handling"
+   ],
+   "levelUps": [
+    {
+     "level": 3,
+     "kind": "subclass",
+     "name": "Path of the World Tree"
+    },
+    {
+     "level": 3,
+     "kind": "skills",
+     "feature": "Primal Knowledge",
+     "skills": [
+      "Perception"
+     ]
+    },
+    {
+     "level": 4,
+     "kind": "asi",
+     "abilities": {
+      "str": 1,
+      "con": 1
+     }
+    },
+    {
+     "level": 8,
+     "kind": "asi",
+     "abilities": {
+      "str": 2
+     }
+    }
+   ],
+   "equipment": [
+    {
+     "name": "Leather Armor",
+     "equipped": true,
+     "ref": {
+      "name": "Leather Armor",
+      "source": "XPHB"
+     }
+    },
+    {
+     "name": "Dagger",
+     "equipped": true,
+     "ref": {
+      "name": "Dagger",
+      "source": "XPHB"
+     }
+    },
+    {
+     "name": "Bracers of Defense",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Bracers of Defense",
+      "source": "XDMG"
+     }
+    },
+    {
+     "name": "Ioun Stone of Protection",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Ioun Stone, Protection",
+      "source": "XDMG"
+     }
+    },
+    {
+     "name": "Ioun Stone of Agility",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Ioun Stone, Agility",
+      "source": "XDMG"
+     }
+    },
+    {
+     "name": "Cloak of Protection",
+     "equipped": true,
+     "attune": true,
+     "overLimit": true,
+     "ref": {
+      "name": "Cloak of Protection",
+      "source": "XDMG"
+     }
+    }
+   ],
+   "expected": {
+    "level": 8,
+    "proficiencyBonus": 3,
+    "abilities": {
+     "str": 20,
+     "con": 16,
+     "dex": 15,
+     "wis": 12,
+     "cha": 10,
+     "int": 8
+    },
+    "saves": {
+     "str": 8,
+     "dex": 2,
+     "con": 6,
+     "int": -1,
+     "wis": 1,
+     "cha": 0
+    },
+    "skills": {
+     "Acrobatics": 2,
+     "Animal Handling": 4,
+     "Arcana": -1,
+     "Athletics": 8,
+     "Deception": 0,
+     "History": -1,
+     "Insight": 1,
+     "Intimidation": 3,
+     "Investigation": -1,
+     "Medicine": 1,
+     "Nature": -1,
+     "Perception": 4,
+     "Performance": 0,
+     "Persuasion": 0,
+     "Religion": -1,
+     "Sleight of Hand": 2,
+     "Stealth": 2,
+     "Survival": 4
+    },
+    "initiative": 2,
+    "passivePerception": 14,
+    "ac": 14,
+    "hpMax": 85,
+    "speed": 40,
+    "darkvision": 120,
+    "weaponMastery": 3,
+    "spellcasting": null,
+    "alwaysPrepared": [],
+    "resources": {
+     "rage": 4,
+     "adrenalineRush": 3,
+     "relentlessEndurance": 1
+    },
+    "attuned": [
+     "Bracers of Defense",
+     "Ioun Stone of Protection",
+     "Ioun Stone of Agility"
+    ]
+   },
+   "sources": [
+    "http://dnd2024.wikidot.com/background:soldier",
+    "http://dnd2024.wikidot.com/barbarian:main",
+    "http://dnd2024.wikidot.com/barbarian:path-of-the-world-tree",
+    "http://dnd2024.wikidot.com/magic-item:bracers-of-defense",
+    "http://dnd2024.wikidot.com/magic-item:cloak-of-protection",
+    "http://dnd2024.wikidot.com/magic-item:ioun-stone",
+    "http://dnd2024.wikidot.com/species:orc",
+    "https://roll20.net/compendium/dnd5e/Rules:Armor?expansion=33335",
+    "https://www.dndbeyond.com/forums/rules-game-mechanics/49966-double-advantage-is-there-any-rule-against-it/next"
+   ]
+  },
+  {
+   "id": "barbarian-zealot",
+   "class_": "Barbarian",
+   "subclass": "Path of the Zealot",
+   "level": 15,
+   "species": {
+    "name": "Dwarf"
+   },
+   "background": {
+    "name": "Acolyte",
+    "plus2": "cha",
+    "plus1": "int"
+   },
+   "skilled": {},
+   "baseScores": {
+    "str": 15,
+    "con": 14,
+    "dex": 13,
+    "int": 12,
+    "cha": 10,
+    "wis": 8
+   },
+   "classSkills": [
+    "Animal Handling",
+    "Perception"
+   ],
+   "levelUps": [
+    {
+     "level": 3,
+     "kind": "subclass",
+     "name": "Path of the Zealot"
+    },
+    {
+     "level": 3,
+     "kind": "skills",
+     "feature": "Primal Knowledge",
+     "skills": [
+      "Intimidation"
+     ]
+    },
+    {
+     "level": 4,
+     "kind": "asi",
+     "abilities": {
+      "str": 1,
+      "con": 1
+     }
+    },
+    {
+     "level": 8,
+     "kind": "asi",
+     "abilities": {
+      "str": 2
+     }
+    },
+    {
+     "level": 12,
+     "kind": "asi",
+     "abilities": {
+      "str": 1,
+      "con": 1
+     }
+    }
+   ],
+   "equipment": [
+    {
+     "name": "Shield",
+     "equipped": true,
+     "ref": {
+      "name": "Shield",
+      "source": "XPHB"
+     }
+    },
+    {
+     "name": "Dagger",
+     "equipped": true,
+     "ref": {
+      "name": "Dagger",
+      "source": "XPHB"
+     }
+    },
+    {
+     "name": "Amulet of Health",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Amulet of Health",
+      "source": "XDMG"
+     }
+    },
+    {
+     "name": "Ioun Stone of Agility",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Ioun Stone, Agility",
+      "source": "XDMG"
+     }
+    },
+    {
+     "name": "Ioun Stone of Protection",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Ioun Stone, Protection",
+      "source": "XDMG"
+     }
+    },
+    {
+     "name": "Ring of Protection",
+     "equipped": true,
+     "attune": true,
+     "overLimit": true,
+     "ref": {
+      "name": "Ring of Protection",
+      "source": "XDMG"
+     }
+    }
+   ],
+   "expected": {
+    "level": 15,
+    "proficiencyBonus": 5,
+    "abilities": {
+     "str": 19,
+     "con": 19,
+     "dex": 15,
+     "int": 13,
+     "cha": 12,
+     "wis": 8
+    },
+    "saves": {
+     "str": 9,
+     "dex": 2,
+     "con": 9,
+     "int": 1,
+     "wis": -1,
+     "cha": 1
+    },
+    "skills": {
+     "Acrobatics": 2,
+     "Animal Handling": 4,
+     "Arcana": 1,
+     "Athletics": 4,
+     "Deception": 1,
+     "History": 1,
+     "Insight": 4,
+     "Intimidation": 6,
+     "Investigation": 1,
+     "Medicine": -1,
+     "Nature": 1,
+     "Perception": 4,
+     "Performance": 1,
+     "Persuasion": 1,
+     "Religion": 6,
+     "Sleight of Hand": 2,
+     "Stealth": 2,
+     "Survival": -1
+    },
+    "initiative": 2,
+    "passivePerception": 14,
+    "ac": 19,
+    "hpMax": 185,
+    "speed": 40,
+    "darkvision": 120,
+    "weaponMastery": 4,
+    "spellcasting": null,
+    "alwaysPrepared": [],
+    "resources": {
+     "rage": 5,
+     "warriorOfTheGods": 6,
+     "stonecunning": 5
+    },
+    "attuned": [
+     "Amulet of Health",
+     "Ioun Stone of Agility",
+     "Ioun Stone of Protection"
+    ]
+   },
+   "sources": [
+    "http://dnd2024.wikidot.com/background:acolyte",
+    "http://dnd2024.wikidot.com/barbarian:main",
+    "http://dnd2024.wikidot.com/barbarian:path-of-the-zealot",
+    "http://dnd2024.wikidot.com/magic-item:amulet-of-health",
+    "http://dnd2024.wikidot.com/magic-item:ioun-stone",
+    "http://dnd2024.wikidot.com/magic-item:ring-of-protection",
+    "http://dnd2024.wikidot.com/species:dwarf",
+    "https://roll20.net/compendium/dnd5e/Rules:Armor?expansion=33335",
+    "https://www.dndbeyond.com/forums/rules-game-mechanics/49966-double-advantage-is-there-any-rule-against-it/next"
+   ]
+  },
+  {
+   "id": "bard-of-dance",
+   "class_": "Bard",
+   "subclass": "College of Dance",
+   "level": 11,
+   "species": {
+    "name": "Halfling"
+   },
+   "background": {
+    "name": "Acolyte",
+    "plus2": "cha",
+    "plus1": "int"
+   },
+   "skilled": {},
+   "baseScores": {
+    "cha": 15,
+    "dex": 14,
+    "con": 13,
+    "str": 12,
+    "int": 10,
+    "wis": 8
+   },
+   "classSkills": [
+    "Survival",
+    "Arcana",
+    "Persuasion"
+   ],
+   "levelUps": [
+    {
+     "level": 2,
+     "kind": "expertise",
+     "feature": "Expertise",
+     "skills": [
+      "Religion",
+      "Survival"
+     ]
+    },
+    {
+     "level": 3,
+     "kind": "subclass",
+     "name": "College of Dance"
+    },
+    {
+     "level": 4,
+     "kind": "asi",
+     "abilities": {
+      "cha": 2
+     }
+    },
+    {
+     "level": 8,
+     "kind": "asi",
+     "abilities": {
+      "cha": 1,
+      "dex": 1
+     }
+    },
+    {
+     "level": 9,
+     "kind": "expertise",
+     "feature": "Expertise",
+     "skills": [
+      "Insight",
+      "Persuasion"
+     ]
+    }
+   ],
+   "equipment": [
+    {
+     "name": "Dagger",
+     "equipped": true,
+     "ref": {
+      "name": "Dagger",
+      "source": "XPHB"
+     }
+    },
+    {
+     "name": "Belt of Hill Giant Strength",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Belt of Hill Giant Strength",
+      "source": "XDMG"
+     }
+    }
+   ],
+   "expected": {
+    "level": 11,
+    "proficiencyBonus": 4,
+    "abilities": {
+     "cha": 20,
+     "dex": 15,
+     "con": 13,
+     "str": 21,
+     "int": 11,
+     "wis": 8
+    },
+    "saves": {
+     "str": 5,
+     "dex": 6,
+     "con": 1,
+     "int": 0,
+     "wis": -1,
+     "cha": 9
+    },
+    "skills": {
+     "Acrobatics": 4,
+     "Animal Handling": 1,
+     "Arcana": 4,
+     "Athletics": 7,
+     "Deception": 7,
+     "History": 2,
+     "Insight": 7,
+     "Intimidation": 7,
+     "Investigation": 2,
+     "Medicine": 1,
+     "Nature": 2,
+     "Perception": 1,
+     "Performance": 7,
+     "Persuasion": 13,
+     "Religion": 8,
+     "Sleight of Hand": 4,
+     "Stealth": 4,
+     "Survival": 7
+    },
+    "initiative": 2,
+    "passivePerception": 11,
+    "ac": 17,
+    "hpMax": 69,
+    "speed": 30,
+    "darkvision": 0,
+    "weaponMastery": 0,
+    "spellcasting": {
+     "ability": "cha",
+     "dc": 17,
+     "attack": 9,
+     "prepared": 16,
+     "cantrips": 4,
+     "slots": [
+      4,
+      3,
+      3,
+      3,
+      2,
+      1,
+      0,
+      0,
+      0
+     ]
+    },
+    "alwaysPrepared": [],
+    "resources": {
+     "bardicInspiration": 5
+    },
+    "attuned": [
+     "Belt of Hill Giant Strength"
+    ]
+   },
+   "sources": [
+    "http://dnd2024.wikidot.com/background:acolyte",
+    "http://dnd2024.wikidot.com/bard:college-of-dance",
+    "http://dnd2024.wikidot.com/bard:main",
+    "http://dnd2024.wikidot.com/magic-item:belt-of-giant-strength",
+    "http://dnd2024.wikidot.com/species:halfling",
+    "https://roll20.net/compendium/dnd5e/Rules:Armor?expansion=33335",
+    "https://www.dndbeyond.com/forums/rules-game-mechanics/49966-double-advantage-is-there-any-rule-against-it/next"
+   ]
+  },
+  {
+   "id": "bard-of-glamour",
+   "class_": "Bard",
+   "subclass": "College of Glamour",
+   "level": 11,
+   "species": {
+    "name": "Goliath"
+   },
+   "background": {
+    "name": "Sage",
+    "plus1": [
+     "con",
+     "int",
+     "wis"
+    ]
+   },
+   "skilled": {},
+   "baseScores": {
+    "cha": 15,
+    "dex": 14,
+    "con": 13,
+    "int": 12,
+    "str": 10,
+    "wis": 8
+   },
+   "classSkills": [
+    "Stealth",
+    "Religion",
+    "Acrobatics"
+   ],
+   "levelUps": [
+    {
+     "level": 2,
+     "kind": "expertise",
+     "feature": "Expertise",
+     "skills": [
+      "Acrobatics",
+      "Arcana"
+     ]
+    },
+    {
+     "level": 3,
+     "kind": "subclass",
+     "name": "College of Glamour"
+    },
+    {
+     "level": 4,
+     "kind": "asi",
+     "abilities": {
+      "cha": 1,
+      "dex": 1
+     }
+    },
+    {
+     "level": 8,
+     "kind": "asi",
+     "abilities": {
+      "cha": 2
+     }
+    },
+    {
+     "level": 9,
+     "kind": "expertise",
+     "feature": "Expertise",
+     "skills": [
+      "History",
+      "Stealth"
+     ]
+    }
+   ],
+   "equipment": [
+    {
+     "name": "Leather Armor",
+     "equipped": true,
+     "ref": {
+      "name": "Leather Armor",
+      "source": "XPHB"
+     }
+    },
+    {
+     "name": "Dagger",
+     "equipped": true,
+     "ref": {
+      "name": "Dagger",
+      "source": "XPHB"
+     }
+    },
+    {
+     "name": "Bracers of Defense",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Bracers of Defense",
+      "source": "XDMG"
+     }
+    },
+    {
+     "name": "Ioun Stone of Fortitude",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Ioun Stone, Fortitude",
+      "source": "XDMG"
+     }
+    }
+   ],
+   "expected": {
+    "level": 11,
+    "proficiencyBonus": 4,
+    "abilities": {
+     "cha": 18,
+     "dex": 15,
+     "con": 16,
+     "int": 13,
+     "str": 10,
+     "wis": 9
+    },
+    "saves": {
+     "str": 0,
+     "dex": 6,
+     "con": 3,
+     "int": 1,
+     "wis": -1,
+     "cha": 8
+    },
+    "skills": {
+     "Acrobatics": 10,
+     "Animal Handling": 1,
+     "Arcana": 9,
+     "Athletics": 2,
+     "Deception": 6,
+     "History": 9,
+     "Insight": 1,
+     "Intimidation": 6,
+     "Investigation": 3,
+     "Medicine": 1,
+     "Nature": 3,
+     "Perception": 1,
+     "Performance": 6,
+     "Persuasion": 6,
+     "Religion": 5,
+     "Sleight of Hand": 4,
+     "Stealth": 10,
+     "Survival": 1
+    },
+    "initiative": 2,
+    "passivePerception": 11,
+    "ac": 13,
+    "hpMax": 91,
+    "speed": 35,
+    "darkvision": 0,
+    "weaponMastery": 0,
+    "spellcasting": {
+     "ability": "cha",
+     "dc": 16,
+     "attack": 8,
+     "prepared": 16,
+     "cantrips": 4,
+     "slots": [
+      4,
+      3,
+      3,
+      3,
+      2,
+      1,
+      0,
+      0,
+      0
+     ]
+    },
+    "alwaysPrepared": [
+     "Charm Person",
+     "Command",
+     "Mirror Image"
+    ],
+    "resources": {
+     "bardicInspiration": 4,
+     "giantAncestry": 4
+    },
+    "attuned": [
+     "Bracers of Defense",
+     "Ioun Stone of Fortitude"
+    ]
+   },
+   "sources": [
+    "http://dnd2024.wikidot.com/background:sage",
+    "http://dnd2024.wikidot.com/bard:college-of-glamour",
+    "http://dnd2024.wikidot.com/bard:main",
+    "http://dnd2024.wikidot.com/magic-item:bracers-of-defense",
+    "http://dnd2024.wikidot.com/magic-item:ioun-stone",
+    "http://dnd2024.wikidot.com/species:goliath",
+    "https://roll20.net/compendium/dnd5e/Rules:Armor?expansion=33335",
+    "https://www.dndbeyond.com/forums/rules-game-mechanics/49966-double-advantage-is-there-any-rule-against-it/next"
+   ]
+  },
+  {
+   "id": "bard-of-lore",
+   "class_": "Bard",
+   "subclass": "College of Lore",
+   "level": 7,
+   "species": {
+    "name": "Elf",
+    "lineage": "High Elf",
+    "skill": "Insight"
+   },
+   "background": {
+    "name": "Noble",
+    "plus1": [
+     "cha",
+     "int",
+     "str"
+    ]
+   },
+   "skilled": {
+    "background": [
+     "Perception",
+     "Intimidation",
+     "Performance"
+    ]
+   },
+   "baseScores": {
+    "cha": 15,
+    "dex": 14,
+    "con": 13,
+    "int": 12,
+    "wis": 10,
+    "str": 8
+   },
+   "classSkills": [
+    "Stealth",
+    "Medicine",
+    "Acrobatics"
+   ],
+   "levelUps": [
+    {
+     "level": 2,
+     "kind": "expertise",
+     "feature": "Expertise",
+     "skills": [
+      "Perception",
+      "Stealth"
+     ]
+    },
+    {
+     "level": 3,
+     "kind": "subclass",
+     "name": "College of Lore"
+    },
+    {
+     "level": 3,
+     "kind": "skills",
+     "feature": "Bonus Proficiencies",
+     "skills": [
+      "Deception",
+      "Sleight of Hand",
+      "Survival"
+     ]
+    },
+    {
+     "level": 4,
+     "kind": "asi",
+     "abilities": {
+      "cha": 1,
+      "dex": 1
+     }
+    }
+   ],
+   "equipment": [
+    {
+     "name": "Padded Armor",
+     "equipped": true,
+     "ref": {
+      "name": "Padded Armor",
+      "source": "XPHB"
+     }
+    },
+    {
+     "name": "Dagger",
+     "equipped": true,
+     "ref": {
+      "name": "Dagger",
+      "source": "XPHB"
+     }
+    },
+    {
+     "name": "Amulet of Health",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Amulet of Health",
+      "source": "XDMG"
+     }
+    },
+    {
+     "name": "Ioun Stone of Fortitude",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Ioun Stone, Fortitude",
+      "source": "XDMG"
+     }
+    },
+    {
+     "name": "Bracers of Defense",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Bracers of Defense",
+      "source": "XDMG"
+     }
+    },
+    {
+     "name": "Belt of Hill Giant Strength",
+     "equipped": true,
+     "attune": true,
+     "overLimit": true,
+     "ref": {
+      "name": "Belt of Hill Giant Strength",
+      "source": "XDMG"
+     }
+    }
+   ],
+   "expected": {
+    "level": 7,
+    "proficiencyBonus": 3,
+    "abilities": {
+     "cha": 17,
+     "dex": 15,
+     "con": 19,
+     "int": 13,
+     "wis": 10,
+     "str": 9
+    },
+    "saves": {
+     "str": -1,
+     "dex": 5,
+     "con": 4,
+     "int": 1,
+     "wis": 0,
+     "cha": 6
+    },
+    "skills": {
+     "Acrobatics": 5,
+     "Animal Handling": 1,
+     "Arcana": 2,
+     "Athletics": 0,
+     "Deception": 6,
+     "History": 4,
+     "Insight": 3,
+     "Intimidation": 6,
+     "Investigation": 2,
+     "Medicine": 3,
+     "Nature": 2,
+     "Perception": 6,
+     "Performance": 6,
+     "Persuasion": 6,
+     "Religion": 2,
+     "Sleight of Hand": 5,
+     "Stealth": 8,
+     "Survival": 3
+    },
+    "initiative": 2,
+    "passivePerception": 16,
+    "ac": 13,
+    "hpMax": 66,
+    "speed": 30,
+    "darkvision": 60,
+    "weaponMastery": 0,
+    "spellcasting": {
+     "ability": "cha",
+     "dc": 14,
+     "attack": 6,
+     "prepared": 11,
+     "cantrips": 3,
+     "slots": [
+      4,
+      3,
+      3,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "alwaysPrepared": [],
+    "resources": {
+     "bardicInspiration": 3
+    },
+    "attuned": [
+     "Amulet of Health",
+     "Ioun Stone of Fortitude",
+     "Bracers of Defense"
+    ]
+   },
+   "sources": [
+    "http://dnd2024.wikidot.com/background:noble",
+    "http://dnd2024.wikidot.com/bard:college-of-lore",
+    "http://dnd2024.wikidot.com/bard:main",
+    "http://dnd2024.wikidot.com/feat:skilled",
+    "http://dnd2024.wikidot.com/magic-item:amulet-of-health",
+    "http://dnd2024.wikidot.com/magic-item:belt-of-giant-strength",
+    "http://dnd2024.wikidot.com/magic-item:bracers-of-defense",
+    "http://dnd2024.wikidot.com/magic-item:ioun-stone",
+    "http://dnd2024.wikidot.com/species:elf",
+    "https://roll20.net/compendium/dnd5e/Rules:Armor?expansion=33335",
+    "https://www.dndbeyond.com/forums/rules-game-mechanics/49966-double-advantage-is-there-any-rule-against-it/next"
+   ]
+  },
+  {
+   "id": "bard-of-valor",
+   "class_": "Bard",
+   "subclass": "College of Valor",
+   "level": 4,
+   "species": {
+    "name": "Goliath"
+   },
+   "background": {
+    "name": "Soldier",
+    "plus2": "dex",
+    "plus1": "con"
+   },
+   "skilled": {},
+   "baseScores": {
+    "cha": 15,
+    "dex": 14,
+    "con": 13,
+    "str": 12,
+    "wis": 10,
+    "int": 8
+   },
+   "classSkills": [
+    "Survival",
+    "Medicine",
+    "History"
+   ],
+   "levelUps": [
+    {
+     "level": 2,
+     "kind": "expertise",
+     "feature": "Expertise",
+     "skills": [
+      "Medicine",
+      "Survival"
+     ]
+    },
+    {
+     "level": 3,
+     "kind": "subclass",
+     "name": "College of Valor"
+    },
+    {
+     "level": 4,
+     "kind": "asi",
+     "abilities": {
+      "cha": 2
+     }
+    }
+   ],
+   "equipment": [
+    {
+     "name": "Half Plate Armor",
+     "equipped": true,
+     "ref": {
+      "name": "Half Plate Armor",
+      "source": "XPHB"
+     }
+    },
+    {
+     "name": "Dagger",
+     "equipped": true,
+     "ref": {
+      "name": "Dagger",
+      "source": "XPHB"
+     }
+    },
+    {
+     "name": "Cloak of Protection",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Cloak of Protection",
+      "source": "XDMG"
+     }
+    },
+    {
+     "name": "Ioun Stone of Fortitude",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Ioun Stone, Fortitude",
+      "source": "XDMG"
+     }
+    },
+    {
+     "name": "Bracers of Defense",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Bracers of Defense",
+      "source": "XDMG"
+     }
+    },
+    {
+     "name": "Amulet of Health",
+     "equipped": true,
+     "attune": true,
+     "overLimit": true,
+     "ref": {
+      "name": "Amulet of Health",
+      "source": "XDMG"
+     }
+    }
+   ],
+   "expected": {
+    "level": 4,
+    "proficiencyBonus": 2,
+    "abilities": {
+     "cha": 17,
+     "dex": 16,
+     "con": 16,
+     "str": 12,
+     "wis": 10,
+     "int": 8
+    },
+    "saves": {
+     "str": 2,
+     "dex": 6,
+     "con": 4,
+     "int": 0,
+     "wis": 1,
+     "cha": 6
+    },
+    "skills": {
+     "Acrobatics": 4,
+     "Animal Handling": 1,
+     "Arcana": 0,
+     "Athletics": 3,
+     "Deception": 4,
+     "History": 1,
+     "Insight": 1,
+     "Intimidation": 5,
+     "Investigation": 0,
+     "Medicine": 4,
+     "Nature": 0,
+     "Perception": 1,
+     "Performance": 4,
+     "Persuasion": 4,
+     "Religion": 0,
+     "Sleight of Hand": 4,
+     "Stealth": 4,
+     "Survival": 4
+    },
+    "initiative": 3,
+    "passivePerception": 11,
+    "ac": 18,
+    "hpMax": 35,
+    "speed": 35,
+    "darkvision": 0,
+    "weaponMastery": 0,
+    "spellcasting": {
+     "ability": "cha",
+     "dc": 13,
+     "attack": 5,
+     "prepared": 7,
+     "cantrips": 3,
+     "slots": [
+      4,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "alwaysPrepared": [],
+    "resources": {
+     "bardicInspiration": 3,
+     "giantAncestry": 2
+    },
+    "attuned": [
+     "Cloak of Protection",
+     "Ioun Stone of Fortitude",
+     "Bracers of Defense"
+    ]
+   },
+   "sources": [
+    "http://dnd2024.wikidot.com/background:soldier",
+    "http://dnd2024.wikidot.com/bard:college-of-valor",
+    "http://dnd2024.wikidot.com/bard:main",
+    "http://dnd2024.wikidot.com/magic-item:amulet-of-health",
+    "http://dnd2024.wikidot.com/magic-item:bracers-of-defense",
+    "http://dnd2024.wikidot.com/magic-item:cloak-of-protection",
+    "http://dnd2024.wikidot.com/magic-item:ioun-stone",
+    "http://dnd2024.wikidot.com/species:goliath",
+    "https://roll20.net/compendium/dnd5e/Rules:Armor?expansion=33335",
+    "https://www.dndbeyond.com/forums/rules-game-mechanics/49966-double-advantage-is-there-any-rule-against-it/next"
+   ]
+  },
+  {
+   "id": "cleric-life-domain",
+   "class_": "Cleric",
+   "subclass": "Life Domain",
+   "level": 19,
+   "species": {
+    "name": "Dwarf"
+   },
+   "background": {
+    "name": "Wayfarer",
+    "plus2": "wis",
+    "plus1": "cha"
+   },
+   "skilled": {},
+   "baseScores": {
+    "wis": 15,
+    "con": 14,
+    "str": 13,
+    "dex": 12,
+    "cha": 10,
+    "int": 8
+   },
+   "classSkills": [
+    "Persuasion",
+    "Medicine"
+   ],
+   "levelUps": [
+    {
+     "level": 1,
+     "kind": "divineOrder",
+     "name": "Protector"
+    },
+    {
+     "level": 3,
+     "kind": "subclass",
+     "name": "Life Domain"
+    },
+    {
+     "level": 4,
+     "kind": "asi",
+     "abilities": {
+      "wis": 2
+     }
+    },
+    {
+     "level": 8,
+     "kind": "asi",
+     "abilities": {
+      "wis": 1,
+      "con": 1
+     }
+    },
+    {
+     "level": 12,
+     "kind": "asi",
+     "abilities": {
+      "con": 2
+     }
+    },
+    {
+     "level": 16,
+     "kind": "asi",
+     "abilities": {
+      "con": 2
+     }
+    },
+    {
+     "level": 19,
+     "kind": "asi",
+     "abilities": {
+      "con": 1,
+      "str": 1
+     }
+    }
+   ],
+   "equipment": [
+    {
+     "name": "Splint Armor",
+     "equipped": true,
+     "ref": {
+      "name": "Splint Armor",
+      "source": "XPHB"
+     }
+    },
+    {
+     "name": "Dagger",
+     "equipped": true,
+     "ref": {
+      "name": "Dagger",
+      "source": "XPHB"
+     }
+    },
+    {
+     "name": "Ring of Protection",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Ring of Protection",
+      "source": "XDMG"
+     }
+    },
+    {
+     "name": "Ioun Stone of Agility",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Ioun Stone, Agility",
+      "source": "XDMG"
+     }
+    }
+   ],
+   "expected": {
+    "level": 19,
+    "proficiencyBonus": 6,
+    "abilities": {
+     "wis": 20,
+     "con": 20,
+     "str": 14,
+     "dex": 14,
+     "cha": 11,
+     "int": 8
+    },
+    "saves": {
+     "str": 3,
+     "dex": 3,
+     "con": 6,
+     "int": 0,
+     "wis": 12,
+     "cha": 7
+    },
+    "skills": {
+     "Acrobatics": 2,
+     "Animal Handling": 5,
+     "Arcana": -1,
+     "Athletics": 2,
+     "Deception": 0,
+     "History": -1,
+     "Insight": 11,
+     "Intimidation": 0,
+     "Investigation": -1,
+     "Medicine": 11,
+     "Nature": -1,
+     "Perception": 5,
+     "Performance": 0,
+     "Persuasion": 6,
+     "Religion": -1,
+     "Sleight of Hand": 2,
+     "Stealth": 8,
+     "Survival": 5
+    },
+    "initiative": 2,
+    "passivePerception": 15,
+    "ac": 18,
+    "hpMax": 212,
+    "speed": 20,
+    "darkvision": 120,
+    "weaponMastery": 0,
+    "spellcasting": {
+     "ability": "wis",
+     "dc": 19,
+     "attack": 11,
+     "prepared": 21,
+     "cantrips": 5,
+     "slots": [
+      4,
+      3,
+      3,
+      3,
+      3,
+      2,
+      1,
+      1,
+      1
+     ]
+    },
+    "alwaysPrepared": [
+     "Aid",
+     "Aura of Life",
+     "Bless",
+     "Cure Wounds",
+     "Death Ward",
+     "Greater Restoration",
+     "Lesser Restoration",
+     "Mass Cure Wounds",
+     "Mass Healing Word",
+     "Revivify"
+    ],
+    "resources": {
+     "channelDivinity": 4,
+     "luck": 6,
+     "stonecunning": 6
+    },
+    "attuned": [
+     "Ring of Protection",
+     "Ioun Stone of Agility"
+    ]
+   },
+   "sources": [
+    "http://dnd2024.wikidot.com/background:wayfarer",
+    "http://dnd2024.wikidot.com/cleric:life-domain",
+    "http://dnd2024.wikidot.com/cleric:main",
+    "http://dnd2024.wikidot.com/feat:lucky",
+    "http://dnd2024.wikidot.com/magic-item:ioun-stone",
+    "http://dnd2024.wikidot.com/magic-item:ring-of-protection",
+    "http://dnd2024.wikidot.com/species:dwarf",
+    "https://roll20.net/compendium/dnd5e/Rules:Armor?expansion=33335",
+    "https://www.dndbeyond.com/forums/rules-game-mechanics/49966-double-advantage-is-there-any-rule-against-it/next"
+   ]
+  },
+  {
+   "id": "cleric-light-domain",
+   "class_": "Cleric",
+   "subclass": "Light Domain",
+   "level": 7,
+   "species": {
+    "name": "Dwarf"
+   },
+   "background": {
+    "name": "Wayfarer",
+    "plus1": [
+     "cha",
+     "dex",
+     "wis"
+    ]
+   },
+   "skilled": {},
+   "baseScores": {
+    "wis": 15,
+    "con": 14,
+    "str": 13,
+    "int": 12,
+    "dex": 10,
+    "cha": 8
+   },
+   "classSkills": [
+    "Religion",
+    "History"
+   ],
+   "levelUps": [
+    {
+     "level": 1,
+     "kind": "divineOrder",
+     "name": "Thaumaturge"
+    },
+    {
+     "level": 3,
+     "kind": "subclass",
+     "name": "Light Domain"
+    },
+    {
+     "level": 4,
+     "kind": "asi",
+     "abilities": {
+      "wis": 2
+     }
+    }
+   ],
+   "equipment": [
+    {
+     "name": "Hide Armor",
+     "equipped": true,
+     "ref": {
+      "name": "Hide Armor",
+      "source": "XPHB"
+     }
+    },
+    {
+     "name": "Shield",
+     "equipped": true,
+     "ref": {
+      "name": "Shield",
+      "source": "XPHB"
+     }
+    },
+    {
+     "name": "Dagger",
+     "equipped": true,
+     "ref": {
+      "name": "Dagger",
+      "source": "XPHB"
+     }
+    },
+    {
+     "name": "Ioun Stone of Protection",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Ioun Stone, Protection",
+      "source": "XDMG"
+     }
+    },
+    {
+     "name": "Cloak of Protection",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Cloak of Protection",
+      "source": "XDMG"
+     }
+    },
+    {
+     "name": "Ring of Protection",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Ring of Protection",
+      "source": "XDMG"
+     }
+    },
+    {
+     "name": "Ioun Stone of Agility",
+     "equipped": true,
+     "attune": true,
+     "overLimit": true,
+     "ref": {
+      "name": "Ioun Stone, Agility",
+      "source": "XDMG"
+     }
+    }
+   ],
+   "expected": {
+    "level": 7,
+    "proficiencyBonus": 3,
+    "abilities": {
+     "wis": 18,
+     "con": 14,
+     "str": 13,
+     "int": 12,
+     "dex": 11,
+     "cha": 9
+    },
+    "saves": {
+     "str": 3,
+     "dex": 2,
+     "con": 4,
+     "int": 3,
+     "wis": 9,
+     "cha": 4
+    },
+    "skills": {
+     "Acrobatics": 0,
+     "Animal Handling": 4,
+     "Arcana": 5,
+     "Athletics": 1,
+     "Deception": -1,
+     "History": 4,
+     "Insight": 7,
+     "Intimidation": -1,
+     "Investigation": 1,
+     "Medicine": 4,
+     "Nature": 1,
+     "Perception": 4,
+     "Performance": -1,
+     "Persuasion": -1,
+     "Religion": 8,
+     "Sleight of Hand": 0,
+     "Stealth": 3,
+     "Survival": 4
+    },
+    "initiative": 0,
+    "passivePerception": 14,
+    "ac": 17,
+    "hpMax": 59,
+    "speed": 30,
+    "darkvision": 120,
+    "weaponMastery": 0,
+    "spellcasting": {
+     "ability": "wis",
+     "dc": 15,
+     "attack": 7,
+     "prepared": 11,
+     "cantrips": 4,
+     "slots": [
+      4,
+      3,
+      3,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "alwaysPrepared": [
+     "Arcane Eye",
+     "Burning Hands",
+     "Daylight",
+     "Faerie Fire",
+     "Fireball",
+     "Scorching Ray",
+     "See Invisibility",
+     "Wall of Fire"
+    ],
+    "resources": {
+     "channelDivinity": 3,
+     "wardingFlare": 4,
+     "luck": 3,
+     "stonecunning": 3
+    },
+    "attuned": [
+     "Ioun Stone of Protection",
+     "Cloak of Protection",
+     "Ring of Protection"
+    ]
+   },
+   "sources": [
+    "http://dnd2024.wikidot.com/background:wayfarer",
+    "http://dnd2024.wikidot.com/cleric:light-domain",
+    "http://dnd2024.wikidot.com/cleric:main",
+    "http://dnd2024.wikidot.com/feat:lucky",
+    "http://dnd2024.wikidot.com/magic-item:cloak-of-protection",
+    "http://dnd2024.wikidot.com/magic-item:ioun-stone",
+    "http://dnd2024.wikidot.com/magic-item:ring-of-protection",
+    "http://dnd2024.wikidot.com/species:dwarf",
+    "https://roll20.net/compendium/dnd5e/Rules:Armor?expansion=33335",
+    "https://www.dndbeyond.com/forums/rules-game-mechanics/49966-double-advantage-is-there-any-rule-against-it/next"
+   ]
+  },
+  {
+   "id": "cleric-trickery-domain",
+   "class_": "Cleric",
+   "subclass": "Trickery Domain",
+   "level": 6,
+   "species": {
+    "name": "Orc"
+   },
+   "background": {
+    "name": "Noble",
+    "plus2": "str",
+    "plus1": "cha"
+   },
+   "skilled": {
+    "background": [
+     "Insight",
+     "Stealth",
+     "Perception"
+    ]
+   },
+   "baseScores": {
+    "wis": 15,
+    "con": 14,
+    "str": 13,
+    "dex": 12,
+    "cha": 10,
+    "int": 8
+   },
+   "classSkills": [
+    "Medicine",
+    "Religion"
+   ],
+   "levelUps": [
+    {
+     "level": 1,
+     "kind": "divineOrder",
+     "name": "Protector"
+    },
+    {
+     "level": 3,
+     "kind": "subclass",
+     "name": "Trickery Domain"
+    },
+    {
+     "level": 4,
+     "kind": "asi",
+     "abilities": {
+      "wis": 2
+     }
+    }
+   ],
+   "equipment": [
+    {
+     "name": "Hide Armor",
+     "equipped": true,
+     "ref": {
+      "name": "Hide Armor",
+      "source": "XPHB"
+     }
+    },
+    {
+     "name": "Dagger",
+     "equipped": true,
+     "ref": {
+      "name": "Dagger",
+      "source": "XPHB"
+     }
+    },
+    {
+     "name": "Ring of Protection",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Ring of Protection",
+      "source": "XDMG"
+     }
+    }
+   ],
+   "expected": {
+    "level": 6,
+    "proficiencyBonus": 3,
+    "abilities": {
+     "wis": 17,
+     "con": 14,
+     "str": 15,
+     "dex": 12,
+     "cha": 11,
+     "int": 8
+    },
+    "saves": {
+     "str": 3,
+     "dex": 2,
+     "con": 3,
+     "int": 0,
+     "wis": 7,
+     "cha": 4
+    },
+    "skills": {
+     "Acrobatics": 1,
+     "Animal Handling": 3,
+     "Arcana": -1,
+     "Athletics": 2,
+     "Deception": 0,
+     "History": 2,
+     "Insight": 6,
+     "Intimidation": 0,
+     "Investigation": -1,
+     "Medicine": 6,
+     "Nature": -1,
+     "Perception": 6,
+     "Performance": 0,
+     "Persuasion": 3,
+     "Religion": 2,
+     "Sleight of Hand": 1,
+     "Stealth": 4,
+     "Survival": 3
+    },
+    "initiative": 1,
+    "passivePerception": 16,
+    "ac": 14,
+    "hpMax": 45,
+    "speed": 30,
+    "darkvision": 120,
+    "weaponMastery": 0,
+    "spellcasting": {
+     "ability": "wis",
+     "dc": 14,
+     "attack": 6,
+     "prepared": 10,
+     "cantrips": 4,
+     "slots": [
+      4,
+      3,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "alwaysPrepared": [
+     "Charm Person",
+     "Disguise Self",
+     "Hypnotic Pattern",
+     "Invisibility",
+     "Nondetection",
+     "Pass without Trace"
+    ],
+    "resources": {
+     "channelDivinity": 3,
+     "adrenalineRush": 3,
+     "relentlessEndurance": 1
+    },
+    "attuned": [
+     "Ring of Protection"
+    ]
+   },
+   "sources": [
+    "http://dnd2024.wikidot.com/background:noble",
+    "http://dnd2024.wikidot.com/cleric:main",
+    "http://dnd2024.wikidot.com/cleric:trickery-domain",
+    "http://dnd2024.wikidot.com/feat:skilled",
+    "http://dnd2024.wikidot.com/magic-item:ring-of-protection",
+    "http://dnd2024.wikidot.com/species:orc",
+    "https://roll20.net/compendium/dnd5e/Rules:Armor?expansion=33335"
+   ]
+  },
+  {
+   "id": "cleric-war-domain",
+   "class_": "Cleric",
+   "subclass": "War Domain",
+   "level": 10,
+   "species": {
+    "name": "Dwarf"
+   },
+   "background": {
+    "name": "Acolyte",
+    "plus1": [
+     "cha",
+     "int",
+     "wis"
+    ]
+   },
+   "skilled": {},
+   "baseScores": {
+    "wis": 15,
+    "con": 14,
+    "str": 13,
+    "dex": 12,
+    "int": 10,
+    "cha": 8
+   },
+   "classSkills": [
+    "History",
+    "Medicine"
+   ],
+   "levelUps": [
+    {
+     "level": 1,
+     "kind": "divineOrder",
+     "name": "Protector"
+    },
+    {
+     "level": 3,
+     "kind": "subclass",
+     "name": "War Domain"
+    },
+    {
+     "level": 4,
+     "kind": "asi",
+     "abilities": {
+      "wis": 2
+     }
+    },
+    {
+     "level": 8,
+     "kind": "asi",
+     "abilities": {
+      "wis": 2
+     }
+    }
+   ],
+   "equipment": [
+    {
+     "name": "Scale Mail",
+     "equipped": true,
+     "ref": {
+      "name": "Scale Mail",
+      "source": "XPHB"
+     }
+    },
+    {
+     "name": "Shield",
+     "equipped": true,
+     "ref": {
+      "name": "Shield",
+      "source": "XPHB"
+     }
+    },
+    {
+     "name": "Dagger",
+     "equipped": true,
+     "ref": {
+      "name": "Dagger",
+      "source": "XPHB"
+     }
+    },
+    {
+     "name": "Belt of Hill Giant Strength",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Belt of Hill Giant Strength",
+      "source": "XDMG"
+     }
+    },
+    {
+     "name": "Bracers of Defense",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Bracers of Defense",
+      "source": "XDMG"
+     }
+    }
+   ],
+   "expected": {
+    "level": 10,
+    "proficiencyBonus": 4,
+    "abilities": {
+     "wis": 20,
+     "con": 14,
+     "str": 21,
+     "dex": 12,
+     "int": 11,
+     "cha": 9
+    },
+    "saves": {
+     "str": 5,
+     "dex": 1,
+     "con": 2,
+     "int": 0,
+     "wis": 9,
+     "cha": 3
+    },
+    "skills": {
+     "Acrobatics": 1,
+     "Animal Handling": 5,
+     "Arcana": 0,
+     "Athletics": 5,
+     "Deception": -1,
+     "History": 4,
+     "Insight": 9,
+     "Intimidation": -1,
+     "Investigation": 0,
+     "Medicine": 9,
+     "Nature": 0,
+     "Perception": 5,
+     "Performance": -1,
+     "Persuasion": -1,
+     "Religion": 4,
+     "Sleight of Hand": 1,
+     "Stealth": 1,
+     "Survival": 5
+    },
+    "initiative": 1,
+    "passivePerception": 15,
+    "ac": 17,
+    "hpMax": 83,
+    "speed": 30,
+    "darkvision": 120,
+    "weaponMastery": 0,
+    "spellcasting": {
+     "ability": "wis",
+     "dc": 17,
+     "attack": 9,
+     "prepared": 15,
+     "cantrips": 5,
+     "slots": [
+      4,
+      3,
+      3,
+      3,
+      2,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "alwaysPrepared": [
+     "Crusader's Mantle",
+     "Fire Shield",
+     "Freedom of Movement",
+     "Guiding Bolt",
+     "Hold Monster",
+     "Magic Weapon",
+     "Shield of Faith",
+     "Spirit Guardians",
+     "Spiritual Weapon",
+     "Steel Wind Strike"
+    ],
+    "resources": {
+     "channelDivinity": 3,
+     "warPriest": 5,
+     "stonecunning": 4
+    },
+    "attuned": [
+     "Belt of Hill Giant Strength",
+     "Bracers of Defense"
+    ]
+   },
+   "sources": [
+    "http://dnd2024.wikidot.com/background:acolyte",
+    "http://dnd2024.wikidot.com/cleric:main",
+    "http://dnd2024.wikidot.com/cleric:war-domain",
+    "http://dnd2024.wikidot.com/magic-item:belt-of-giant-strength",
+    "http://dnd2024.wikidot.com/magic-item:bracers-of-defense",
+    "http://dnd2024.wikidot.com/species:dwarf",
+    "https://roll20.net/compendium/dnd5e/Rules:Armor?expansion=33335",
+    "https://www.dndbeyond.com/forums/rules-game-mechanics/49966-double-advantage-is-there-any-rule-against-it/next"
+   ]
+  },
+  {
+   "id": "druid-land",
+   "class_": "Druid",
+   "subclass": "Circle of the Land",
+   "level": 11,
+   "species": {
+    "name": "Dwarf"
+   },
+   "background": {
+    "name": "Noble",
+    "plus2": "cha",
+    "plus1": "int"
+   },
+   "skilled": {
+    "background": [
+     "Survival",
+     "Arcana",
+     "Sleight of Hand"
+    ]
+   },
+   "baseScores": {
+    "wis": 15,
+    "con": 14,
+    "dex": 13,
+    "cha": 12,
+    "str": 10,
+    "int": 8
+   },
+   "classSkills": [
+    "Insight",
+    "Animal Handling"
+   ],
+   "levelUps": [
+    {
+     "level": 1,
+     "kind": "primalOrder",
+     "name": "Magician"
+    },
+    {
+     "level": 3,
+     "kind": "subclass",
+     "name": "Circle of the Land"
+    },
+    {
+     "level": 3,
+     "kind": "land",
+     "name": "Polar"
+    },
+    {
+     "level": 4,
+     "kind": "asi",
+     "abilities": {
+      "wis": 1,
+      "con": 1
+     }
+    },
+    {
+     "level": 8,
+     "kind": "asi",
+     "abilities": {
+      "wis": 1,
+      "con": 1
+     }
+    }
+   ],
+   "equipment": [
+    {
+     "name": "Leather Armor",
+     "equipped": true,
+     "ref": {
+      "name": "Leather Armor",
+      "source": "XPHB"
+     }
+    },
+    {
+     "name": "Shield",
+     "equipped": true,
+     "ref": {
+      "name": "Shield",
+      "source": "XPHB"
+     }
+    },
+    {
+     "name": "Dagger",
+     "equipped": true,
+     "ref": {
+      "name": "Dagger",
+      "source": "XPHB"
+     }
+    },
+    {
+     "name": "Ioun Stone of Protection",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Ioun Stone, Protection",
+      "source": "XDMG"
+     }
+    },
+    {
+     "name": "Belt of Hill Giant Strength",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Belt of Hill Giant Strength",
+      "source": "XDMG"
+     }
+    },
+    {
+     "name": "Cloak of Protection",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Cloak of Protection",
+      "source": "XDMG"
+     }
+    }
+   ],
+   "expected": {
+    "level": 11,
+    "proficiencyBonus": 4,
+    "abilities": {
+     "wis": 17,
+     "con": 16,
+     "dex": 13,
+     "cha": 14,
+     "str": 21,
+     "int": 9
+    },
+    "saves": {
+     "str": 6,
+     "dex": 2,
+     "con": 4,
+     "int": 4,
+     "wis": 8,
+     "cha": 3
+    },
+    "skills": {
+     "Acrobatics": 1,
+     "Animal Handling": 7,
+     "Arcana": 6,
+     "Athletics": 5,
+     "Deception": 2,
+     "History": 3,
+     "Insight": 7,
+     "Intimidation": 2,
+     "Investigation": -1,
+     "Medicine": 3,
+     "Nature": 2,
+     "Perception": 3,
+     "Performance": 2,
+     "Persuasion": 6,
+     "Religion": -1,
+     "Sleight of Hand": 5,
+     "Stealth": 1,
+     "Survival": 7
+    },
+    "initiative": 1,
+    "passivePerception": 13,
+    "ac": 16,
+    "hpMax": 102,
+    "speed": 30,
+    "darkvision": 120,
+    "weaponMastery": 0,
+    "spellcasting": {
+     "ability": "wis",
+     "dc": 15,
+     "attack": 7,
+     "prepared": 16,
+     "cantrips": 4,
+     "slots": [
+      4,
+      3,
+      3,
+      3,
+      2,
+      1,
+      0,
+      0,
+      0
+     ]
+    },
+    "alwaysPrepared": [
+     "Cone of Cold",
+     "Fog Cloud",
+     "Hold Person",
+     "Ice Storm",
+     "Ray of Frost",
+     "Sleet Storm"
+    ],
+    "resources": {
+     "wildShape": 3,
+     "stonecunning": 4
+    },
+    "attuned": [
+     "Ioun Stone of Protection",
+     "Belt of Hill Giant Strength",
+     "Cloak of Protection"
+    ]
+   },
+   "sources": [
+    "http://dnd2024.wikidot.com/background:noble",
+    "http://dnd2024.wikidot.com/druid:circle-of-the-land",
+    "http://dnd2024.wikidot.com/feat:skilled",
+    "http://dnd2024.wikidot.com/magic-item:belt-of-giant-strength",
+    "http://dnd2024.wikidot.com/magic-item:cloak-of-protection",
+    "http://dnd2024.wikidot.com/magic-item:ioun-stone",
+    "http://dnd2024.wikidot.com/species:dwarf",
+    "https://roll20.net/compendium/dnd5e/Rules:Armor?expansion=33335",
+    "https://www.dndbeyond.com/classes/2190878-druid",
+    "https://www.dndbeyond.com/forums/rules-game-mechanics/49966-double-advantage-is-there-any-rule-against-it/next"
+   ]
+  },
+  {
+   "id": "druid-moon",
+   "class_": "Druid",
+   "subclass": "Circle of the Moon",
+   "level": 12,
+   "species": {
+    "name": "Dwarf"
+   },
+   "background": {
+    "name": "Acolyte",
+    "plus1": [
+     "cha",
+     "int",
+     "wis"
+    ]
+   },
+   "skilled": {},
+   "baseScores": {
+    "wis": 15,
+    "con": 14,
+    "dex": 13,
+    "cha": 12,
+    "str": 10,
+    "int": 8
+   },
+   "classSkills": [
+    "Nature",
+    "Medicine"
+   ],
+   "levelUps": [
+    {
+     "level": 1,
+     "kind": "primalOrder",
+     "name": "Warden"
+    },
+    {
+     "level": 3,
+     "kind": "subclass",
+     "name": "Circle of the Moon"
+    },
+    {
+     "level": 4,
+     "kind": "asi",
+     "abilities": {
+      "wis": 2
+     }
+    },
+    {
+     "level": 8,
+     "kind": "asi",
+     "abilities": {
+      "wis": 2
+     }
+    },
+    {
+     "level": 12,
+     "kind": "asi",
+     "abilities": {
+      "con": 1,
+      "dex": 1
+     }
+    }
+   ],
+   "equipment": [
+    {
+     "name": "Chain Shirt",
+     "equipped": true,
+     "ref": {
+      "name": "Chain Shirt",
+      "source": "XPHB"
+     }
+    },
+    {
+     "name": "Shield",
+     "equipped": true,
+     "ref": {
+      "name": "Shield",
+      "source": "XPHB"
+     }
+    },
+    {
+     "name": "Dagger",
+     "equipped": true,
+     "ref": {
+      "name": "Dagger",
+      "source": "XPHB"
+     }
+    },
+    {
+     "name": "Ring of Protection",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Ring of Protection",
+      "source": "XDMG"
+     }
+    },
+    {
+     "name": "Amulet of Health",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Amulet of Health",
+      "source": "XDMG"
+     }
+    },
+    {
+     "name": "Cloak of Protection",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Cloak of Protection",
+      "source": "XDMG"
+     }
+    }
+   ],
+   "expected": {
+    "level": 12,
+    "proficiencyBonus": 4,
+    "abilities": {
+     "wis": 20,
+     "con": 19,
+     "dex": 14,
+     "cha": 13,
+     "str": 10,
+     "int": 9
+    },
+    "saves": {
+     "str": 2,
+     "dex": 4,
+     "con": 6,
+     "int": 5,
+     "wis": 11,
+     "cha": 3
+    },
+    "skills": {
+     "Acrobatics": 2,
+     "Animal Handling": 5,
+     "Arcana": -1,
+     "Athletics": 0,
+     "Deception": 1,
+     "History": -1,
+     "Insight": 9,
+     "Intimidation": 1,
+     "Investigation": -1,
+     "Medicine": 9,
+     "Nature": 3,
+     "Perception": 5,
+     "Performance": 1,
+     "Persuasion": 1,
+     "Religion": 3,
+     "Sleight of Hand": 2,
+     "Stealth": 2,
+     "Survival": 5
+    },
+    "initiative": 2,
+    "passivePerception": 15,
+    "ac": 19,
+    "hpMax": 123,
+    "speed": 30,
+    "darkvision": 120,
+    "weaponMastery": 0,
+    "spellcasting": {
+     "ability": "wis",
+     "dc": 17,
+     "attack": 9,
+     "prepared": 16,
+     "cantrips": 4,
+     "slots": [
+      4,
+      3,
+      3,
+      3,
+      2,
+      1,
+      0,
+      0,
+      0
+     ]
+    },
+    "alwaysPrepared": [
+     "Conjure Animals",
+     "Cure Wounds",
+     "Fount of Moonlight",
+     "Mass Cure Wounds",
+     "Moonbeam",
+     "Starry Wisp"
+    ],
+    "resources": {
+     "wildShape": 3,
+     "moonlightStep": 5,
+     "stonecunning": 4
+    },
+    "attuned": [
+     "Ring of Protection",
+     "Amulet of Health",
+     "Cloak of Protection"
+    ]
+   },
+   "sources": [
+    "http://dnd2024.wikidot.com/background:acolyte",
+    "http://dnd2024.wikidot.com/druid:circle-of-the-moon",
+    "http://dnd2024.wikidot.com/magic-item:amulet-of-health",
+    "http://dnd2024.wikidot.com/magic-item:cloak-of-protection",
+    "http://dnd2024.wikidot.com/magic-item:ring-of-protection",
+    "http://dnd2024.wikidot.com/species:dwarf",
+    "https://roll20.net/compendium/dnd5e/Rules:Armor?expansion=33335",
+    "https://www.dndbeyond.com/classes/2190878-druid",
+    "https://www.dndbeyond.com/forums/rules-game-mechanics/49966-double-advantage-is-there-any-rule-against-it/next"
+   ]
+  },
+  {
+   "id": "druid-sea",
+   "class_": "Druid",
+   "subclass": "Circle of the Sea",
+   "level": 19,
+   "species": {
+    "name": "Halfling"
+   },
+   "background": {
+    "name": "Criminal",
+    "plus2": "con",
+    "plus1": "dex"
+   },
+   "skilled": {},
+   "baseScores": {
+    "wis": 15,
+    "con": 14,
+    "dex": 13,
+    "cha": 12,
+    "str": 10,
+    "int": 8
+   },
+   "classSkills": [
+    "Arcana",
+    "Perception"
+   ],
+   "levelUps": [
+    {
+     "level": 1,
+     "kind": "primalOrder",
+     "name": "Magician"
+    },
+    {
+     "level": 3,
+     "kind": "subclass",
+     "name": "Circle of the Sea"
+    },
+    {
+     "level": 4,
+     "kind": "asi",
+     "abilities": {
+      "wis": 2
+     }
+    },
+    {
+     "level": 8,
+     "kind": "asi",
+     "abilities": {
+      "wis": 2
+     }
+    },
+    {
+     "level": 12,
+     "kind": "asi",
+     "abilities": {
+      "wis": 1,
+      "con": 1
+     }
+    },
+    {
+     "level": 16,
+     "kind": "asi",
+     "abilities": {
+      "con": 2
+     }
+    },
+    {
+     "level": 19,
+     "kind": "asi",
+     "abilities": {
+      "con": 1,
+      "dex": 1
+     }
+    }
+   ],
+   "equipment": [
+    {
+     "name": "Padded Armor",
+     "equipped": true,
+     "ref": {
+      "name": "Padded Armor",
+      "source": "XPHB"
+     }
+    },
+    {
+     "name": "Dagger",
+     "equipped": true,
+     "ref": {
+      "name": "Dagger",
+      "source": "XPHB"
+     }
+    },
+    {
+     "name": "Ioun Stone of Agility",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Ioun Stone, Agility",
+      "source": "XDMG"
+     }
+    },
+    {
+     "name": "Amulet of Health",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Amulet of Health",
+      "source": "XDMG"
+     }
+    }
+   ],
+   "expected": {
+    "level": 19,
+    "proficiencyBonus": 6,
+    "abilities": {
+     "wis": 20,
+     "con": 20,
+     "dex": 17,
+     "cha": 12,
+     "str": 10,
+     "int": 8
+    },
+    "saves": {
+     "str": 0,
+     "dex": 3,
+     "con": 5,
+     "int": 5,
+     "wis": 11,
+     "cha": 1
+    },
+    "skills": {
+     "Acrobatics": 3,
+     "Animal Handling": 5,
+     "Arcana": 10,
+     "Athletics": 0,
+     "Deception": 1,
+     "History": -1,
+     "Insight": 5,
+     "Intimidation": 1,
+     "Investigation": -1,
+     "Medicine": 5,
+     "Nature": 4,
+     "Perception": 11,
+     "Performance": 1,
+     "Persuasion": 1,
+     "Religion": -1,
+     "Sleight of Hand": 9,
+     "Stealth": 9,
+     "Survival": 5
+    },
+    "initiative": 9,
+    "passivePerception": 21,
+    "ac": 14,
+    "hpMax": 193,
+    "speed": 30,
+    "darkvision": 0,
+    "weaponMastery": 0,
+    "spellcasting": {
+     "ability": "wis",
+     "dc": 19,
+     "attack": 11,
+     "prepared": 21,
+     "cantrips": 4,
+     "slots": [
+      4,
+      3,
+      3,
+      3,
+      3,
+      2,
+      1,
+      1,
+      1
+     ]
+    },
+    "alwaysPrepared": [
+     "Conjure Elemental",
+     "Control Water",
+     "Fog Cloud",
+     "Gust of Wind",
+     "Hold Monster",
+     "Ice Storm",
+     "Lightning Bolt",
+     "Ray of Frost",
+     "Shatter",
+     "Thunderwave",
+     "Water Breathing"
+    ],
+    "resources": {
+     "wildShape": 4
+    },
+    "attuned": [
+     "Ioun Stone of Agility",
+     "Amulet of Health"
+    ]
+   },
+   "sources": [
+    "http://dnd2024.wikidot.com/background:criminal",
+    "http://dnd2024.wikidot.com/feat:alert",
+    "http://dnd2024.wikidot.com/magic-item:amulet-of-health",
+    "http://dnd2024.wikidot.com/magic-item:ioun-stone",
+    "http://dnd2024.wikidot.com/species:halfling",
+    "https://roll20.net/compendium/dnd5e/Rules:Armor?expansion=33335",
+    "https://www.dndbeyond.com/classes/2190878-druid",
+    "https://www.dndbeyond.com/forums/rules-game-mechanics/49966-double-advantage-is-there-any-rule-against-it/next",
+    "https://www.worldanvil.com/block/1484375"
+   ]
+  },
+  {
+   "id": "druid-stars",
+   "class_": "Druid",
+   "subclass": "Circle of the Stars",
+   "level": 3,
+   "species": {
+    "name": "Orc"
+   },
+   "background": {
+    "name": "Noble",
+    "plus2": "cha",
+    "plus1": "int"
+   },
+   "skilled": {
+    "background": [
+     "Investigation",
+     "Athletics",
+     "Animal Handling"
+    ]
+   },
+   "baseScores": {
+    "wis": 15,
+    "con": 14,
+    "dex": 13,
+    "int": 12,
+    "cha": 10,
+    "str": 8
+   },
+   "classSkills": [
+    "Insight",
+    "Survival"
+   ],
+   "levelUps": [
+    {
+     "level": 1,
+     "kind": "primalOrder",
+     "name": "Magician"
+    },
+    {
+     "level": 3,
+     "kind": "subclass",
+     "name": "Circle of the Stars"
+    }
+   ],
+   "equipment": [
+    {
+     "name": "Studded Leather Armor",
+     "equipped": true,
+     "ref": {
+      "name": "Studded Leather Armor",
+      "source": "XPHB"
+     }
+    },
+    {
+     "name": "Dagger",
+     "equipped": true,
+     "ref": {
+      "name": "Dagger",
+      "source": "XPHB"
+     }
+    },
+    {
+     "name": "Ioun Stone of Protection",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Ioun Stone, Protection",
+      "source": "XDMG"
+     }
+    },
+    {
+     "name": "Cloak of Protection",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Cloak of Protection",
+      "source": "XDMG"
+     }
+    }
+   ],
+   "expected": {
+    "level": 3,
+    "proficiencyBonus": 2,
+    "abilities": {
+     "wis": 15,
+     "con": 14,
+     "dex": 13,
+     "int": 13,
+     "cha": 12,
+     "str": 8
+    },
+    "saves": {
+     "str": 0,
+     "dex": 2,
+     "con": 3,
+     "int": 4,
+     "wis": 5,
+     "cha": 2
+    },
+    "skills": {
+     "Acrobatics": 1,
+     "Animal Handling": 4,
+     "Arcana": 3,
+     "Athletics": 1,
+     "Deception": 1,
+     "History": 3,
+     "Insight": 4,
+     "Intimidation": 1,
+     "Investigation": 3,
+     "Medicine": 2,
+     "Nature": 3,
+     "Perception": 2,
+     "Performance": 1,
+     "Persuasion": 3,
+     "Religion": 1,
+     "Sleight of Hand": 1,
+     "Stealth": 1,
+     "Survival": 4
+    },
+    "initiative": 1,
+    "passivePerception": 12,
+    "ac": 15,
+    "hpMax": 24,
+    "speed": 30,
+    "darkvision": 120,
+    "weaponMastery": 0,
+    "spellcasting": {
+     "ability": "wis",
+     "dc": 12,
+     "attack": 4,
+     "prepared": 6,
+     "cantrips": 2,
+     "slots": [
+      4,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "alwaysPrepared": [
+     "Guidance",
+     "Guiding Bolt"
+    ],
+    "resources": {
+     "wildShape": 2,
+     "starMap": 2,
+     "adrenalineRush": 2,
+     "relentlessEndurance": 1
+    },
+    "attuned": [
+     "Ioun Stone of Protection",
+     "Cloak of Protection"
+    ]
+   },
+   "sources": [
+    "http://dnd2024.wikidot.com/background:noble",
+    "http://dnd2024.wikidot.com/druid:circle-of-the-stars",
+    "http://dnd2024.wikidot.com/feat:skilled",
+    "http://dnd2024.wikidot.com/magic-item:cloak-of-protection",
+    "http://dnd2024.wikidot.com/magic-item:ioun-stone",
+    "http://dnd2024.wikidot.com/species:orc",
+    "https://roll20.net/compendium/dnd5e/Rules:Armor?expansion=33335",
+    "https://www.dndbeyond.com/classes/2190878-druid"
+   ]
+  },
+  {
+   "id": "fighter-battle-master",
+   "class_": "Fighter",
+   "subclass": "Battle Master",
+   "level": 13,
+   "species": {
+    "name": "Dwarf"
+   },
+   "background": {
+    "name": "Noble",
+    "plus2": "str",
+    "plus1": "cha"
+   },
+   "skilled": {
+    "background": [
+     "Investigation",
+     "Deception",
+     "Intimidation"
+    ]
+   },
+   "baseScores": {
+    "str": 15,
+    "con": 14,
+    "dex": 13,
+    "wis": 12,
+    "cha": 10,
+    "int": 8
+   },
+   "classSkills": [
+    "Acrobatics",
+    "Perception"
+   ],
+   "levelUps": [
+    {
+     "level": 1,
+     "kind": "fightingStyle",
+     "name": "Archery"
+    },
+    {
+     "level": 3,
+     "kind": "subclass",
+     "name": "Battle Master"
+    },
+    {
+     "level": 3,
+     "kind": "skills",
+     "feature": "Student of War",
+     "skills": [
+      "Animal Handling"
+     ]
+    },
+    {
+     "level": 4,
+     "kind": "asi",
+     "abilities": {
+      "str": 2
+     }
+    },
+    {
+     "level": 6,
+     "kind": "asi",
+     "abilities": {
+      "str": 1,
+      "con": 1
+     }
+    },
+    {
+     "level": 8,
+     "kind": "asi",
+     "abilities": {
+      "con": 2
+     }
+    },
+    {
+     "level": 12,
+     "kind": "asi",
+     "abilities": {
+      "con": 1,
+      "dex": 1
+     }
+    }
+   ],
+   "equipment": [
+    {
+     "name": "Scale Mail",
+     "equipped": true,
+     "ref": {
+      "name": "Scale Mail",
+      "source": "XPHB"
+     }
+    },
+    {
+     "name": "Shield",
+     "equipped": true,
+     "ref": {
+      "name": "Shield",
+      "source": "XPHB"
+     }
+    },
+    {
+     "name": "Dagger",
+     "equipped": true,
+     "ref": {
+      "name": "Dagger",
+      "source": "XPHB"
+     }
+    },
+    {
+     "name": "Ioun Stone of Protection",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Ioun Stone, Protection",
+      "source": "XDMG"
+     }
+    },
+    {
+     "name": "Ring of Protection",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Ring of Protection",
+      "source": "XDMG"
+     }
+    }
+   ],
+   "expected": {
+    "level": 13,
+    "proficiencyBonus": 5,
+    "abilities": {
+     "str": 20,
+     "con": 18,
+     "dex": 14,
+     "wis": 12,
+     "cha": 11,
+     "int": 8
+    },
+    "saves": {
+     "str": 11,
+     "dex": 3,
+     "con": 10,
+     "int": 0,
+     "wis": 2,
+     "cha": 1
+    },
+    "skills": {
+     "Acrobatics": 7,
+     "Animal Handling": 6,
+     "Arcana": -1,
+     "Athletics": 5,
+     "Deception": 5,
+     "History": 4,
+     "Insight": 1,
+     "Intimidation": 5,
+     "Investigation": 4,
+     "Medicine": 1,
+     "Nature": -1,
+     "Perception": 6,
+     "Performance": 0,
+     "Persuasion": 5,
+     "Religion": -1,
+     "Sleight of Hand": 2,
+     "Stealth": 2,
+     "Survival": 1
+    },
+    "initiative": 2,
+    "passivePerception": 16,
+    "ac": 20,
+    "hpMax": 147,
+    "speed": 30,
+    "darkvision": 120,
+    "weaponMastery": 5,
+    "spellcasting": null,
+    "alwaysPrepared": [],
+    "resources": {
+     "secondWind": 4,
+     "actionSurge": 1,
+     "indomitable": 2,
+     "superiorityDice": 5,
+     "stonecunning": 5
+    },
+    "attuned": [
+     "Ioun Stone of Protection",
+     "Ring of Protection"
+    ]
+   },
+   "sources": [
+    "http://dnd2024.wikidot.com/background:noble",
+    "http://dnd2024.wikidot.com/feat:skilled",
+    "http://dnd2024.wikidot.com/fighter:battle-master",
+    "http://dnd2024.wikidot.com/magic-item:ioun-stone",
+    "http://dnd2024.wikidot.com/magic-item:ring-of-protection",
+    "http://dnd2024.wikidot.com/species:dwarf",
+    "https://roll20.net/compendium/dnd5e/Rules:Armor?expansion=33335",
+    "https://www.dndbeyond.com/classes/2190879-fighter"
+   ]
+  },
+  {
+   "id": "fighter-champion",
+   "class_": "Fighter",
+   "subclass": "Champion",
+   "level": 7,
+   "species": {
+    "name": "Dwarf"
+   },
+   "background": {
+    "name": "Sage",
+    "plus2": "con",
+    "plus1": "int"
+   },
+   "skilled": {},
+   "baseScores": {
+    "str": 15,
+    "con": 14,
+    "dex": 13,
+    "cha": 12,
+    "int": 10,
+    "wis": 8
+   },
+   "classSkills": [
+    "Persuasion",
+    "Insight"
+   ],
+   "levelUps": [
+    {
+     "level": 1,
+     "kind": "fightingStyle",
+     "name": "Defense"
+    },
+    {
+     "level": 3,
+     "kind": "subclass",
+     "name": "Champion"
+    },
+    {
+     "level": 4,
+     "kind": "asi",
+     "abilities": {
+      "str": 1,
+      "con": 1
+     }
+    },
+    {
+     "level": 6,
+     "kind": "asi",
+     "abilities": {
+      "str": 1,
+      "con": 1
+     }
+    },
+    {
+     "level": 7,
+     "kind": "fightingStyle",
+     "name": "Dueling"
+    }
+   ],
+   "equipment": [
+    {
+     "name": "Chain Mail",
+     "equipped": true,
+     "ref": {
+      "name": "Chain Mail",
+      "source": "XPHB"
+     }
+    },
+    {
+     "name": "Shield",
+     "equipped": true,
+     "ref": {
+      "name": "Shield",
+      "source": "XPHB"
+     }
+    },
+    {
+     "name": "Dagger",
+     "equipped": true,
+     "ref": {
+      "name": "Dagger",
+      "source": "XPHB"
+     }
+    },
+    {
+     "name": "Ioun Stone of Protection",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Ioun Stone, Protection",
+      "source": "XDMG"
+     }
+    },
+    {
+     "name": "Ioun Stone of Agility",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Ioun Stone, Agility",
+      "source": "XDMG"
+     }
+    }
+   ],
+   "expected": {
+    "level": 7,
+    "proficiencyBonus": 3,
+    "abilities": {
+     "str": 17,
+     "con": 18,
+     "dex": 15,
+     "cha": 12,
+     "int": 11,
+     "wis": 8
+    },
+    "saves": {
+     "str": 6,
+     "dex": 2,
+     "con": 7,
+     "int": 0,
+     "wis": -1,
+     "cha": 1
+    },
+    "skills": {
+     "Acrobatics": 2,
+     "Animal Handling": -1,
+     "Arcana": 3,
+     "Athletics": 3,
+     "Deception": 1,
+     "History": 3,
+     "Insight": 2,
+     "Intimidation": 1,
+     "Investigation": 0,
+     "Medicine": -1,
+     "Nature": 0,
+     "Perception": -1,
+     "Performance": 1,
+     "Persuasion": 4,
+     "Religion": 0,
+     "Sleight of Hand": 2,
+     "Stealth": 2,
+     "Survival": -1
+    },
+    "initiative": 2,
+    "passivePerception": 9,
+    "ac": 20,
+    "hpMax": 81,
+    "speed": 30,
+    "darkvision": 120,
+    "weaponMastery": 4,
+    "spellcasting": null,
+    "alwaysPrepared": [],
+    "resources": {
+     "secondWind": 3,
+     "actionSurge": 1,
+     "stonecunning": 3
+    },
+    "attuned": [
+     "Ioun Stone of Protection",
+     "Ioun Stone of Agility"
+    ]
+   },
+   "sources": [
+    "http://dnd2024.wikidot.com/background:sage",
+    "http://dnd2024.wikidot.com/magic-item:ioun-stone",
+    "http://dnd2024.wikidot.com/species:dwarf",
+    "https://roll20.net/compendium/dnd5e/Rules:Armor?expansion=33335",
+    "https://www.dndbeyond.com/classes/2190879-fighter",
+    "https://www.dndbeyond.com/forums/rules-game-mechanics/49966-double-advantage-is-there-any-rule-against-it/next"
+   ]
+  },
+  {
+   "id": "fighter-eldritch-knight",
+   "class_": "Fighter",
+   "subclass": "Eldritch Knight",
+   "level": 11,
+   "species": {
+    "name": "Goliath"
+   },
+   "background": {
+    "name": "Criminal",
+    "plus2": "con",
+    "plus1": "dex"
+   },
+   "skilled": {},
+   "baseScores": {
+    "str": 15,
+    "con": 14,
+    "dex": 13,
+    "int": 12,
+    "wis": 10,
+    "cha": 8
+   },
+   "classSkills": [
+    "Athletics",
+    "Persuasion"
+   ],
+   "levelUps": [
+    {
+     "level": 1,
+     "kind": "fightingStyle",
+     "name": "Defense"
+    },
+    {
+     "level": 3,
+     "kind": "subclass",
+     "name": "Eldritch Knight"
+    },
+    {
+     "level": 4,
+     "kind": "asi",
+     "abilities": {
+      "str": 2
+     }
+    },
+    {
+     "level": 6,
+     "kind": "asi",
+     "abilities": {
+      "str": 1,
+      "con": 1
+     }
+    },
+    {
+     "level": 8,
+     "kind": "asi",
+     "abilities": {
+      "str": 1,
+      "con": 1
+     }
+    }
+   ],
+   "equipment": [
+    {
+     "name": "Leather Armor",
+     "equipped": true,
+     "ref": {
+      "name": "Leather Armor",
+      "source": "XPHB"
+     }
+    },
+    {
+     "name": "Shield",
+     "equipped": true,
+     "ref": {
+      "name": "Shield",
+      "source": "XPHB"
+     }
+    },
+    {
+     "name": "Dagger",
+     "equipped": true,
+     "ref": {
+      "name": "Dagger",
+      "source": "XPHB"
+     }
+    },
+    {
+     "name": "Ioun Stone of Agility",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Ioun Stone, Agility",
+      "source": "XDMG"
+     }
+    },
+    {
+     "name": "Ioun Stone of Fortitude",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Ioun Stone, Fortitude",
+      "source": "XDMG"
+     }
+    }
+   ],
+   "expected": {
+    "level": 11,
+    "proficiencyBonus": 4,
+    "abilities": {
+     "str": 19,
+     "con": 20,
+     "dex": 16,
+     "int": 12,
+     "wis": 10,
+     "cha": 8
+    },
+    "saves": {
+     "str": 8,
+     "dex": 3,
+     "con": 9,
+     "int": 1,
+     "wis": 0,
+     "cha": -1
+    },
+    "skills": {
+     "Acrobatics": 3,
+     "Animal Handling": 0,
+     "Arcana": 1,
+     "Athletics": 8,
+     "Deception": -1,
+     "History": 1,
+     "Insight": 0,
+     "Intimidation": -1,
+     "Investigation": 1,
+     "Medicine": 0,
+     "Nature": 1,
+     "Perception": 0,
+     "Performance": -1,
+     "Persuasion": 3,
+     "Religion": 1,
+     "Sleight of Hand": 7,
+     "Stealth": 7,
+     "Survival": 0
+    },
+    "initiative": 7,
+    "passivePerception": 10,
+    "ac": 17,
+    "hpMax": 125,
+    "speed": 35,
+    "darkvision": 0,
+    "weaponMastery": 5,
+    "spellcasting": {
+     "ability": "int",
+     "dc": 13,
+     "attack": 5,
+     "prepared": 8,
+     "cantrips": 3,
+     "slots": [
+      4,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "alwaysPrepared": [],
+    "resources": {
+     "secondWind": 4,
+     "actionSurge": 1,
+     "indomitable": 1,
+     "giantAncestry": 4
+    },
+    "attuned": [
+     "Ioun Stone of Agility",
+     "Ioun Stone of Fortitude"
+    ]
+   },
+   "sources": [
+    "http://dnd2024.wikidot.com/background:criminal",
+    "http://dnd2024.wikidot.com/feat:alert",
+    "http://dnd2024.wikidot.com/fighter:eldritch-knight",
+    "http://dnd2024.wikidot.com/magic-item:ioun-stone",
+    "http://dnd2024.wikidot.com/species:goliath",
+    "https://roll20.net/compendium/dnd5e/Rules:Armor?expansion=33335",
+    "https://www.dndbeyond.com/classes/2190879-fighter",
+    "https://www.dndbeyond.com/forums/rules-game-mechanics/49966-double-advantage-is-there-any-rule-against-it/next"
+   ]
+  },
+  {
+   "id": "fighter-psi-warrior",
+   "class_": "Fighter",
+   "subclass": "Psi Warrior",
+   "level": 12,
+   "species": {
+    "name": "Human",
+    "skill": "Sleight of Hand",
+    "originFeat": "Alert"
+   },
+   "background": {
+    "name": "Sage",
+    "plus2": "con",
+    "plus1": "int"
+   },
+   "skilled": {},
+   "baseScores": {
+    "str": 15,
+    "con": 14,
+    "dex": 13,
+    "wis": 12,
+    "int": 10,
+    "cha": 8
+   },
+   "classSkills": [
+    "Survival",
+    "Acrobatics"
+   ],
+   "levelUps": [
+    {
+     "level": 1,
+     "kind": "fightingStyle",
+     "name": "Defense"
+    },
+    {
+     "level": 3,
+     "kind": "subclass",
+     "name": "Psi Warrior"
+    },
+    {
+     "level": 4,
+     "kind": "asi",
+     "abilities": {
+      "str": 2
+     }
+    },
+    {
+     "level": 6,
+     "kind": "asi",
+     "abilities": {
+      "str": 2
+     }
+    },
+    {
+     "level": 8,
+     "kind": "asi",
+     "abilities": {
+      "str": 1,
+      "con": 1
+     }
+    },
+    {
+     "level": 12,
+     "kind": "asi",
+     "abilities": {
+      "con": 1,
+      "dex": 1
+     }
+    }
+   ],
+   "equipment": [
+    {
+     "name": "Plate Armor",
+     "equipped": true,
+     "ref": {
+      "name": "Plate Armor",
+      "source": "XPHB"
+     }
+    },
+    {
+     "name": "Shield",
+     "equipped": true,
+     "ref": {
+      "name": "Shield",
+      "source": "XPHB"
+     }
+    },
+    {
+     "name": "Dagger",
+     "equipped": true,
+     "ref": {
+      "name": "Dagger",
+      "source": "XPHB"
+     }
+    },
+    {
+     "name": "Ioun Stone of Fortitude",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Ioun Stone, Fortitude",
+      "source": "XDMG"
+     }
+    },
+    {
+     "name": "Cloak of Protection",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Cloak of Protection",
+      "source": "XDMG"
+     }
+    },
+    {
+     "name": "Ioun Stone of Agility",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Ioun Stone, Agility",
+      "source": "XDMG"
+     }
+    }
+   ],
+   "expected": {
+    "level": 12,
+    "proficiencyBonus": 4,
+    "abilities": {
+     "str": 20,
+     "con": 20,
+     "dex": 16,
+     "wis": 12,
+     "int": 11,
+     "cha": 8
+    },
+    "saves": {
+     "str": 10,
+     "dex": 4,
+     "con": 10,
+     "int": 1,
+     "wis": 2,
+     "cha": 0
+    },
+    "skills": {
+     "Acrobatics": 7,
+     "Animal Handling": 1,
+     "Arcana": 4,
+     "Athletics": 5,
+     "Deception": -1,
+     "History": 4,
+     "Insight": 1,
+     "Intimidation": -1,
+     "Investigation": 0,
+     "Medicine": 1,
+     "Nature": 0,
+     "Perception": 1,
+     "Performance": -1,
+     "Persuasion": -1,
+     "Religion": 0,
+     "Sleight of Hand": 7,
+     "Stealth": 3,
+     "Survival": 5
+    },
+    "initiative": 7,
+    "passivePerception": 11,
+    "ac": 22,
+    "hpMax": 136,
+    "speed": 30,
+    "darkvision": 0,
+    "weaponMastery": 5,
+    "spellcasting": null,
+    "alwaysPrepared": [],
+    "resources": {
+     "secondWind": 4,
+     "actionSurge": 1,
+     "indomitable": 1,
+     "psionicEnergy": 8
+    },
+    "attuned": [
+     "Ioun Stone of Fortitude",
+     "Cloak of Protection",
+     "Ioun Stone of Agility"
+    ]
+   },
+   "sources": [
+    "http://dnd2024.wikidot.com/background:sage",
+    "http://dnd2024.wikidot.com/feat:alert",
+    "http://dnd2024.wikidot.com/fighter:psi-warrior",
+    "http://dnd2024.wikidot.com/magic-item:cloak-of-protection",
+    "http://dnd2024.wikidot.com/magic-item:ioun-stone",
+    "http://dnd2024.wikidot.com/species:human",
+    "https://roll20.net/compendium/dnd5e/Rules:Armor?expansion=33335",
+    "https://www.dndbeyond.com/classes/2190879-fighter",
+    "https://www.dndbeyond.com/forums/rules-game-mechanics/49966-double-advantage-is-there-any-rule-against-it/next"
+   ]
+  },
+  {
+   "id": "monk-of-mercy",
+   "class_": "Monk",
+   "subclass": "Warrior of Mercy",
+   "level": 15,
+   "species": {
+    "name": "Human",
+    "skill": "Nature",
+    "originFeat": "Alert"
+   },
+   "background": {
+    "name": "Sage",
+    "plus1": [
+     "con",
+     "int",
+     "wis"
+    ]
+   },
+   "skilled": {},
+   "baseScores": {
+    "dex": 15,
+    "wis": 14,
+    "con": 13,
+    "int": 12,
+    "str": 10,
+    "cha": 8
+   },
+   "classSkills": [
+    "Religion",
+    "Athletics"
+   ],
+   "levelUps": [
+    {
+     "level": 3,
+     "kind": "subclass",
+     "name": "Warrior of Mercy"
+    },
+    {
+     "level": 4,
+     "kind": "asi",
+     "abilities": {
+      "dex": 2
+     }
+    },
+    {
+     "level": 8,
+     "kind": "asi",
+     "abilities": {
+      "dex": 1,
+      "wis": 1
+     }
+    },
+    {
+     "level": 12,
+     "kind": "asi",
+     "abilities": {
+      "dex": 2
+     }
+    }
+   ],
+   "equipment": [
+    {
+     "name": "Dagger",
+     "equipped": true,
+     "ref": {
+      "name": "Dagger",
+      "source": "XPHB"
+     }
+    },
+    {
+     "name": "Cloak of Protection",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Cloak of Protection",
+      "source": "XDMG"
+     }
+    },
+    {
+     "name": "Belt of Hill Giant Strength",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Belt of Hill Giant Strength",
+      "source": "XDMG"
+     }
+    },
+    {
+     "name": "Ring of Protection",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Ring of Protection",
+      "source": "XDMG"
+     }
+    }
+   ],
+   "expected": {
+    "level": 15,
+    "proficiencyBonus": 5,
+    "abilities": {
+     "dex": 20,
+     "wis": 16,
+     "con": 14,
+     "int": 13,
+     "str": 21,
+     "cha": 8
+    },
+    "saves": {
+     "str": 12,
+     "dex": 12,
+     "con": 9,
+     "int": 8,
+     "wis": 10,
+     "cha": 6
+    },
+    "skills": {
+     "Acrobatics": 5,
+     "Animal Handling": 3,
+     "Arcana": 6,
+     "Athletics": 10,
+     "Deception": -1,
+     "History": 6,
+     "Insight": 8,
+     "Intimidation": -1,
+     "Investigation": 1,
+     "Medicine": 8,
+     "Nature": 6,
+     "Perception": 3,
+     "Performance": -1,
+     "Persuasion": -1,
+     "Religion": 6,
+     "Sleight of Hand": 5,
+     "Stealth": 5,
+     "Survival": 3
+    },
+    "initiative": 10,
+    "passivePerception": 13,
+    "ac": 20,
+    "hpMax": 108,
+    "speed": 55,
+    "darkvision": 0,
+    "weaponMastery": 0,
+    "spellcasting": null,
+    "alwaysPrepared": [],
+    "resources": {
+     "focusPoints": 15,
+     "flurryOfHealingAndHarm": 3
+    },
+    "attuned": [
+     "Cloak of Protection",
+     "Belt of Hill Giant Strength",
+     "Ring of Protection"
+    ]
+   },
+   "sources": [
+    "http://dnd2024.wikidot.com/background:sage",
+    "http://dnd2024.wikidot.com/feat:alert",
+    "http://dnd2024.wikidot.com/magic-item:belt-of-giant-strength",
+    "http://dnd2024.wikidot.com/magic-item:cloak-of-protection",
+    "http://dnd2024.wikidot.com/magic-item:ring-of-protection",
+    "http://dnd2024.wikidot.com/monk:main",
+    "http://dnd2024.wikidot.com/monk:warrior-of-mercy",
+    "http://dnd2024.wikidot.com/species:human",
+    "https://roll20.net/compendium/dnd5e/Rules:Armor?expansion=33335",
+    "https://www.dndbeyond.com/forums/rules-game-mechanics/49966-double-advantage-is-there-any-rule-against-it/next"
+   ]
+  },
+  {
+   "id": "monk-of-shadow",
+   "class_": "Monk",
+   "subclass": "Warrior of Shadow",
+   "level": 15,
+   "species": {
+    "name": "Human",
+    "skill": "Acrobatics",
+    "originFeat": "Skilled"
+   },
+   "background": {
+    "name": "Farmer",
+    "plus1": [
+     "con",
+     "str",
+     "wis"
+    ]
+   },
+   "skilled": {
+    "species": [
+     "Medicine",
+     "Insight",
+     "Arcana"
+    ]
+   },
+   "baseScores": {
+    "dex": 15,
+    "wis": 14,
+    "con": 13,
+    "int": 12,
+    "str": 10,
+    "cha": 8
+   },
+   "classSkills": [
+    "Athletics",
+    "Stealth"
+   ],
+   "levelUps": [
+    {
+     "level": 3,
+     "kind": "subclass",
+     "name": "Warrior of Shadow"
+    },
+    {
+     "level": 4,
+     "kind": "asi",
+     "abilities": {
+      "dex": 1,
+      "wis": 1
+     }
+    },
+    {
+     "level": 8,
+     "kind": "asi",
+     "abilities": {
+      "dex": 2
+     }
+    },
+    {
+     "level": 12,
+     "kind": "asi",
+     "abilities": {
+      "dex": 2
+     }
+    }
+   ],
+   "equipment": [
+    {
+     "name": "Dagger",
+     "equipped": true,
+     "ref": {
+      "name": "Dagger",
+      "source": "XPHB"
+     }
+    },
+    {
+     "name": "Ioun Stone of Agility",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Ioun Stone, Agility",
+      "source": "XDMG"
+     }
+    },
+    {
+     "name": "Belt of Hill Giant Strength",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Belt of Hill Giant Strength",
+      "source": "XDMG"
+     }
+    },
+    {
+     "name": "Bracers of Defense",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Bracers of Defense",
+      "source": "XDMG"
+     }
+    }
+   ],
+   "expected": {
+    "level": 15,
+    "proficiencyBonus": 5,
+    "abilities": {
+     "dex": 20,
+     "wis": 16,
+     "con": 14,
+     "int": 12,
+     "str": 21,
+     "cha": 8
+    },
+    "saves": {
+     "str": 10,
+     "dex": 10,
+     "con": 7,
+     "int": 6,
+     "wis": 8,
+     "cha": 4
+    },
+    "skills": {
+     "Acrobatics": 10,
+     "Animal Handling": 8,
+     "Arcana": 6,
+     "Athletics": 10,
+     "Deception": -1,
+     "History": 1,
+     "Insight": 8,
+     "Intimidation": -1,
+     "Investigation": 1,
+     "Medicine": 8,
+     "Nature": 6,
+     "Perception": 3,
+     "Performance": -1,
+     "Persuasion": -1,
+     "Religion": 1,
+     "Sleight of Hand": 5,
+     "Stealth": 10,
+     "Survival": 3
+    },
+    "initiative": 5,
+    "passivePerception": 13,
+    "ac": 20,
+    "hpMax": 138,
+    "speed": 55,
+    "darkvision": 0,
+    "weaponMastery": 0,
+    "spellcasting": null,
+    "alwaysPrepared": [
+     "Minor Illusion"
+    ],
+    "resources": {
+     "focusPoints": 15
+    },
+    "attuned": [
+     "Ioun Stone of Agility",
+     "Belt of Hill Giant Strength",
+     "Bracers of Defense"
+    ]
+   },
+   "sources": [
+    "http://dnd2024.wikidot.com/background:farmer",
+    "http://dnd2024.wikidot.com/feat:skilled",
+    "http://dnd2024.wikidot.com/feat:tough",
+    "http://dnd2024.wikidot.com/magic-item:belt-of-giant-strength",
+    "http://dnd2024.wikidot.com/magic-item:bracers-of-defense",
+    "http://dnd2024.wikidot.com/magic-item:ioun-stone",
+    "http://dnd2024.wikidot.com/monk:main",
+    "http://dnd2024.wikidot.com/monk:warrior-of-shadow",
+    "http://dnd2024.wikidot.com/species:human",
+    "https://roll20.net/compendium/dnd5e/Rules:Armor?expansion=33335",
+    "https://www.dndbeyond.com/forums/rules-game-mechanics/49966-double-advantage-is-there-any-rule-against-it/next"
+   ]
+  },
+  {
+   "id": "monk-elements",
+   "class_": "Monk",
+   "subclass": "Warrior of the Elements",
+   "level": 15,
+   "species": {
+    "name": "Orc"
+   },
+   "background": {
+    "name": "Wayfarer",
+    "plus1": [
+     "cha",
+     "dex",
+     "wis"
+    ]
+   },
+   "skilled": {},
+   "baseScores": {
+    "dex": 15,
+    "wis": 14,
+    "con": 13,
+    "cha": 12,
+    "str": 10,
+    "int": 8
+   },
+   "classSkills": [
+    "Athletics",
+    "Acrobatics"
+   ],
+   "levelUps": [
+    {
+     "level": 3,
+     "kind": "subclass",
+     "name": "Warrior of the Elements"
+    },
+    {
+     "level": 4,
+     "kind": "asi",
+     "abilities": {
+      "dex": 2
+     }
+    },
+    {
+     "level": 8,
+     "kind": "asi",
+     "abilities": {
+      "dex": 2
+     }
+    },
+    {
+     "level": 12,
+     "kind": "asi",
+     "abilities": {
+      "wis": 2
+     }
+    }
+   ],
+   "equipment": [
+    {
+     "name": "Dagger",
+     "equipped": true,
+     "ref": {
+      "name": "Dagger",
+      "source": "XPHB"
+     }
+    },
+    {
+     "name": "Amulet of Health",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Amulet of Health",
+      "source": "XDMG"
+     }
+    },
+    {
+     "name": "Ioun Stone of Protection",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Ioun Stone, Protection",
+      "source": "XDMG"
+     }
+    }
+   ],
+   "expected": {
+    "level": 15,
+    "proficiencyBonus": 5,
+    "abilities": {
+     "dex": 20,
+     "wis": 17,
+     "con": 19,
+     "cha": 13,
+     "str": 10,
+     "int": 8
+    },
+    "saves": {
+     "str": 5,
+     "dex": 10,
+     "con": 9,
+     "int": 4,
+     "wis": 8,
+     "cha": 6
+    },
+    "skills": {
+     "Acrobatics": 10,
+     "Animal Handling": 3,
+     "Arcana": -1,
+     "Athletics": 5,
+     "Deception": 1,
+     "History": -1,
+     "Insight": 8,
+     "Intimidation": 1,
+     "Investigation": -1,
+     "Medicine": 3,
+     "Nature": -1,
+     "Perception": 3,
+     "Performance": 1,
+     "Persuasion": 1,
+     "Religion": -1,
+     "Sleight of Hand": 5,
+     "Stealth": 10,
+     "Survival": 3
+    },
+    "initiative": 5,
+    "passivePerception": 13,
+    "ac": 19,
+    "hpMax": 138,
+    "speed": 55,
+    "darkvision": 120,
+    "weaponMastery": 0,
+    "spellcasting": null,
+    "alwaysPrepared": [
+     "Elementalism"
+    ],
+    "resources": {
+     "focusPoints": 15,
+     "luck": 5,
+     "adrenalineRush": 5,
+     "relentlessEndurance": 1
+    },
+    "attuned": [
+     "Amulet of Health",
+     "Ioun Stone of Protection"
+    ]
+   },
+   "sources": [
+    "http://dnd2024.wikidot.com/background:wayfarer",
+    "http://dnd2024.wikidot.com/feat:lucky",
+    "http://dnd2024.wikidot.com/magic-item:amulet-of-health",
+    "http://dnd2024.wikidot.com/magic-item:ioun-stone",
+    "http://dnd2024.wikidot.com/monk:main",
+    "http://dnd2024.wikidot.com/monk:warrior-of-the-elements",
+    "http://dnd2024.wikidot.com/species:orc",
+    "https://roll20.net/compendium/dnd5e/Rules:Armor?expansion=33335",
+    "https://www.dndbeyond.com/forums/rules-game-mechanics/49966-double-advantage-is-there-any-rule-against-it/next"
+   ]
+  },
+  {
+   "id": "monk-open-hand",
+   "class_": "Monk",
+   "subclass": "Warrior of the Open Hand",
+   "level": 19,
+   "species": {
+    "name": "Elf",
+    "lineage": "High Elf",
+    "skill": "Insight"
+   },
+   "background": {
+    "name": "Sage",
+    "plus2": "wis",
+    "plus1": "con"
+   },
+   "skilled": {},
+   "baseScores": {
+    "dex": 15,
+    "wis": 14,
+    "con": 13,
+    "str": 12,
+    "int": 10,
+    "cha": 8
+   },
+   "classSkills": [
+    "Acrobatics",
+    "Athletics"
+   ],
+   "levelUps": [
+    {
+     "level": 3,
+     "kind": "subclass",
+     "name": "Warrior of the Open Hand"
+    },
+    {
+     "level": 4,
+     "kind": "asi",
+     "abilities": {
+      "dex": 2
+     }
+    },
+    {
+     "level": 8,
+     "kind": "asi",
+     "abilities": {
+      "dex": 1,
+      "wis": 1
+     }
+    },
+    {
+     "level": 12,
+     "kind": "asi",
+     "abilities": {
+      "dex": 1,
+      "wis": 1
+     }
+    },
+    {
+     "level": 16,
+     "kind": "asi",
+     "abilities": {
+      "dex": 1,
+      "wis": 1
+     }
+    },
+    {
+     "level": 19,
+     "kind": "asi",
+     "abilities": {
+      "wis": 1,
+      "con": 1
+     }
+    }
+   ],
+   "equipment": [
+    {
+     "name": "Dagger",
+     "equipped": true,
+     "ref": {
+      "name": "Dagger",
+      "source": "XPHB"
+     }
+    },
+    {
+     "name": "Bracers of Defense",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Bracers of Defense",
+      "source": "XDMG"
+     }
+    },
+    {
+     "name": "Belt of Hill Giant Strength",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Belt of Hill Giant Strength",
+      "source": "XDMG"
+     }
+    },
+    {
+     "name": "Amulet of Health",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Amulet of Health",
+      "source": "XDMG"
+     }
+    }
+   ],
+   "expected": {
+    "level": 19,
+    "proficiencyBonus": 6,
+    "abilities": {
+     "dex": 20,
+     "wis": 20,
+     "con": 19,
+     "str": 21,
+     "int": 10,
+     "cha": 8
+    },
+    "saves": {
+     "str": 11,
+     "dex": 11,
+     "con": 10,
+     "int": 6,
+     "wis": 11,
+     "cha": 5
+    },
+    "skills": {
+     "Acrobatics": 11,
+     "Animal Handling": 5,
+     "Arcana": 6,
+     "Athletics": 11,
+     "Deception": -1,
+     "History": 6,
+     "Insight": 11,
+     "Intimidation": -1,
+     "Investigation": 0,
+     "Medicine": 5,
+     "Nature": 0,
+     "Perception": 5,
+     "Performance": -1,
+     "Persuasion": -1,
+     "Religion": 0,
+     "Sleight of Hand": 5,
+     "Stealth": 5,
+     "Survival": 5
+    },
+    "initiative": 5,
+    "passivePerception": 15,
+    "ac": 22,
+    "hpMax": 174,
+    "speed": 60,
+    "darkvision": 60,
+    "weaponMastery": 0,
+    "spellcasting": null,
+    "alwaysPrepared": [],
+    "resources": {
+     "focusPoints": 19,
+     "wholenessOfBody": 5
+    },
+    "attuned": [
+     "Bracers of Defense",
+     "Belt of Hill Giant Strength",
+     "Amulet of Health"
+    ]
+   },
+   "sources": [
+    "http://dnd2024.wikidot.com/background:sage",
+    "http://dnd2024.wikidot.com/magic-item:amulet-of-health",
+    "http://dnd2024.wikidot.com/magic-item:belt-of-giant-strength",
+    "http://dnd2024.wikidot.com/magic-item:bracers-of-defense",
+    "http://dnd2024.wikidot.com/monk:main",
+    "http://dnd2024.wikidot.com/monk:warrior-of-the-open-hand",
+    "http://dnd2024.wikidot.com/species:elf",
+    "https://roll20.net/compendium/dnd5e/Rules:Armor?expansion=33335",
+    "https://www.dndbeyond.com/forums/rules-game-mechanics/49966-double-advantage-is-there-any-rule-against-it/next"
+   ]
+  },
+  {
+   "id": "paladin-of-devotion",
+   "class_": "Paladin",
+   "subclass": "Oath of Devotion",
+   "level": 7,
+   "species": {
+    "name": "Human",
+    "skill": "Intimidation",
+    "originFeat": "Tough"
+   },
+   "background": {
+    "name": "Criminal",
+    "plus2": "con",
+    "plus1": "dex"
+   },
+   "skilled": {},
+   "baseScores": {
+    "str": 15,
+    "cha": 14,
+    "con": 13,
+    "dex": 12,
+    "int": 10,
+    "wis": 8
+   },
+   "classSkills": [
+    "Athletics",
+    "Medicine"
+   ],
+   "levelUps": [
+    {
+     "level": 2,
+     "kind": "fightingStyle",
+     "name": "Dueling"
+    },
+    {
+     "level": 3,
+     "kind": "subclass",
+     "name": "Oath of Devotion"
+    },
+    {
+     "level": 4,
+     "kind": "asi",
+     "abilities": {
+      "str": 1,
+      "cha": 1
+     }
+    }
+   ],
+   "equipment": [
+    {
+     "name": "Hide Armor",
+     "equipped": true,
+     "ref": {
+      "name": "Hide Armor",
+      "source": "XPHB"
+     }
+    },
+    {
+     "name": "Shield",
+     "equipped": true,
+     "ref": {
+      "name": "Shield",
+      "source": "XPHB"
+     }
+    },
+    {
+     "name": "Dagger",
+     "equipped": true,
+     "ref": {
+      "name": "Dagger",
+      "source": "XPHB"
+     }
+    }
+   ],
+   "expected": {
+    "level": 7,
+    "proficiencyBonus": 3,
+    "abilities": {
+     "str": 16,
+     "cha": 15,
+     "con": 15,
+     "dex": 13,
+     "int": 10,
+     "wis": 8
+    },
+    "saves": {
+     "str": 5,
+     "dex": 3,
+     "con": 4,
+     "int": 2,
+     "wis": 4,
+     "cha": 7
+    },
+    "skills": {
+     "Acrobatics": 1,
+     "Animal Handling": -1,
+     "Arcana": 0,
+     "Athletics": 6,
+     "Deception": 2,
+     "History": 0,
+     "Insight": -1,
+     "Intimidation": 5,
+     "Investigation": 0,
+     "Medicine": 2,
+     "Nature": 0,
+     "Perception": -1,
+     "Performance": 2,
+     "Persuasion": 2,
+     "Religion": 0,
+     "Sleight of Hand": 4,
+     "Stealth": 4,
+     "Survival": -1
+    },
+    "initiative": 4,
+    "passivePerception": 9,
+    "ac": 15,
+    "hpMax": 74,
+    "speed": 30,
+    "darkvision": 0,
+    "weaponMastery": 2,
+    "spellcasting": {
+     "ability": "cha",
+     "dc": 13,
+     "attack": 5,
+     "prepared": 7,
+     "cantrips": 0,
+     "slots": [
+      4,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "alwaysPrepared": [
+     "Aid",
+     "Protection from Evil and Good",
+     "Shield of Faith",
+     "Zone of Truth"
+    ],
+    "resources": {
+     "channelDivinity": 2,
+     "layOnHands": 35
+    },
+    "attuned": []
+   },
+   "sources": [
+    "http://dnd2024.wikidot.com/background:criminal",
+    "http://dnd2024.wikidot.com/feat:alert",
+    "http://dnd2024.wikidot.com/feat:tough",
+    "http://dnd2024.wikidot.com/paladin:main",
+    "http://dnd2024.wikidot.com/paladin:oath-of-devotion",
+    "http://dnd2024.wikidot.com/species:human",
+    "https://roll20.net/compendium/dnd5e/Rules:Armor?expansion=33335"
+   ]
+  },
+  {
+   "id": "paladin-of-glory",
+   "class_": "Paladin",
+   "subclass": "Oath of Glory",
+   "level": 12,
+   "species": {
+    "name": "Human",
+    "skill": "Survival",
+    "originFeat": "Alert"
+   },
+   "background": {
+    "name": "Sage",
+    "plus2": "con",
+    "plus1": "int"
+   },
+   "skilled": {},
+   "baseScores": {
+    "str": 15,
+    "cha": 14,
+    "con": 13,
+    "dex": 12,
+    "int": 10,
+    "wis": 8
+   },
+   "classSkills": [
+    "Insight",
+    "Athletics"
+   ],
+   "levelUps": [
+    {
+     "level": 2,
+     "kind": "fightingStyle",
+     "name": "Dueling"
+    },
+    {
+     "level": 3,
+     "kind": "subclass",
+     "name": "Oath of Glory"
+    },
+    {
+     "level": 4,
+     "kind": "asi",
+     "abilities": {
+      "str": 2
+     }
+    },
+    {
+     "level": 8,
+     "kind": "asi",
+     "abilities": {
+      "str": 2
+     }
+    },
+    {
+     "level": 12,
+     "kind": "asi",
+     "abilities": {
+      "str": 1,
+      "cha": 1
+     }
+    }
+   ],
+   "equipment": [
+    {
+     "name": "Studded Leather Armor",
+     "equipped": true,
+     "ref": {
+      "name": "Studded Leather Armor",
+      "source": "XPHB"
+     }
+    },
+    {
+     "name": "Shield",
+     "equipped": true,
+     "ref": {
+      "name": "Shield",
+      "source": "XPHB"
+     }
+    },
+    {
+     "name": "Dagger",
+     "equipped": true,
+     "ref": {
+      "name": "Dagger",
+      "source": "XPHB"
+     }
+    },
+    {
+     "name": "Belt of Hill Giant Strength",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Belt of Hill Giant Strength",
+      "source": "XDMG"
+     }
+    }
+   ],
+   "expected": {
+    "level": 12,
+    "proficiencyBonus": 4,
+    "abilities": {
+     "str": 21,
+     "cha": 15,
+     "con": 15,
+     "dex": 12,
+     "int": 11,
+     "wis": 8
+    },
+    "saves": {
+     "str": 7,
+     "dex": 3,
+     "con": 4,
+     "int": 2,
+     "wis": 5,
+     "cha": 8
+    },
+    "skills": {
+     "Acrobatics": 1,
+     "Animal Handling": -1,
+     "Arcana": 4,
+     "Athletics": 9,
+     "Deception": 2,
+     "History": 4,
+     "Insight": 3,
+     "Intimidation": 2,
+     "Investigation": 0,
+     "Medicine": -1,
+     "Nature": 0,
+     "Perception": -1,
+     "Performance": 2,
+     "Persuasion": 2,
+     "Religion": 0,
+     "Sleight of Hand": 1,
+     "Stealth": 1,
+     "Survival": 3
+    },
+    "initiative": 5,
+    "passivePerception": 9,
+    "ac": 15,
+    "hpMax": 100,
+    "speed": 40,
+    "darkvision": 0,
+    "weaponMastery": 2,
+    "spellcasting": {
+     "ability": "cha",
+     "dc": 14,
+     "attack": 6,
+     "prepared": 10,
+     "cantrips": 0,
+     "slots": [
+      4,
+      3,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "alwaysPrepared": [
+     "Enhance Ability",
+     "Guiding Bolt",
+     "Haste",
+     "Heroism",
+     "Magic Weapon",
+     "Protection from Energy"
+    ],
+    "resources": {
+     "channelDivinity": 3,
+     "layOnHands": 60
+    },
+    "attuned": [
+     "Belt of Hill Giant Strength"
+    ]
+   },
+   "sources": [
+    "http://dnd2024.wikidot.com/background:sage",
+    "http://dnd2024.wikidot.com/feat:alert",
+    "http://dnd2024.wikidot.com/magic-item:belt-of-giant-strength",
+    "http://dnd2024.wikidot.com/paladin:main",
+    "http://dnd2024.wikidot.com/paladin:oath-of-glory",
+    "http://dnd2024.wikidot.com/species:human",
+    "https://roll20.net/compendium/dnd5e/Rules:Armor?expansion=33335",
+    "https://www.dndbeyond.com/forums/rules-game-mechanics/49966-double-advantage-is-there-any-rule-against-it/next"
+   ]
+  },
+  {
+   "id": "paladin-ancients",
+   "class_": "Paladin",
+   "subclass": "Oath of the Ancients",
+   "level": 15,
+   "species": {
+    "name": "Goliath"
+   },
+   "background": {
+    "name": "Sage",
+    "plus2": "con",
+    "plus1": "int"
+   },
+   "skilled": {},
+   "baseScores": {
+    "str": 15,
+    "cha": 14,
+    "con": 13,
+    "dex": 12,
+    "wis": 10,
+    "int": 8
+   },
+   "classSkills": [
+    "Medicine",
+    "Athletics"
+   ],
+   "levelUps": [
+    {
+     "level": 2,
+     "kind": "fightingStyle",
+     "name": "Archery"
+    },
+    {
+     "level": 3,
+     "kind": "subclass",
+     "name": "Oath of the Ancients"
+    },
+    {
+     "level": 4,
+     "kind": "asi",
+     "abilities": {
+      "str": 2
+     }
+    },
+    {
+     "level": 8,
+     "kind": "asi",
+     "abilities": {
+      "str": 2
+     }
+    },
+    {
+     "level": 12,
+     "kind": "asi",
+     "abilities": {
+      "str": 1,
+      "cha": 1
+     }
+    }
+   ],
+   "equipment": [
+    {
+     "name": "Hide Armor",
+     "equipped": true,
+     "ref": {
+      "name": "Hide Armor",
+      "source": "XPHB"
+     }
+    },
+    {
+     "name": "Shield",
+     "equipped": true,
+     "ref": {
+      "name": "Shield",
+      "source": "XPHB"
+     }
+    },
+    {
+     "name": "Dagger",
+     "equipped": true,
+     "ref": {
+      "name": "Dagger",
+      "source": "XPHB"
+     }
+    },
+    {
+     "name": "Ioun Stone of Agility",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Ioun Stone, Agility",
+      "source": "XDMG"
+     }
+    },
+    {
+     "name": "Ring of Protection",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Ring of Protection",
+      "source": "XDMG"
+     }
+    },
+    {
+     "name": "Cloak of Protection",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Cloak of Protection",
+      "source": "XDMG"
+     }
+    }
+   ],
+   "expected": {
+    "level": 15,
+    "proficiencyBonus": 5,
+    "abilities": {
+     "str": 20,
+     "cha": 15,
+     "con": 15,
+     "dex": 14,
+     "wis": 10,
+     "int": 9
+    },
+    "saves": {
+     "str": 9,
+     "dex": 6,
+     "con": 6,
+     "int": 3,
+     "wis": 9,
+     "cha": 11
+    },
+    "skills": {
+     "Acrobatics": 2,
+     "Animal Handling": 0,
+     "Arcana": 4,
+     "Athletics": 10,
+     "Deception": 2,
+     "History": 4,
+     "Insight": 0,
+     "Intimidation": 2,
+     "Investigation": -1,
+     "Medicine": 5,
+     "Nature": -1,
+     "Perception": 0,
+     "Performance": 2,
+     "Persuasion": 2,
+     "Religion": -1,
+     "Sleight of Hand": 2,
+     "Stealth": 2,
+     "Survival": 0
+    },
+    "initiative": 2,
+    "passivePerception": 10,
+    "ac": 18,
+    "hpMax": 124,
+    "speed": 35,
+    "darkvision": 0,
+    "weaponMastery": 2,
+    "spellcasting": {
+     "ability": "cha",
+     "dc": 15,
+     "attack": 7,
+     "prepared": 12,
+     "cantrips": 0,
+     "slots": [
+      4,
+      3,
+      3,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "alwaysPrepared": [
+     "Ensnaring Strike",
+     "Ice Storm",
+     "Misty Step",
+     "Moonbeam",
+     "Plant Growth",
+     "Protection from Energy",
+     "Speak with Animals",
+     "Stoneskin"
+    ],
+    "resources": {
+     "channelDivinity": 3,
+     "layOnHands": 75,
+     "giantAncestry": 5
+    },
+    "attuned": [
+     "Ioun Stone of Agility",
+     "Ring of Protection",
+     "Cloak of Protection"
+    ]
+   },
+   "sources": [
+    "http://dnd2024.wikidot.com/background:sage",
+    "http://dnd2024.wikidot.com/magic-item:cloak-of-protection",
+    "http://dnd2024.wikidot.com/magic-item:ioun-stone",
+    "http://dnd2024.wikidot.com/magic-item:ring-of-protection",
+    "http://dnd2024.wikidot.com/paladin:main",
+    "http://dnd2024.wikidot.com/paladin:oath-of-the-ancients",
+    "http://dnd2024.wikidot.com/species:goliath",
+    "https://roll20.net/compendium/dnd5e/Rules:Armor?expansion=33335",
+    "https://www.dndbeyond.com/forums/rules-game-mechanics/49966-double-advantage-is-there-any-rule-against-it/next"
+   ]
+  },
+  {
+   "id": "paladin-of-vengeance",
+   "class_": "Paladin",
+   "subclass": "Oath of Vengeance",
+   "level": 13,
+   "species": {
+    "name": "Elf",
+    "lineage": "Wood Elf",
+    "skill": "Perception"
+   },
+   "background": {
+    "name": "Farmer",
+    "plus2": "str",
+    "plus1": "con"
+   },
+   "skilled": {},
+   "baseScores": {
+    "str": 15,
+    "cha": 14,
+    "con": 13,
+    "dex": 12,
+    "wis": 10,
+    "int": 8
+   },
+   "classSkills": [
+    "Persuasion",
+    "Religion"
+   ],
+   "levelUps": [
+    {
+     "level": 2,
+     "kind": "fightingStyle",
+     "name": "Dueling"
+    },
+    {
+     "level": 3,
+     "kind": "subclass",
+     "name": "Oath of Vengeance"
+    },
+    {
+     "level": 4,
+     "kind": "asi",
+     "abilities": {
+      "str": 1,
+      "cha": 1
+     }
+    },
+    {
+     "level": 8,
+     "kind": "asi",
+     "abilities": {
+      "str": 2
+     }
+    },
+    {
+     "level": 12,
+     "kind": "asi",
+     "abilities": {
+      "cha": 2
+     }
+    }
+   ],
+   "equipment": [
+    {
+     "name": "Chain Mail",
+     "equipped": true,
+     "ref": {
+      "name": "Chain Mail",
+      "source": "XPHB"
+     }
+    },
+    {
+     "name": "Shield",
+     "equipped": true,
+     "ref": {
+      "name": "Shield",
+      "source": "XPHB"
+     }
+    },
+    {
+     "name": "Dagger",
+     "equipped": true,
+     "ref": {
+      "name": "Dagger",
+      "source": "XPHB"
+     }
+    },
+    {
+     "name": "Ioun Stone of Protection",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Ioun Stone, Protection",
+      "source": "XDMG"
+     }
+    }
+   ],
+   "expected": {
+    "level": 13,
+    "proficiencyBonus": 5,
+    "abilities": {
+     "str": 20,
+     "cha": 17,
+     "con": 14,
+     "dex": 12,
+     "wis": 10,
+     "int": 8
+    },
+    "saves": {
+     "str": 8,
+     "dex": 4,
+     "con": 5,
+     "int": 2,
+     "wis": 8,
+     "cha": 11
+    },
+    "skills": {
+     "Acrobatics": 1,
+     "Animal Handling": 5,
+     "Arcana": -1,
+     "Athletics": 5,
+     "Deception": 3,
+     "History": -1,
+     "Insight": 0,
+     "Intimidation": 3,
+     "Investigation": -1,
+     "Medicine": 0,
+     "Nature": 4,
+     "Perception": 5,
+     "Performance": 3,
+     "Persuasion": 8,
+     "Religion": 4,
+     "Sleight of Hand": 1,
+     "Stealth": 1,
+     "Survival": 0
+    },
+    "initiative": 1,
+    "passivePerception": 15,
+    "ac": 19,
+    "hpMax": 134,
+    "speed": 35,
+    "darkvision": 60,
+    "weaponMastery": 2,
+    "spellcasting": {
+     "ability": "cha",
+     "dc": 16,
+     "attack": 8,
+     "prepared": 11,
+     "cantrips": 0,
+     "slots": [
+      4,
+      3,
+      3,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "alwaysPrepared": [
+     "Bane",
+     "Banishment",
+     "Dimension Door",
+     "Haste",
+     "Hold Person",
+     "Hunter's Mark",
+     "Misty Step",
+     "Protection from Energy"
+    ],
+    "resources": {
+     "channelDivinity": 3,
+     "layOnHands": 65
+    },
+    "attuned": [
+     "Ioun Stone of Protection"
+    ]
+   },
+   "sources": [
+    "http://dnd2024.wikidot.com/background:farmer",
+    "http://dnd2024.wikidot.com/feat:tough",
+    "http://dnd2024.wikidot.com/magic-item:ioun-stone",
+    "http://dnd2024.wikidot.com/paladin:main",
+    "http://dnd2024.wikidot.com/paladin:oath-of-vengeance",
+    "http://dnd2024.wikidot.com/species:elf",
+    "https://roll20.net/compendium/dnd5e/Rules:Armor?expansion=33335"
+   ]
+  },
+  {
+   "id": "ranger-beast-master",
+   "class_": "Ranger",
+   "subclass": "Beast Master",
+   "level": 15,
+   "species": {
+    "name": "Human",
+    "skill": "Intimidation",
+    "originFeat": "Tough"
+   },
+   "background": {
+    "name": "Wayfarer",
+    "plus2": "dex",
+    "plus1": "wis"
+   },
+   "skilled": {},
+   "baseScores": {
+    "dex": 15,
+    "wis": 14,
+    "con": 13,
+    "cha": 12,
+    "int": 10,
+    "str": 8
+   },
+   "classSkills": [
+    "Animal Handling",
+    "Nature",
+    "Athletics"
+   ],
+   "levelUps": [
+    {
+     "level": 2,
+     "kind": "fightingStyle",
+     "name": "Dueling"
+    },
+    {
+     "level": 2,
+     "kind": "expertise",
+     "feature": "Deft Explorer",
+     "skills": [
+      "Stealth"
+     ]
+    },
+    {
+     "level": 3,
+     "kind": "subclass",
+     "name": "Beast Master"
+    },
+    {
+     "level": 4,
+     "kind": "asi",
+     "abilities": {
+      "dex": 2
+     }
+    },
+    {
+     "level": 8,
+     "kind": "asi",
+     "abilities": {
+      "dex": 1,
+      "wis": 1
+     }
+    },
+    {
+     "level": 9,
+     "kind": "expertise",
+     "feature": "Expertise",
+     "skills": [
+      "Insight",
+      "Intimidation"
+     ]
+    },
+    {
+     "level": 12,
+     "kind": "asi",
+     "abilities": {
+      "wis": 2
+     }
+    }
+   ],
+   "equipment": [
+    {
+     "name": "Half Plate Armor",
+     "equipped": true,
+     "ref": {
+      "name": "Half Plate Armor",
+      "source": "XPHB"
+     }
+    },
+    {
+     "name": "Shield",
+     "equipped": true,
+     "ref": {
+      "name": "Shield",
+      "source": "XPHB"
+     }
+    },
+    {
+     "name": "Dagger",
+     "equipped": true,
+     "ref": {
+      "name": "Dagger",
+      "source": "XPHB"
+     }
+    },
+    {
+     "name": "Amulet of Health",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Amulet of Health",
+      "source": "XDMG"
+     }
+    },
+    {
+     "name": "Belt of Hill Giant Strength",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Belt of Hill Giant Strength",
+      "source": "XDMG"
+     }
+    },
+    {
+     "name": "Ring of Protection",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Ring of Protection",
+      "source": "XDMG"
+     }
+    }
+   ],
+   "expected": {
+    "level": 15,
+    "proficiencyBonus": 5,
+    "abilities": {
+     "dex": 20,
+     "wis": 18,
+     "con": 19,
+     "cha": 12,
+     "int": 10,
+     "str": 21
+    },
+    "saves": {
+     "str": 11,
+     "dex": 11,
+     "con": 5,
+     "int": 1,
+     "wis": 5,
+     "cha": 2
+    },
+    "skills": {
+     "Acrobatics": 5,
+     "Animal Handling": 9,
+     "Arcana": 0,
+     "Athletics": 10,
+     "Deception": 1,
+     "History": 0,
+     "Insight": 14,
+     "Intimidation": 11,
+     "Investigation": 0,
+     "Medicine": 4,
+     "Nature": 5,
+     "Perception": 4,
+     "Performance": 1,
+     "Persuasion": 1,
+     "Religion": 0,
+     "Sleight of Hand": 5,
+     "Stealth": 15,
+     "Survival": 4
+    },
+    "initiative": 5,
+    "passivePerception": 14,
+    "ac": 20,
+    "hpMax": 184,
+    "speed": 40,
+    "darkvision": 0,
+    "weaponMastery": 2,
+    "spellcasting": {
+     "ability": "wis",
+     "dc": 17,
+     "attack": 9,
+     "prepared": 12,
+     "cantrips": 0,
+     "slots": [
+      4,
+      3,
+      3,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "alwaysPrepared": [],
+    "resources": {
+     "favoredEnemy": 5,
+     "luck": 5
+    },
+    "attuned": [
+     "Amulet of Health",
+     "Belt of Hill Giant Strength",
+     "Ring of Protection"
+    ]
+   },
+   "sources": [
+    "http://dnd2024.wikidot.com/background:wayfarer",
+    "http://dnd2024.wikidot.com/feat:lucky",
+    "http://dnd2024.wikidot.com/feat:tough",
+    "http://dnd2024.wikidot.com/magic-item:amulet-of-health",
+    "http://dnd2024.wikidot.com/magic-item:belt-of-giant-strength",
+    "http://dnd2024.wikidot.com/magic-item:ring-of-protection",
+    "http://dnd2024.wikidot.com/ranger:beast-master",
+    "http://dnd2024.wikidot.com/ranger:main",
+    "http://dnd2024.wikidot.com/species:human",
+    "https://roll20.net/compendium/dnd5e/Rules:Armor?expansion=33335",
+    "https://www.dndbeyond.com/forums/rules-game-mechanics/49966-double-advantage-is-there-any-rule-against-it/next"
+   ]
+  },
+  {
+   "id": "ranger-fey-wanderer",
+   "class_": "Ranger",
+   "subclass": "Fey Wanderer",
+   "level": 3,
+   "species": {
+    "name": "Dwarf"
+   },
+   "background": {
+    "name": "Noble",
+    "plus1": [
+     "cha",
+     "int",
+     "str"
+    ]
+   },
+   "skilled": {
+    "background": [
+     "Religion",
+     "Performance",
+     "Acrobatics"
+    ]
+   },
+   "baseScores": {
+    "dex": 15,
+    "wis": 14,
+    "con": 13,
+    "cha": 12,
+    "int": 10,
+    "str": 8
+   },
+   "classSkills": [
+    "Perception",
+    "Survival",
+    "Stealth"
+   ],
+   "levelUps": [
+    {
+     "level": 2,
+     "kind": "fightingStyle",
+     "name": "Archery"
+    },
+    {
+     "level": 2,
+     "kind": "expertise",
+     "feature": "Deft Explorer",
+     "skills": [
+      "Religion"
+     ]
+    },
+    {
+     "level": 3,
+     "kind": "subclass",
+     "name": "Fey Wanderer"
+    },
+    {
+     "level": 3,
+     "kind": "skills",
+     "feature": "Otherworldly Glamour",
+     "skills": [
+      "Deception"
+     ]
+    }
+   ],
+   "equipment": [
+    {
+     "name": "Leather Armor",
+     "equipped": true,
+     "ref": {
+      "name": "Leather Armor",
+      "source": "XPHB"
+     }
+    },
+    {
+     "name": "Dagger",
+     "equipped": true,
+     "ref": {
+      "name": "Dagger",
+      "source": "XPHB"
+     }
+    },
+    {
+     "name": "Ioun Stone of Fortitude",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Ioun Stone, Fortitude",
+      "source": "XDMG"
+     }
+    },
+    {
+     "name": "Belt of Hill Giant Strength",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Belt of Hill Giant Strength",
+      "source": "XDMG"
+     }
+    },
+    {
+     "name": "Amulet of Health",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Amulet of Health",
+      "source": "XDMG"
+     }
+    },
+    {
+     "name": "Cloak of Protection",
+     "equipped": true,
+     "attune": true,
+     "overLimit": true,
+     "ref": {
+      "name": "Cloak of Protection",
+      "source": "XDMG"
+     }
+    }
+   ],
+   "expected": {
+    "level": 3,
+    "proficiencyBonus": 2,
+    "abilities": {
+     "dex": 15,
+     "wis": 14,
+     "con": 19,
+     "cha": 13,
+     "int": 11,
+     "str": 21
+    },
+    "saves": {
+     "str": 7,
+     "dex": 4,
+     "con": 4,
+     "int": 0,
+     "wis": 2,
+     "cha": 1
+    },
+    "skills": {
+     "Acrobatics": 4,
+     "Animal Handling": 2,
+     "Arcana": 0,
+     "Athletics": 5,
+     "Deception": 5,
+     "History": 2,
+     "Insight": 2,
+     "Intimidation": 3,
+     "Investigation": 0,
+     "Medicine": 2,
+     "Nature": 0,
+     "Perception": 4,
+     "Performance": 5,
+     "Persuasion": 5,
+     "Religion": 4,
+     "Sleight of Hand": 2,
+     "Stealth": 4,
+     "Survival": 4
+    },
+    "initiative": 2,
+    "passivePerception": 14,
+    "ac": 13,
+    "hpMax": 37,
+    "speed": 30,
+    "darkvision": 120,
+    "weaponMastery": 2,
+    "spellcasting": {
+     "ability": "wis",
+     "dc": 12,
+     "attack": 4,
+     "prepared": 4,
+     "cantrips": 0,
+     "slots": [
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "alwaysPrepared": [
+     "Charm Person"
+    ],
+    "resources": {
+     "favoredEnemy": 2,
+     "stonecunning": 2
+    },
+    "attuned": [
+     "Ioun Stone of Fortitude",
+     "Belt of Hill Giant Strength",
+     "Amulet of Health"
+    ]
+   },
+   "sources": [
+    "http://dnd2024.wikidot.com/background:noble",
+    "http://dnd2024.wikidot.com/feat:skilled",
+    "http://dnd2024.wikidot.com/magic-item:amulet-of-health",
+    "http://dnd2024.wikidot.com/magic-item:belt-of-giant-strength",
+    "http://dnd2024.wikidot.com/magic-item:cloak-of-protection",
+    "http://dnd2024.wikidot.com/magic-item:ioun-stone",
+    "http://dnd2024.wikidot.com/ranger:fey-wanderer",
+    "http://dnd2024.wikidot.com/ranger:main",
+    "http://dnd2024.wikidot.com/species:dwarf",
+    "https://roll20.net/compendium/dnd5e/Rules:Armor?expansion=33335",
+    "https://www.dndbeyond.com/forums/rules-game-mechanics/49966-double-advantage-is-there-any-rule-against-it/next"
+   ]
+  },
+  {
+   "id": "ranger-gloom-stalker",
+   "class_": "Ranger",
+   "subclass": "Gloom Stalker",
+   "level": 19,
+   "species": {
+    "name": "Human",
+    "skill": "Acrobatics",
+    "originFeat": "Tough"
+   },
+   "background": {
+    "name": "Wayfarer",
+    "plus2": "dex",
+    "plus1": "wis"
+   },
+   "skilled": {},
+   "baseScores": {
+    "dex": 15,
+    "wis": 14,
+    "con": 13,
+    "int": 12,
+    "cha": 10,
+    "str": 8
+   },
+   "classSkills": [
+    "Survival",
+    "Perception",
+    "Athletics"
+   ],
+   "levelUps": [
+    {
+     "level": 2,
+     "kind": "fightingStyle",
+     "name": "Defense"
+    },
+    {
+     "level": 2,
+     "kind": "expertise",
+     "feature": "Deft Explorer",
+     "skills": [
+      "Acrobatics"
+     ]
+    },
+    {
+     "level": 3,
+     "kind": "subclass",
+     "name": "Gloom Stalker"
+    },
+    {
+     "level": 4,
+     "kind": "asi",
+     "abilities": {
+      "dex": 1,
+      "wis": 1
+     }
+    },
+    {
+     "level": 8,
+     "kind": "asi",
+     "abilities": {
+      "dex": 1,
+      "wis": 1
+     }
+    },
+    {
+     "level": 9,
+     "kind": "expertise",
+     "feature": "Expertise",
+     "skills": [
+      "Perception",
+      "Survival"
+     ]
+    },
+    {
+     "level": 12,
+     "kind": "asi",
+     "abilities": {
+      "dex": 1,
+      "wis": 1
+     }
+    },
+    {
+     "level": 16,
+     "kind": "asi",
+     "abilities": {
+      "wis": 2
+     }
+    },
+    {
+     "level": 19,
+     "kind": "asi",
+     "abilities": {
+      "con": 2
+     }
+    }
+   ],
+   "equipment": [
+    {
+     "name": "Hide Armor",
+     "equipped": true,
+     "ref": {
+      "name": "Hide Armor",
+      "source": "XPHB"
+     }
+    },
+    {
+     "name": "Dagger",
+     "equipped": true,
+     "ref": {
+      "name": "Dagger",
+      "source": "XPHB"
+     }
+    },
+    {
+     "name": "Belt of Hill Giant Strength",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Belt of Hill Giant Strength",
+      "source": "XDMG"
+     }
+    }
+   ],
+   "expected": {
+    "level": 19,
+    "proficiencyBonus": 6,
+    "abilities": {
+     "dex": 20,
+     "wis": 20,
+     "con": 15,
+     "int": 12,
+     "cha": 10,
+     "str": 21
+    },
+    "saves": {
+     "str": 11,
+     "dex": 11,
+     "con": 2,
+     "int": 1,
+     "wis": 11,
+     "cha": 0
+    },
+    "skills": {
+     "Acrobatics": 17,
+     "Animal Handling": 5,
+     "Arcana": 1,
+     "Athletics": 11,
+     "Deception": 0,
+     "History": 1,
+     "Insight": 11,
+     "Intimidation": 0,
+     "Investigation": 1,
+     "Medicine": 5,
+     "Nature": 1,
+     "Perception": 17,
+     "Performance": 0,
+     "Persuasion": 0,
+     "Religion": 1,
+     "Sleight of Hand": 5,
+     "Stealth": 11,
+     "Survival": 17
+    },
+    "initiative": 10,
+    "passivePerception": 27,
+    "ac": 15,
+    "hpMax": 194,
+    "speed": 40,
+    "darkvision": 60,
+    "weaponMastery": 2,
+    "spellcasting": {
+     "ability": "wis",
+     "dc": 19,
+     "attack": 11,
+     "prepared": 15,
+     "cantrips": 0,
+     "slots": [
+      4,
+      3,
+      3,
+      3,
+      2,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "alwaysPrepared": [
+     "Disguise Self",
+     "Fear",
+     "Greater Invisibility",
+     "Rope Trick",
+     "Seeming"
+    ],
+    "resources": {
+     "favoredEnemy": 6,
+     "dreadfulStrike": 5,
+     "luck": 6
+    },
+    "attuned": [
+     "Belt of Hill Giant Strength"
+    ]
+   },
+   "sources": [
+    "http://dnd2024.wikidot.com/background:wayfarer",
+    "http://dnd2024.wikidot.com/feat:lucky",
+    "http://dnd2024.wikidot.com/feat:tough",
+    "http://dnd2024.wikidot.com/magic-item:belt-of-giant-strength",
+    "http://dnd2024.wikidot.com/ranger:gloom-stalker",
+    "http://dnd2024.wikidot.com/ranger:main",
+    "http://dnd2024.wikidot.com/species:human",
+    "https://roll20.net/compendium/dnd5e/Rules:Armor?expansion=33335",
+    "https://www.dndbeyond.com/forums/rules-game-mechanics/49966-double-advantage-is-there-any-rule-against-it/next"
+   ]
+  },
+  {
+   "id": "ranger-hunter",
+   "class_": "Ranger",
+   "subclass": "Hunter",
+   "level": 8,
+   "species": {
+    "name": "Orc"
+   },
+   "background": {
+    "name": "Wayfarer",
+    "plus1": [
+     "cha",
+     "dex",
+     "wis"
+    ]
+   },
+   "skilled": {},
+   "baseScores": {
+    "dex": 15,
+    "wis": 14,
+    "con": 13,
+    "str": 12,
+    "cha": 10,
+    "int": 8
+   },
+   "classSkills": [
+    "Nature",
+    "Investigation",
+    "Perception"
+   ],
+   "levelUps": [
+    {
+     "level": 2,
+     "kind": "fightingStyle",
+     "name": "Dueling"
+    },
+    {
+     "level": 2,
+     "kind": "expertise",
+     "feature": "Deft Explorer",
+     "skills": [
+      "Stealth"
+     ]
+    },
+    {
+     "level": 3,
+     "kind": "subclass",
+     "name": "Hunter"
+    },
+    {
+     "level": 4,
+     "kind": "asi",
+     "abilities": {
+      "dex": 2
+     }
+    },
+    {
+     "level": 8,
+     "kind": "asi",
+     "abilities": {
+      "dex": 2
+     }
+    }
+   ],
+   "equipment": [
+    {
+     "name": "Studded Leather Armor",
+     "equipped": true,
+     "ref": {
+      "name": "Studded Leather Armor",
+      "source": "XPHB"
+     }
+    },
+    {
+     "name": "Dagger",
+     "equipped": true,
+     "ref": {
+      "name": "Dagger",
+      "source": "XPHB"
+     }
+    },
+    {
+     "name": "Bracers of Defense",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Bracers of Defense",
+      "source": "XDMG"
+     }
+    },
+    {
+     "name": "Ioun Stone of Fortitude",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Ioun Stone, Fortitude",
+      "source": "XDMG"
+     }
+    }
+   ],
+   "expected": {
+    "level": 8,
+    "proficiencyBonus": 3,
+    "abilities": {
+     "dex": 20,
+     "wis": 15,
+     "con": 15,
+     "str": 12,
+     "cha": 11,
+     "int": 8
+    },
+    "saves": {
+     "str": 4,
+     "dex": 8,
+     "con": 2,
+     "int": -1,
+     "wis": 2,
+     "cha": 0
+    },
+    "skills": {
+     "Acrobatics": 5,
+     "Animal Handling": 2,
+     "Arcana": -1,
+     "Athletics": 1,
+     "Deception": 0,
+     "History": -1,
+     "Insight": 5,
+     "Intimidation": 0,
+     "Investigation": 2,
+     "Medicine": 2,
+     "Nature": 2,
+     "Perception": 5,
+     "Performance": 0,
+     "Persuasion": 0,
+     "Religion": -1,
+     "Sleight of Hand": 5,
+     "Stealth": 11,
+     "Survival": 2
+    },
+    "initiative": 5,
+    "passivePerception": 15,
+    "ac": 17,
+    "hpMax": 68,
+    "speed": 40,
+    "darkvision": 120,
+    "weaponMastery": 2,
+    "spellcasting": {
+     "ability": "wis",
+     "dc": 13,
+     "attack": 5,
+     "prepared": 7,
+     "cantrips": 0,
+     "slots": [
+      4,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "alwaysPrepared": [],
+    "resources": {
+     "favoredEnemy": 3,
+     "luck": 3,
+     "adrenalineRush": 3,
+     "relentlessEndurance": 1
+    },
+    "attuned": [
+     "Bracers of Defense",
+     "Ioun Stone of Fortitude"
+    ]
+   },
+   "sources": [
+    "http://dnd2024.wikidot.com/background:wayfarer",
+    "http://dnd2024.wikidot.com/feat:lucky",
+    "http://dnd2024.wikidot.com/magic-item:bracers-of-defense",
+    "http://dnd2024.wikidot.com/magic-item:ioun-stone",
+    "http://dnd2024.wikidot.com/ranger:hunter",
+    "http://dnd2024.wikidot.com/ranger:main",
+    "http://dnd2024.wikidot.com/species:orc",
+    "https://roll20.net/compendium/dnd5e/Rules:Armor?expansion=33335",
+    "https://www.dndbeyond.com/forums/rules-game-mechanics/49966-double-advantage-is-there-any-rule-against-it/next"
+   ]
+  },
+  {
+   "id": "rogue-arcane-trickster",
+   "class_": "Rogue",
+   "subclass": "Arcane Trickster",
+   "level": 6,
+   "species": {
+    "name": "Halfling"
+   },
+   "background": {
+    "name": "Criminal",
+    "plus1": [
+     "con",
+     "dex",
+     "int"
+    ]
+   },
+   "skilled": {},
+   "baseScores": {
+    "dex": 15,
+    "con": 14,
+    "int": 13,
+    "str": 12,
+    "wis": 10,
+    "cha": 8
+   },
+   "classSkills": [
+    "Athletics",
+    "Persuasion",
+    "Investigation",
+    "Insight"
+   ],
+   "levelUps": [
+    {
+     "level": 1,
+     "kind": "expertise",
+     "feature": "Expertise",
+     "skills": [
+      "Investigation",
+      "Sleight of Hand"
+     ]
+    },
+    {
+     "level": 3,
+     "kind": "subclass",
+     "name": "Arcane Trickster"
+    },
+    {
+     "level": 4,
+     "kind": "asi",
+     "abilities": {
+      "dex": 2
+     }
+    },
+    {
+     "level": 6,
+     "kind": "expertise",
+     "feature": "Expertise",
+     "skills": [
+      "Athletics",
+      "Persuasion"
+     ]
+    }
+   ],
+   "equipment": [
+    {
+     "name": "Padded Armor",
+     "equipped": true,
+     "ref": {
+      "name": "Padded Armor",
+      "source": "XPHB"
+     }
+    },
+    {
+     "name": "Dagger",
+     "equipped": true,
+     "ref": {
+      "name": "Dagger",
+      "source": "XPHB"
+     }
+    },
+    {
+     "name": "Ioun Stone of Protection",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Ioun Stone, Protection",
+      "source": "XDMG"
+     }
+    },
+    {
+     "name": "Cloak of Protection",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Cloak of Protection",
+      "source": "XDMG"
+     }
+    },
+    {
+     "name": "Bracers of Defense",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Bracers of Defense",
+      "source": "XDMG"
+     }
+    },
+    {
+     "name": "Belt of Hill Giant Strength",
+     "equipped": true,
+     "attune": true,
+     "overLimit": true,
+     "ref": {
+      "name": "Belt of Hill Giant Strength",
+      "source": "XDMG"
+     }
+    }
+   ],
+   "expected": {
+    "level": 6,
+    "proficiencyBonus": 3,
+    "abilities": {
+     "dex": 18,
+     "con": 15,
+     "int": 14,
+     "str": 12,
+     "wis": 10,
+     "cha": 8
+    },
+    "saves": {
+     "str": 2,
+     "dex": 8,
+     "con": 3,
+     "int": 6,
+     "wis": 1,
+     "cha": 0
+    },
+    "skills": {
+     "Acrobatics": 4,
+     "Animal Handling": 0,
+     "Arcana": 2,
+     "Athletics": 7,
+     "Deception": -1,
+     "History": 2,
+     "Insight": 3,
+     "Intimidation": -1,
+     "Investigation": 8,
+     "Medicine": 0,
+     "Nature": 2,
+     "Perception": 0,
+     "Performance": -1,
+     "Persuasion": 5,
+     "Religion": 2,
+     "Sleight of Hand": 10,
+     "Stealth": 7,
+     "Survival": 0
+    },
+    "initiative": 7,
+    "passivePerception": 10,
+    "ac": 17,
+    "hpMax": 45,
+    "speed": 30,
+    "darkvision": 0,
+    "weaponMastery": 2,
+    "spellcasting": {
+     "ability": "int",
+     "dc": 13,
+     "attack": 5,
+     "prepared": 4,
+     "cantrips": 3,
+     "slots": [
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "alwaysPrepared": [
+     "Mage Hand"
+    ],
+    "resources": {},
+    "attuned": [
+     "Ioun Stone of Protection",
+     "Cloak of Protection",
+     "Bracers of Defense"
+    ]
+   },
+   "sources": [
+    "http://dnd2024.wikidot.com/background:criminal",
+    "http://dnd2024.wikidot.com/feat:alert",
+    "http://dnd2024.wikidot.com/magic-item:belt-of-giant-strength",
+    "http://dnd2024.wikidot.com/magic-item:bracers-of-defense",
+    "http://dnd2024.wikidot.com/magic-item:cloak-of-protection",
+    "http://dnd2024.wikidot.com/magic-item:ioun-stone",
+    "http://dnd2024.wikidot.com/rogue:arcane-trickster",
+    "http://dnd2024.wikidot.com/rogue:main",
+    "http://dnd2024.wikidot.com/species:halfling",
+    "https://roll20.net/compendium/dnd5e/Rules:Armor?expansion=33335",
+    "https://www.dndbeyond.com/forums/rules-game-mechanics/49966-double-advantage-is-there-any-rule-against-it/next"
+   ]
+  },
+  {
+   "id": "rogue-assassin",
+   "class_": "Rogue",
+   "subclass": "Assassin",
+   "level": 5,
+   "species": {
+    "name": "Elf",
+    "lineage": "Wood Elf",
+    "skill": "Perception"
+   },
+   "background": {
+    "name": "Noble",
+    "plus2": "int",
+    "plus1": "cha"
+   },
+   "skilled": {
+    "background": [
+     "Arcana",
+     "Athletics",
+     "Deception"
+    ]
+   },
+   "baseScores": {
+    "dex": 15,
+    "con": 14,
+    "int": 13,
+    "cha": 12,
+    "wis": 10,
+    "str": 8
+   },
+   "classSkills": [
+    "Sleight of Hand",
+    "Intimidation",
+    "Insight",
+    "Investigation"
+   ],
+   "levelUps": [
+    {
+     "level": 1,
+     "kind": "expertise",
+     "feature": "Expertise",
+     "skills": [
+      "Arcana",
+      "Athletics"
+     ]
+    },
+    {
+     "level": 3,
+     "kind": "subclass",
+     "name": "Assassin"
+    },
+    {
+     "level": 4,
+     "kind": "asi",
+     "abilities": {
+      "dex": 1,
+      "con": 1
+     }
+    }
+   ],
+   "equipment": [
+    {
+     "name": "Leather Armor",
+     "equipped": true,
+     "ref": {
+      "name": "Leather Armor",
+      "source": "XPHB"
+     }
+    },
+    {
+     "name": "Dagger",
+     "equipped": true,
+     "ref": {
+      "name": "Dagger",
+      "source": "XPHB"
+     }
+    },
+    {
+     "name": "Cloak of Protection",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Cloak of Protection",
+      "source": "XDMG"
+     }
+    },
+    {
+     "name": "Ioun Stone of Protection",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Ioun Stone, Protection",
+      "source": "XDMG"
+     }
+    },
+    {
+     "name": "Ring of Protection",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Ring of Protection",
+      "source": "XDMG"
+     }
+    }
+   ],
+   "expected": {
+    "level": 5,
+    "proficiencyBonus": 3,
+    "abilities": {
+     "dex": 16,
+     "con": 15,
+     "int": 15,
+     "cha": 13,
+     "wis": 10,
+     "str": 8
+    },
+    "saves": {
+     "str": 1,
+     "dex": 8,
+     "con": 4,
+     "int": 7,
+     "wis": 2,
+     "cha": 3
+    },
+    "skills": {
+     "Acrobatics": 3,
+     "Animal Handling": 0,
+     "Arcana": 8,
+     "Athletics": 5,
+     "Deception": 4,
+     "History": 5,
+     "Insight": 3,
+     "Intimidation": 4,
+     "Investigation": 5,
+     "Medicine": 0,
+     "Nature": 2,
+     "Perception": 3,
+     "Performance": 1,
+     "Persuasion": 4,
+     "Religion": 2,
+     "Sleight of Hand": 6,
+     "Stealth": 3,
+     "Survival": 0
+    },
+    "initiative": 3,
+    "passivePerception": 13,
+    "ac": 17,
+    "hpMax": 38,
+    "speed": 35,
+    "darkvision": 60,
+    "weaponMastery": 2,
+    "spellcasting": null,
+    "alwaysPrepared": [],
+    "resources": {},
+    "attuned": [
+     "Cloak of Protection",
+     "Ioun Stone of Protection",
+     "Ring of Protection"
+    ]
+   },
+   "sources": [
+    "http://dnd2024.wikidot.com/background:noble",
+    "http://dnd2024.wikidot.com/feat:skilled",
+    "http://dnd2024.wikidot.com/magic-item:cloak-of-protection",
+    "http://dnd2024.wikidot.com/magic-item:ioun-stone",
+    "http://dnd2024.wikidot.com/magic-item:ring-of-protection",
+    "http://dnd2024.wikidot.com/rogue:assassin",
+    "http://dnd2024.wikidot.com/rogue:main",
+    "http://dnd2024.wikidot.com/species:elf",
+    "https://roll20.net/compendium/dnd5e/Rules:Armor?expansion=33335"
+   ]
+  },
+  {
+   "id": "rogue-soulknife",
+   "class_": "Rogue",
+   "subclass": "Soulknife",
+   "level": 13,
+   "species": {
+    "name": "Dwarf"
+   },
+   "background": {
+    "name": "Noble",
+    "plus1": [
+     "cha",
+     "int",
+     "str"
+    ]
+   },
+   "skilled": {
+    "background": [
+     "Survival",
+     "Deception",
+     "Animal Handling"
+    ]
+   },
+   "baseScores": {
+    "dex": 15,
+    "con": 14,
+    "int": 13,
+    "wis": 12,
+    "str": 10,
+    "cha": 8
+   },
+   "classSkills": [
+    "Perception",
+    "Investigation",
+    "Intimidation",
+    "Acrobatics"
+   ],
+   "levelUps": [
+    {
+     "level": 1,
+     "kind": "expertise",
+     "feature": "Expertise",
+     "skills": [
+      "Intimidation",
+      "Perception"
+     ]
+    },
+    {
+     "level": 3,
+     "kind": "subclass",
+     "name": "Soulknife"
+    },
+    {
+     "level": 4,
+     "kind": "asi",
+     "abilities": {
+      "dex": 2
+     }
+    },
+    {
+     "level": 6,
+     "kind": "expertise",
+     "feature": "Expertise",
+     "skills": [
+      "History",
+      "Persuasion"
+     ]
+    },
+    {
+     "level": 8,
+     "kind": "asi",
+     "abilities": {
+      "dex": 2
+     }
+    },
+    {
+     "level": 10,
+     "kind": "asi",
+     "abilities": {
+      "dex": 1,
+      "con": 1
+     }
+    },
+    {
+     "level": 12,
+     "kind": "asi",
+     "abilities": {
+      "con": 1,
+      "int": 1
+     }
+    }
+   ],
+   "equipment": [
+    {
+     "name": "Leather Armor",
+     "equipped": true,
+     "ref": {
+      "name": "Leather Armor",
+      "source": "XPHB"
+     }
+    },
+    {
+     "name": "Dagger",
+     "equipped": true,
+     "ref": {
+      "name": "Dagger",
+      "source": "XPHB"
+     }
+    },
+    {
+     "name": "Ring of Protection",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Ring of Protection",
+      "source": "XDMG"
+     }
+    }
+   ],
+   "expected": {
+    "level": 13,
+    "proficiencyBonus": 5,
+    "abilities": {
+     "dex": 20,
+     "con": 16,
+     "int": 15,
+     "wis": 12,
+     "str": 11,
+     "cha": 9
+    },
+    "saves": {
+     "str": 1,
+     "dex": 11,
+     "con": 4,
+     "int": 8,
+     "wis": 2,
+     "cha": 0
+    },
+    "skills": {
+     "Acrobatics": 10,
+     "Animal Handling": 6,
+     "Arcana": 2,
+     "Athletics": 0,
+     "Deception": 4,
+     "History": 12,
+     "Insight": 1,
+     "Intimidation": 9,
+     "Investigation": 7,
+     "Medicine": 1,
+     "Nature": 2,
+     "Perception": 11,
+     "Performance": -1,
+     "Persuasion": 9,
+     "Religion": 2,
+     "Sleight of Hand": 5,
+     "Stealth": 5,
+     "Survival": 6
+    },
+    "initiative": 5,
+    "passivePerception": 21,
+    "ac": 17,
+    "hpMax": 120,
+    "speed": 30,
+    "darkvision": 120,
+    "weaponMastery": 2,
+    "spellcasting": null,
+    "alwaysPrepared": [],
+    "resources": {
+     "psionicEnergy": 10,
+     "stonecunning": 5
+    },
+    "attuned": [
+     "Ring of Protection"
+    ]
+   },
+   "sources": [
+    "http://dnd2024.wikidot.com/background:noble",
+    "http://dnd2024.wikidot.com/feat:skilled",
+    "http://dnd2024.wikidot.com/magic-item:ring-of-protection",
+    "http://dnd2024.wikidot.com/rogue:main",
+    "http://dnd2024.wikidot.com/rogue:soulknife",
+    "http://dnd2024.wikidot.com/species:dwarf",
+    "https://roll20.net/compendium/dnd5e/Rules:Armor?expansion=33335"
+   ]
+  },
+  {
+   "id": "rogue-thief",
+   "class_": "Rogue",
+   "subclass": "Thief",
+   "level": 8,
+   "species": {
+    "name": "Goliath"
+   },
+   "background": {
+    "name": "Soldier",
+    "plus2": "dex",
+    "plus1": "con"
+   },
+   "skilled": {},
+   "baseScores": {
+    "dex": 15,
+    "con": 14,
+    "int": 13,
+    "wis": 12,
+    "str": 10,
+    "cha": 8
+   },
+   "classSkills": [
+    "Persuasion",
+    "Stealth",
+    "Investigation",
+    "Perception"
+   ],
+   "levelUps": [
+    {
+     "level": 1,
+     "kind": "expertise",
+     "feature": "Expertise",
+     "skills": [
+      "Persuasion",
+      "Stealth"
+     ]
+    },
+    {
+     "level": 3,
+     "kind": "subclass",
+     "name": "Thief"
+    },
+    {
+     "level": 4,
+     "kind": "asi",
+     "abilities": {
+      "dex": 1,
+      "con": 1
+     }
+    },
+    {
+     "level": 6,
+     "kind": "expertise",
+     "feature": "Expertise",
+     "skills": [
+      "Intimidation",
+      "Perception"
+     ]
+    },
+    {
+     "level": 8,
+     "kind": "asi",
+     "abilities": {
+      "dex": 2
+     }
+    }
+   ],
+   "equipment": [
+    {
+     "name": "Studded Leather Armor",
+     "equipped": true,
+     "ref": {
+      "name": "Studded Leather Armor",
+      "source": "XPHB"
+     }
+    },
+    {
+     "name": "Dagger",
+     "equipped": true,
+     "ref": {
+      "name": "Dagger",
+      "source": "XPHB"
+     }
+    },
+    {
+     "name": "Ioun Stone of Fortitude",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Ioun Stone, Fortitude",
+      "source": "XDMG"
+     }
+    },
+    {
+     "name": "Bracers of Defense",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Bracers of Defense",
+      "source": "XDMG"
+     }
+    },
+    {
+     "name": "Ioun Stone of Protection",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Ioun Stone, Protection",
+      "source": "XDMG"
+     }
+    }
+   ],
+   "expected": {
+    "level": 8,
+    "proficiencyBonus": 3,
+    "abilities": {
+     "dex": 20,
+     "con": 18,
+     "int": 13,
+     "wis": 12,
+     "str": 10,
+     "cha": 8
+    },
+    "saves": {
+     "str": 0,
+     "dex": 8,
+     "con": 4,
+     "int": 4,
+     "wis": 1,
+     "cha": -1
+    },
+    "skills": {
+     "Acrobatics": 5,
+     "Animal Handling": 1,
+     "Arcana": 1,
+     "Athletics": 3,
+     "Deception": -1,
+     "History": 1,
+     "Insight": 1,
+     "Intimidation": 5,
+     "Investigation": 4,
+     "Medicine": 1,
+     "Nature": 1,
+     "Perception": 7,
+     "Performance": -1,
+     "Persuasion": 5,
+     "Religion": 1,
+     "Sleight of Hand": 5,
+     "Stealth": 11,
+     "Survival": 1
+    },
+    "initiative": 5,
+    "passivePerception": 17,
+    "ac": 18,
+    "hpMax": 75,
+    "speed": 35,
+    "darkvision": 0,
+    "weaponMastery": 2,
+    "spellcasting": null,
+    "alwaysPrepared": [],
+    "resources": {
+     "giantAncestry": 3
+    },
+    "attuned": [
+     "Ioun Stone of Fortitude",
+     "Bracers of Defense",
+     "Ioun Stone of Protection"
+    ]
+   },
+   "sources": [
+    "http://dnd2024.wikidot.com/background:soldier",
+    "http://dnd2024.wikidot.com/magic-item:bracers-of-defense",
+    "http://dnd2024.wikidot.com/magic-item:ioun-stone",
+    "http://dnd2024.wikidot.com/rogue:main",
+    "http://dnd2024.wikidot.com/rogue:thief",
+    "http://dnd2024.wikidot.com/species:goliath",
+    "https://roll20.net/compendium/dnd5e/Rules:Armor?expansion=33335",
+    "https://www.dndbeyond.com/forums/rules-game-mechanics/49966-double-advantage-is-there-any-rule-against-it/next"
+   ]
+  },
+  {
+   "id": "sorcerer-aberrant-sorcery",
+   "class_": "Sorcerer",
+   "subclass": "Aberrant Sorcery",
+   "level": 17,
+   "species": {
+    "name": "Goliath"
+   },
+   "background": {
+    "name": "Acolyte",
+    "plus2": "cha",
+    "plus1": "int"
+   },
+   "skilled": {},
+   "baseScores": {
+    "cha": 15,
+    "con": 14,
+    "dex": 13,
+    "wis": 12,
+    "str": 10,
+    "int": 8
+   },
+   "classSkills": [
+    "Persuasion",
+    "Intimidation"
+   ],
+   "levelUps": [
+    {
+     "level": 3,
+     "kind": "subclass",
+     "name": "Aberrant Sorcery"
+    },
+    {
+     "level": 4,
+     "kind": "asi",
+     "abilities": {
+      "cha": 1,
+      "con": 1
+     }
+    },
+    {
+     "level": 8,
+     "kind": "asi",
+     "abilities": {
+      "cha": 2
+     }
+    },
+    {
+     "level": 12,
+     "kind": "asi",
+     "abilities": {
+      "con": 1,
+      "dex": 1
+     }
+    },
+    {
+     "level": 16,
+     "kind": "asi",
+     "abilities": {
+      "con": 1,
+      "dex": 1
+     }
+    }
+   ],
+   "equipment": [
+    {
+     "name": "Quarterstaff",
+     "equipped": true,
+     "ref": {
+      "name": "Quarterstaff",
+      "source": "XPHB"
+     }
+    },
+    {
+     "name": "Staff of Power",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Staff of Power",
+      "source": "XDMG"
+     }
+    },
+    {
+     "name": "Amulet of Health",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Amulet of Health",
+      "source": "XDMG"
+     }
+    }
+   ],
+   "expected": {
+    "level": 17,
+    "proficiencyBonus": 6,
+    "abilities": {
+     "cha": 20,
+     "con": 19,
+     "dex": 15,
+     "wis": 12,
+     "str": 10,
+     "int": 9
+    },
+    "saves": {
+     "str": 2,
+     "dex": 4,
+     "con": 12,
+     "int": 1,
+     "wis": 3,
+     "cha": 13
+    },
+    "skills": {
+     "Acrobatics": 2,
+     "Animal Handling": 1,
+     "Arcana": -1,
+     "Athletics": 0,
+     "Deception": 5,
+     "History": -1,
+     "Insight": 7,
+     "Intimidation": 11,
+     "Investigation": -1,
+     "Medicine": 1,
+     "Nature": -1,
+     "Perception": 1,
+     "Performance": 5,
+     "Persuasion": 11,
+     "Religion": 5,
+     "Sleight of Hand": 2,
+     "Stealth": 2,
+     "Survival": 1
+    },
+    "initiative": 2,
+    "passivePerception": 11,
+    "ac": 14,
+    "hpMax": 138,
+    "speed": 35,
+    "darkvision": 0,
+    "weaponMastery": 0,
+    "spellcasting": {
+     "ability": "cha",
+     "dc": 19,
+     "attack": 13,
+     "prepared": 19,
+     "cantrips": 6,
+     "slots": [
+      4,
+      3,
+      3,
+      3,
+      2,
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "alwaysPrepared": [
+     "Arms of Hadar",
+     "Calm Emotions",
+     "Detect Thoughts",
+     "Dissonant Whispers",
+     "Evard's Black Tentacles",
+     "Hunger of Hadar",
+     "Mind Sliver",
+     "Rary's Telepathic Bond",
+     "Sending",
+     "Summon Aberration",
+     "Telekinesis"
+    ],
+    "resources": {
+     "sorceryPoints": 17,
+     "innateSorcery": 2,
+     "giantAncestry": 6
+    },
+    "attuned": [
+     "Staff of Power",
+     "Amulet of Health"
+    ]
+   },
+   "sources": [
+    "http://dnd2024.wikidot.com/background:acolyte",
+    "http://dnd2024.wikidot.com/magic-item:amulet-of-health",
+    "http://dnd2024.wikidot.com/magic-item:staff-of-power",
+    "http://dnd2024.wikidot.com/sorcerer:aberrant-sorcery",
+    "http://dnd2024.wikidot.com/species:goliath",
+    "https://roll20.net/compendium/dnd5e/Rules:Armor?expansion=33335",
+    "https://www.dndbeyond.com/classes/2190884-sorcerer",
+    "https://www.dndbeyond.com/forums/rules-game-mechanics/49966-double-advantage-is-there-any-rule-against-it/next"
+   ]
+  },
+  {
+   "id": "sorcerer-clockwork-sorcery",
+   "class_": "Sorcerer",
+   "subclass": "Clockwork Sorcery",
+   "level": 12,
+   "species": {
+    "name": "Dwarf"
+   },
+   "background": {
+    "name": "Noble",
+    "plus1": [
+     "cha",
+     "int",
+     "str"
+    ]
+   },
+   "skilled": {
+    "background": [
+     "Medicine",
+     "Animal Handling",
+     "Religion"
+    ]
+   },
+   "baseScores": {
+    "cha": 15,
+    "con": 14,
+    "dex": 13,
+    "int": 12,
+    "wis": 10,
+    "str": 8
+   },
+   "classSkills": [
+    "Insight",
+    "Intimidation"
+   ],
+   "levelUps": [
+    {
+     "level": 3,
+     "kind": "subclass",
+     "name": "Clockwork Sorcery"
+    },
+    {
+     "level": 4,
+     "kind": "asi",
+     "abilities": {
+      "cha": 1,
+      "con": 1
+     }
+    },
+    {
+     "level": 8,
+     "kind": "asi",
+     "abilities": {
+      "cha": 2
+     }
+    },
+    {
+     "level": 12,
+     "kind": "asi",
+     "abilities": {
+      "cha": 1,
+      "con": 1
+     }
+    }
+   ],
+   "equipment": [
+    {
+     "name": "Quarterstaff",
+     "equipped": true,
+     "ref": {
+      "name": "Quarterstaff",
+      "source": "XPHB"
+     }
+    },
+    {
+     "name": "Ioun Stone of Agility",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Ioun Stone, Agility",
+      "source": "XDMG"
+     }
+    },
+    {
+     "name": "Ioun Stone of Fortitude",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Ioun Stone, Fortitude",
+      "source": "XDMG"
+     }
+    }
+   ],
+   "expected": {
+    "level": 12,
+    "proficiencyBonus": 4,
+    "abilities": {
+     "cha": 20,
+     "con": 18,
+     "dex": 15,
+     "int": 13,
+     "wis": 10,
+     "str": 9
+    },
+    "saves": {
+     "str": -1,
+     "dex": 2,
+     "con": 8,
+     "int": 1,
+     "wis": 0,
+     "cha": 9
+    },
+    "skills": {
+     "Acrobatics": 2,
+     "Animal Handling": 4,
+     "Arcana": 1,
+     "Athletics": -1,
+     "Deception": 5,
+     "History": 5,
+     "Insight": 4,
+     "Intimidation": 9,
+     "Investigation": 1,
+     "Medicine": 4,
+     "Nature": 1,
+     "Perception": 0,
+     "Performance": 5,
+     "Persuasion": 9,
+     "Religion": 5,
+     "Sleight of Hand": 2,
+     "Stealth": 2,
+     "Survival": 0
+    },
+    "initiative": 2,
+    "passivePerception": 10,
+    "ac": 12,
+    "hpMax": 110,
+    "speed": 30,
+    "darkvision": 120,
+    "weaponMastery": 0,
+    "spellcasting": {
+     "ability": "cha",
+     "dc": 17,
+     "attack": 9,
+     "prepared": 16,
+     "cantrips": 6,
+     "slots": [
+      4,
+      3,
+      3,
+      3,
+      2,
+      1,
+      0,
+      0,
+      0
+     ]
+    },
+    "alwaysPrepared": [
+     "Aid",
+     "Alarm",
+     "Dispel Magic",
+     "Freedom of Movement",
+     "Greater Restoration",
+     "Lesser Restoration",
+     "Protection from Energy",
+     "Protection from Evil and Good",
+     "Summon Construct",
+     "Wall of Force"
+    ],
+    "resources": {
+     "sorceryPoints": 12,
+     "innateSorcery": 2,
+     "restoreBalance": 5,
+     "stonecunning": 4
+    },
+    "attuned": [
+     "Ioun Stone of Agility",
+     "Ioun Stone of Fortitude"
+    ]
+   },
+   "sources": [
+    "http://dnd2024.wikidot.com/background:noble",
+    "http://dnd2024.wikidot.com/feat:skilled",
+    "http://dnd2024.wikidot.com/magic-item:ioun-stone",
+    "http://dnd2024.wikidot.com/sorcerer:clockwork-sorcery",
+    "http://dnd2024.wikidot.com/species:dwarf",
+    "https://roll20.net/compendium/dnd5e/Rules:Armor?expansion=33335",
+    "https://www.dndbeyond.com/classes/2190884-sorcerer",
+    "https://www.dndbeyond.com/forums/rules-game-mechanics/49966-double-advantage-is-there-any-rule-against-it/next"
+   ]
+  },
+  {
+   "id": "sorcerer-draconic-sorcery",
+   "class_": "Sorcerer",
+   "subclass": "Draconic Sorcery",
+   "level": 8,
+   "species": {
+    "name": "Goliath"
+   },
+   "background": {
+    "name": "Soldier",
+    "plus1": [
+     "con",
+     "dex",
+     "str"
+    ]
+   },
+   "skilled": {},
+   "baseScores": {
+    "cha": 15,
+    "con": 14,
+    "dex": 13,
+    "str": 12,
+    "int": 10,
+    "wis": 8
+   },
+   "classSkills": [
+    "Religion",
+    "Insight"
+   ],
+   "levelUps": [
+    {
+     "level": 3,
+     "kind": "subclass",
+     "name": "Draconic Sorcery"
+    },
+    {
+     "level": 4,
+     "kind": "asi",
+     "abilities": {
+      "cha": 1,
+      "con": 1
+     }
+    },
+    {
+     "level": 8,
+     "kind": "asi",
+     "abilities": {
+      "cha": 1,
+      "con": 1
+     }
+    }
+   ],
+   "equipment": [
+    {
+     "name": "Quarterstaff",
+     "equipped": true,
+     "ref": {
+      "name": "Quarterstaff",
+      "source": "XPHB"
+     }
+    },
+    {
+     "name": "Bracers of Defense",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Bracers of Defense",
+      "source": "XDMG"
+     }
+    },
+    {
+     "name": "Belt of Hill Giant Strength",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Belt of Hill Giant Strength",
+      "source": "XDMG"
+     }
+    },
+    {
+     "name": "Amulet of Health",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Amulet of Health",
+      "source": "XDMG"
+     }
+    }
+   ],
+   "expected": {
+    "level": 8,
+    "proficiencyBonus": 3,
+    "abilities": {
+     "cha": 17,
+     "con": 19,
+     "dex": 14,
+     "str": 21,
+     "int": 10,
+     "wis": 8
+    },
+    "saves": {
+     "str": 5,
+     "dex": 2,
+     "con": 7,
+     "int": 0,
+     "wis": -1,
+     "cha": 6
+    },
+    "skills": {
+     "Acrobatics": 2,
+     "Animal Handling": -1,
+     "Arcana": 0,
+     "Athletics": 8,
+     "Deception": 3,
+     "History": 0,
+     "Insight": 2,
+     "Intimidation": 6,
+     "Investigation": 0,
+     "Medicine": -1,
+     "Nature": 0,
+     "Perception": -1,
+     "Performance": 3,
+     "Persuasion": 3,
+     "Religion": 3,
+     "Sleight of Hand": 2,
+     "Stealth": 2,
+     "Survival": -1
+    },
+    "initiative": 2,
+    "passivePerception": 9,
+    "ac": 17,
+    "hpMax": 74,
+    "speed": 35,
+    "darkvision": 0,
+    "weaponMastery": 0,
+    "spellcasting": {
+     "ability": "cha",
+     "dc": 14,
+     "attack": 6,
+     "prepared": 12,
+     "cantrips": 5,
+     "slots": [
+      4,
+      3,
+      3,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "alwaysPrepared": [
+     "Alter Self",
+     "Arcane Eye",
+     "Charm Monster",
+     "Chromatic Orb",
+     "Command",
+     "Dragon's Breath",
+     "Fear",
+     "Fly"
+    ],
+    "resources": {
+     "sorceryPoints": 8,
+     "innateSorcery": 2,
+     "giantAncestry": 3
+    },
+    "attuned": [
+     "Bracers of Defense",
+     "Belt of Hill Giant Strength",
+     "Amulet of Health"
+    ]
+   },
+   "sources": [
+    "http://dnd2024.wikidot.com/background:soldier",
+    "http://dnd2024.wikidot.com/magic-item:amulet-of-health",
+    "http://dnd2024.wikidot.com/magic-item:belt-of-giant-strength",
+    "http://dnd2024.wikidot.com/magic-item:bracers-of-defense",
+    "http://dnd2024.wikidot.com/sorcerer:draconic-sorcery",
+    "http://dnd2024.wikidot.com/species:goliath",
+    "https://roll20.net/compendium/dnd5e/Rules:Armor?expansion=33335",
+    "https://www.dndbeyond.com/classes/2190884-sorcerer",
+    "https://www.dndbeyond.com/forums/rules-game-mechanics/49966-double-advantage-is-there-any-rule-against-it/next"
+   ]
+  },
+  {
+   "id": "sorcerer-wild-magic-sorcery",
+   "class_": "Sorcerer",
+   "subclass": "Wild Magic Sorcery",
+   "level": 16,
+   "species": {
+    "name": "Orc"
+   },
+   "background": {
+    "name": "Wayfarer",
+    "plus2": "cha",
+    "plus1": "dex"
+   },
+   "skilled": {},
+   "baseScores": {
+    "cha": 15,
+    "con": 14,
+    "dex": 13,
+    "wis": 12,
+    "int": 10,
+    "str": 8
+   },
+   "classSkills": [
+    "Arcana",
+    "Deception"
+   ],
+   "levelUps": [
+    {
+     "level": 3,
+     "kind": "subclass",
+     "name": "Wild Magic Sorcery"
+    },
+    {
+     "level": 4,
+     "kind": "asi",
+     "abilities": {
+      "cha": 2
+     }
+    },
+    {
+     "level": 8,
+     "kind": "asi",
+     "abilities": {
+      "cha": 1,
+      "con": 1
+     }
+    },
+    {
+     "level": 12,
+     "kind": "asi",
+     "abilities": {
+      "con": 2
+     }
+    },
+    {
+     "level": 16,
+     "kind": "asi",
+     "abilities": {
+      "con": 2
+     }
+    }
+   ],
+   "equipment": [
+    {
+     "name": "Quarterstaff",
+     "equipped": true,
+     "ref": {
+      "name": "Quarterstaff",
+      "source": "XPHB"
+     }
+    },
+    {
+     "name": "Amulet of Health",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Amulet of Health",
+      "source": "XDMG"
+     }
+    }
+   ],
+   "expected": {
+    "level": 16,
+    "proficiencyBonus": 5,
+    "abilities": {
+     "cha": 20,
+     "con": 19,
+     "dex": 14,
+     "wis": 12,
+     "int": 10,
+     "str": 8
+    },
+    "saves": {
+     "str": -1,
+     "dex": 2,
+     "con": 9,
+     "int": 0,
+     "wis": 1,
+     "cha": 10
+    },
+    "skills": {
+     "Acrobatics": 2,
+     "Animal Handling": 1,
+     "Arcana": 5,
+     "Athletics": -1,
+     "Deception": 10,
+     "History": 0,
+     "Insight": 6,
+     "Intimidation": 5,
+     "Investigation": 0,
+     "Medicine": 1,
+     "Nature": 0,
+     "Perception": 1,
+     "Performance": 5,
+     "Persuasion": 5,
+     "Religion": 0,
+     "Sleight of Hand": 2,
+     "Stealth": 7,
+     "Survival": 1
+    },
+    "initiative": 2,
+    "passivePerception": 11,
+    "ac": 12,
+    "hpMax": 130,
+    "speed": 30,
+    "darkvision": 120,
+    "weaponMastery": 0,
+    "spellcasting": {
+     "ability": "cha",
+     "dc": 18,
+     "attack": 10,
+     "prepared": 18,
+     "cantrips": 6,
+     "slots": [
+      4,
+      3,
+      3,
+      3,
+      2,
+      1,
+      1,
+      1,
+      0
+     ]
+    },
+    "alwaysPrepared": [],
+    "resources": {
+     "sorceryPoints": 16,
+     "innateSorcery": 2,
+     "luck": 5,
+     "adrenalineRush": 5,
+     "relentlessEndurance": 1
+    },
+    "attuned": [
+     "Amulet of Health"
+    ]
+   },
+   "sources": [
+    "http://dnd2024.wikidot.com/background:wayfarer",
+    "http://dnd2024.wikidot.com/feat:lucky",
+    "http://dnd2024.wikidot.com/magic-item:amulet-of-health",
+    "http://dnd2024.wikidot.com/sorcerer:wild-magic-sorcery",
+    "http://dnd2024.wikidot.com/species:orc",
+    "https://roll20.net/compendium/dnd5e/Rules:Armor?expansion=33335",
+    "https://www.dndbeyond.com/classes/2190884-sorcerer",
+    "https://www.dndbeyond.com/forums/rules-game-mechanics/49966-double-advantage-is-there-any-rule-against-it/next"
+   ]
+  },
+  {
+   "id": "warlock-archfey-patron",
+   "class_": "Warlock",
+   "subclass": "Archfey Patron",
+   "level": 5,
+   "species": {
+    "name": "Dwarf"
+   },
+   "background": {
+    "name": "Noble",
+    "plus2": "cha",
+    "plus1": "int"
+   },
+   "skilled": {
+    "background": [
+     "Sleight of Hand",
+     "Perception",
+     "Insight"
+    ]
+   },
+   "baseScores": {
+    "cha": 15,
+    "con": 14,
+    "dex": 13,
+    "int": 12,
+    "wis": 10,
+    "str": 8
+   },
+   "classSkills": [
+    "Investigation",
+    "Intimidation"
+   ],
+   "levelUps": [
+    {
+     "level": 3,
+     "kind": "subclass",
+     "name": "Archfey Patron"
+    },
+    {
+     "level": 4,
+     "kind": "asi",
+     "abilities": {
+      "cha": 2
+     }
+    }
+   ],
+   "equipment": [
+    {
+     "name": "Leather Armor",
+     "equipped": true,
+     "ref": {
+      "name": "Leather Armor",
+      "source": "XPHB"
+     }
+    },
+    {
+     "name": "Quarterstaff",
+     "equipped": true,
+     "ref": {
+      "name": "Quarterstaff",
+      "source": "XPHB"
+     }
+    },
+    {
+     "name": "Belt of Hill Giant Strength",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Belt of Hill Giant Strength",
+      "source": "XDMG"
+     }
+    }
+   ],
+   "expected": {
+    "level": 5,
+    "proficiencyBonus": 3,
+    "abilities": {
+     "cha": 19,
+     "con": 14,
+     "dex": 13,
+     "int": 13,
+     "wis": 10,
+     "str": 21
+    },
+    "saves": {
+     "str": 5,
+     "dex": 1,
+     "con": 2,
+     "int": 1,
+     "wis": 3,
+     "cha": 7
+    },
+    "skills": {
+     "Acrobatics": 1,
+     "Animal Handling": 0,
+     "Arcana": 1,
+     "Athletics": 5,
+     "Deception": 4,
+     "History": 4,
+     "Insight": 3,
+     "Intimidation": 7,
+     "Investigation": 4,
+     "Medicine": 0,
+     "Nature": 1,
+     "Perception": 3,
+     "Performance": 4,
+     "Persuasion": 7,
+     "Religion": 1,
+     "Sleight of Hand": 4,
+     "Stealth": 1,
+     "Survival": 0
+    },
+    "initiative": 1,
+    "passivePerception": 13,
+    "ac": 12,
+    "hpMax": 43,
+    "speed": 30,
+    "darkvision": 120,
+    "weaponMastery": 0,
+    "spellcasting": {
+     "ability": "cha",
+     "dc": 15,
+     "attack": 7,
+     "prepared": 6,
+     "cantrips": 3,
+     "pact": {
+      "slots": 2,
+      "level": 3
+     },
+     "slots": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "alwaysPrepared": [
+     "Blink",
+     "Calm Emotions",
+     "Faerie Fire",
+     "Misty Step",
+     "Phantasmal Force",
+     "Plant Growth",
+     "Sleep"
+    ],
+    "resources": {
+     "stepsOfTheFey": 4,
+     "stonecunning": 3
+    },
+    "attuned": [
+     "Belt of Hill Giant Strength"
+    ]
+   },
+   "sources": [
+    "http://dnd2024.wikidot.com/background:noble",
+    "http://dnd2024.wikidot.com/feat:skilled",
+    "http://dnd2024.wikidot.com/magic-item:belt-of-giant-strength",
+    "http://dnd2024.wikidot.com/species:dwarf",
+    "http://dnd2024.wikidot.com/warlock:archfey-patron",
+    "http://dnd2024.wikidot.com/warlock:main",
+    "https://roll20.net/compendium/dnd5e/Rules:Armor?expansion=33335",
+    "https://www.dndbeyond.com/forums/rules-game-mechanics/49966-double-advantage-is-there-any-rule-against-it/next"
+   ]
+  },
+  {
+   "id": "warlock-celestial-patron",
+   "class_": "Warlock",
+   "subclass": "Celestial Patron",
+   "level": 8,
+   "species": {
+    "name": "Goliath"
+   },
+   "background": {
+    "name": "Acolyte",
+    "plus2": "cha",
+    "plus1": "int"
+   },
+   "skilled": {},
+   "baseScores": {
+    "cha": 15,
+    "con": 14,
+    "dex": 13,
+    "wis": 12,
+    "str": 10,
+    "int": 8
+   },
+   "classSkills": [
+    "Investigation",
+    "Nature"
+   ],
+   "levelUps": [
+    {
+     "level": 3,
+     "kind": "subclass",
+     "name": "Celestial Patron"
+    },
+    {
+     "level": 4,
+     "kind": "asi",
+     "abilities": {
+      "cha": 2
+     }
+    },
+    {
+     "level": 8,
+     "kind": "asi",
+     "abilities": {
+      "cha": 1,
+      "con": 1
+     }
+    }
+   ],
+   "equipment": [
+    {
+     "name": "Studded Leather Armor",
+     "equipped": true,
+     "ref": {
+      "name": "Studded Leather Armor",
+      "source": "XPHB"
+     }
+    },
+    {
+     "name": "Quarterstaff",
+     "equipped": true,
+     "ref": {
+      "name": "Quarterstaff",
+      "source": "XPHB"
+     }
+    },
+    {
+     "name": "Robe of the Archmagi",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Robe of the Archmagi",
+      "source": "XDMG"
+     }
+    },
+    {
+     "name": "Amulet of Health",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Amulet of Health",
+      "source": "XDMG"
+     }
+    },
+    {
+     "name": "Ring of Protection",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Ring of Protection",
+      "source": "XDMG"
+     }
+    },
+    {
+     "name": "Belt of Hill Giant Strength",
+     "equipped": true,
+     "attune": true,
+     "overLimit": true,
+     "ref": {
+      "name": "Belt of Hill Giant Strength",
+      "source": "XDMG"
+     }
+    }
+   ],
+   "expected": {
+    "level": 8,
+    "proficiencyBonus": 3,
+    "abilities": {
+     "cha": 20,
+     "con": 19,
+     "dex": 13,
+     "wis": 12,
+     "str": 10,
+     "int": 9
+    },
+    "saves": {
+     "str": 1,
+     "dex": 2,
+     "con": 5,
+     "int": 0,
+     "wis": 5,
+     "cha": 9
+    },
+    "skills": {
+     "Acrobatics": 1,
+     "Animal Handling": 1,
+     "Arcana": -1,
+     "Athletics": 0,
+     "Deception": 5,
+     "History": -1,
+     "Insight": 4,
+     "Intimidation": 5,
+     "Investigation": 2,
+     "Medicine": 1,
+     "Nature": 2,
+     "Perception": 1,
+     "Performance": 5,
+     "Persuasion": 5,
+     "Religion": 2,
+     "Sleight of Hand": 1,
+     "Stealth": 1,
+     "Survival": 1
+    },
+    "initiative": 1,
+    "passivePerception": 11,
+    "ac": 14,
+    "hpMax": 75,
+    "speed": 35,
+    "darkvision": 0,
+    "weaponMastery": 0,
+    "spellcasting": {
+     "ability": "cha",
+     "dc": 18,
+     "attack": 10,
+     "prepared": 9,
+     "cantrips": 3,
+     "pact": {
+      "slots": 2,
+      "level": 4
+     },
+     "slots": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "alwaysPrepared": [
+     "Aid",
+     "Cure Wounds",
+     "Daylight",
+     "Guardian of Faith",
+     "Guiding Bolt",
+     "Lesser Restoration",
+     "Light",
+     "Revivify",
+     "Sacred Flame",
+     "Wall of Fire"
+    ],
+    "resources": {
+     "healingLight": 9,
+     "giantAncestry": 3
+    },
+    "attuned": [
+     "Robe of the Archmagi",
+     "Amulet of Health",
+     "Ring of Protection"
+    ]
+   },
+   "sources": [
+    "http://dnd2024.wikidot.com/background:acolyte",
+    "http://dnd2024.wikidot.com/magic-item:amulet-of-health",
+    "http://dnd2024.wikidot.com/magic-item:belt-of-giant-strength",
+    "http://dnd2024.wikidot.com/magic-item:ring-of-protection",
+    "http://dnd2024.wikidot.com/magic-item:robe-of-the-archmagi",
+    "http://dnd2024.wikidot.com/species:goliath",
+    "http://dnd2024.wikidot.com/warlock:celestial-patron",
+    "http://dnd2024.wikidot.com/warlock:main",
+    "https://roll20.net/compendium/dnd5e/Rules:Armor?expansion=33335",
+    "https://www.dndbeyond.com/forums/rules-game-mechanics/49966-double-advantage-is-there-any-rule-against-it/next"
+   ]
+  },
+  {
+   "id": "warlock-fiend-patron",
+   "class_": "Warlock",
+   "subclass": "Fiend Patron",
+   "level": 11,
+   "species": {
+    "name": "Halfling"
+   },
+   "background": {
+    "name": "Noble",
+    "plus2": "cha",
+    "plus1": "int"
+   },
+   "skilled": {
+    "background": [
+     "Intimidation",
+     "Athletics",
+     "Insight"
+    ]
+   },
+   "baseScores": {
+    "cha": 15,
+    "con": 14,
+    "dex": 13,
+    "int": 12,
+    "str": 10,
+    "wis": 8
+   },
+   "classSkills": [
+    "Deception",
+    "Nature"
+   ],
+   "levelUps": [
+    {
+     "level": 3,
+     "kind": "subclass",
+     "name": "Fiend Patron"
+    },
+    {
+     "level": 4,
+     "kind": "asi",
+     "abilities": {
+      "cha": 2
+     }
+    },
+    {
+     "level": 8,
+     "kind": "asi",
+     "abilities": {
+      "cha": 1,
+      "con": 1
+     }
+    }
+   ],
+   "equipment": [
+    {
+     "name": "Studded Leather Armor",
+     "equipped": true,
+     "ref": {
+      "name": "Studded Leather Armor",
+      "source": "XPHB"
+     }
+    },
+    {
+     "name": "Quarterstaff",
+     "equipped": true,
+     "ref": {
+      "name": "Quarterstaff",
+      "source": "XPHB"
+     }
+    },
+    {
+     "name": "Ioun Stone of Fortitude",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Ioun Stone, Fortitude",
+      "source": "XDMG"
+     }
+    },
+    {
+     "name": "Staff of Power",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Staff of Power",
+      "source": "XDMG"
+     }
+    },
+    {
+     "name": "Ioun Stone of Protection",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Ioun Stone, Protection",
+      "source": "XDMG"
+     }
+    },
+    {
+     "name": "Belt of Hill Giant Strength",
+     "equipped": true,
+     "attune": true,
+     "overLimit": true,
+     "ref": {
+      "name": "Belt of Hill Giant Strength",
+      "source": "XDMG"
+     }
+    }
+   ],
+   "expected": {
+    "level": 11,
+    "proficiencyBonus": 4,
+    "abilities": {
+     "cha": 20,
+     "con": 17,
+     "dex": 13,
+     "int": 13,
+     "str": 10,
+     "wis": 8
+    },
+    "saves": {
+     "str": 2,
+     "dex": 3,
+     "con": 5,
+     "int": 3,
+     "wis": 5,
+     "cha": 11
+    },
+    "skills": {
+     "Acrobatics": 1,
+     "Animal Handling": -1,
+     "Arcana": 1,
+     "Athletics": 4,
+     "Deception": 9,
+     "History": 5,
+     "Insight": 3,
+     "Intimidation": 9,
+     "Investigation": 1,
+     "Medicine": -1,
+     "Nature": 5,
+     "Perception": -1,
+     "Performance": 5,
+     "Persuasion": 9,
+     "Religion": 1,
+     "Sleight of Hand": 1,
+     "Stealth": 1,
+     "Survival": -1
+    },
+    "initiative": 1,
+    "passivePerception": 9,
+    "ac": 16,
+    "hpMax": 91,
+    "speed": 30,
+    "darkvision": 0,
+    "weaponMastery": 0,
+    "spellcasting": {
+     "ability": "cha",
+     "dc": 17,
+     "attack": 11,
+     "prepared": 11,
+     "cantrips": 4,
+     "pact": {
+      "slots": 3,
+      "level": 5
+     },
+     "slots": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "alwaysPrepared": [
+     "Burning Hands",
+     "Command",
+     "Fire Shield",
+     "Fireball",
+     "Geas",
+     "Insect Plague",
+     "Scorching Ray",
+     "Stinking Cloud",
+     "Suggestion",
+     "Wall of Fire"
+    ],
+    "resources": {
+     "darkOnesOwnLuck": 5
+    },
+    "attuned": [
+     "Ioun Stone of Fortitude",
+     "Staff of Power",
+     "Ioun Stone of Protection"
+    ]
+   },
+   "sources": [
+    "http://dnd2024.wikidot.com/background:noble",
+    "http://dnd2024.wikidot.com/feat:skilled",
+    "http://dnd2024.wikidot.com/magic-item:belt-of-giant-strength",
+    "http://dnd2024.wikidot.com/magic-item:ioun-stone",
+    "http://dnd2024.wikidot.com/magic-item:staff-of-power",
+    "http://dnd2024.wikidot.com/species:halfling",
+    "http://dnd2024.wikidot.com/warlock:fiend-patron",
+    "http://dnd2024.wikidot.com/warlock:main",
+    "https://roll20.net/compendium/dnd5e/Rules:Armor?expansion=33335",
+    "https://www.dndbeyond.com/forums/rules-game-mechanics/49966-double-advantage-is-there-any-rule-against-it/next"
+   ]
+  },
+  {
+   "id": "warlock-great-old-one-patron",
+   "class_": "Warlock",
+   "subclass": "Great Old One Patron",
+   "level": 6,
+   "species": {
+    "name": "Orc"
+   },
+   "background": {
+    "name": "Acolyte",
+    "plus1": [
+     "cha",
+     "int",
+     "wis"
+    ]
+   },
+   "skilled": {},
+   "baseScores": {
+    "cha": 15,
+    "con": 14,
+    "dex": 13,
+    "int": 12,
+    "str": 10,
+    "wis": 8
+   },
+   "classSkills": [
+    "Intimidation",
+    "History"
+   ],
+   "levelUps": [
+    {
+     "level": 3,
+     "kind": "subclass",
+     "name": "Great Old One Patron"
+    },
+    {
+     "level": 4,
+     "kind": "asi",
+     "abilities": {
+      "cha": 2
+     }
+    }
+   ],
+   "equipment": [
+    {
+     "name": "Padded Armor",
+     "equipped": true,
+     "ref": {
+      "name": "Padded Armor",
+      "source": "XPHB"
+     }
+    },
+    {
+     "name": "Quarterstaff",
+     "equipped": true,
+     "ref": {
+      "name": "Quarterstaff",
+      "source": "XPHB"
+     }
+    },
+    {
+     "name": "Ioun Stone of Fortitude",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Ioun Stone, Fortitude",
+      "source": "XDMG"
+     }
+    },
+    {
+     "name": "Amulet of Health",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Amulet of Health",
+      "source": "XDMG"
+     }
+    },
+    {
+     "name": "Bracers of Defense",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Bracers of Defense",
+      "source": "XDMG"
+     }
+    },
+    {
+     "name": "Robe of the Archmagi",
+     "equipped": true,
+     "attune": true,
+     "overLimit": true,
+     "ref": {
+      "name": "Robe of the Archmagi",
+      "source": "XDMG"
+     }
+    }
+   ],
+   "expected": {
+    "level": 6,
+    "proficiencyBonus": 3,
+    "abilities": {
+     "cha": 18,
+     "con": 19,
+     "dex": 13,
+     "int": 13,
+     "str": 10,
+     "wis": 9
+    },
+    "saves": {
+     "str": 0,
+     "dex": 1,
+     "con": 4,
+     "int": 1,
+     "wis": 2,
+     "cha": 7
+    },
+    "skills": {
+     "Acrobatics": 1,
+     "Animal Handling": -1,
+     "Arcana": 1,
+     "Athletics": 0,
+     "Deception": 4,
+     "History": 4,
+     "Insight": 2,
+     "Intimidation": 7,
+     "Investigation": 1,
+     "Medicine": -1,
+     "Nature": 1,
+     "Perception": -1,
+     "Performance": 4,
+     "Persuasion": 4,
+     "Religion": 4,
+     "Sleight of Hand": 1,
+     "Stealth": 1,
+     "Survival": -1
+    },
+    "initiative": 1,
+    "passivePerception": 9,
+    "ac": 12,
+    "hpMax": 57,
+    "speed": 30,
+    "darkvision": 120,
+    "weaponMastery": 0,
+    "spellcasting": {
+     "ability": "cha",
+     "dc": 15,
+     "attack": 7,
+     "prepared": 7,
+     "cantrips": 3,
+     "pact": {
+      "slots": 2,
+      "level": 3
+     },
+     "slots": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "alwaysPrepared": [
+     "Clairvoyance",
+     "Detect Thoughts",
+     "Dissonant Whispers",
+     "Hunger of Hadar",
+     "Phantasmal Force",
+     "Tasha's Hideous Laughter"
+    ],
+    "resources": {
+     "adrenalineRush": 3,
+     "relentlessEndurance": 1
+    },
+    "attuned": [
+     "Ioun Stone of Fortitude",
+     "Amulet of Health",
+     "Bracers of Defense"
+    ]
+   },
+   "sources": [
+    "http://dnd2024.wikidot.com/background:acolyte",
+    "http://dnd2024.wikidot.com/magic-item:amulet-of-health",
+    "http://dnd2024.wikidot.com/magic-item:bracers-of-defense",
+    "http://dnd2024.wikidot.com/magic-item:ioun-stone",
+    "http://dnd2024.wikidot.com/magic-item:robe-of-the-archmagi",
+    "http://dnd2024.wikidot.com/species:orc",
+    "http://dnd2024.wikidot.com/warlock:great-old-one-patron",
+    "http://dnd2024.wikidot.com/warlock:main",
+    "https://roll20.net/compendium/dnd5e/Rules:Armor?expansion=33335",
+    "https://www.dndbeyond.com/forums/rules-game-mechanics/49966-double-advantage-is-there-any-rule-against-it/next"
+   ]
+  },
+  {
+   "id": "wizard-abjurer",
+   "class_": "Wizard",
+   "subclass": "Abjurer",
+   "level": 14,
+   "species": {
+    "name": "Goliath"
+   },
+   "background": {
+    "name": "Sage",
+    "plus1": [
+     "con",
+     "int",
+     "wis"
+    ]
+   },
+   "skilled": {},
+   "baseScores": {
+    "int": 15,
+    "con": 14,
+    "dex": 13,
+    "str": 12,
+    "wis": 10,
+    "cha": 8
+   },
+   "classSkills": [
+    "Religion",
+    "Investigation"
+   ],
+   "levelUps": [
+    {
+     "level": 2,
+     "kind": "expertise",
+     "feature": "Scholar",
+     "skills": [
+      "Religion"
+     ]
+    },
+    {
+     "level": 3,
+     "kind": "subclass",
+     "name": "Abjurer"
+    },
+    {
+     "level": 4,
+     "kind": "asi",
+     "abilities": {
+      "int": 2
+     }
+    },
+    {
+     "level": 8,
+     "kind": "asi",
+     "abilities": {
+      "int": 2
+     }
+    },
+    {
+     "level": 12,
+     "kind": "asi",
+     "abilities": {
+      "con": 2
+     }
+    }
+   ],
+   "equipment": [
+    {
+     "name": "Quarterstaff",
+     "equipped": true,
+     "ref": {
+      "name": "Quarterstaff",
+      "source": "XPHB"
+     }
+    },
+    {
+     "name": "Ring of Protection",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Ring of Protection",
+      "source": "XDMG"
+     }
+    },
+    {
+     "name": "Bracers of Defense",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Bracers of Defense",
+      "source": "XDMG"
+     }
+    }
+   ],
+   "expected": {
+    "level": 14,
+    "proficiencyBonus": 5,
+    "abilities": {
+     "int": 20,
+     "con": 17,
+     "dex": 13,
+     "str": 12,
+     "wis": 11,
+     "cha": 8
+    },
+    "saves": {
+     "str": 2,
+     "dex": 2,
+     "con": 4,
+     "int": 11,
+     "wis": 6,
+     "cha": 0
+    },
+    "skills": {
+     "Acrobatics": 1,
+     "Animal Handling": 0,
+     "Arcana": 10,
+     "Athletics": 1,
+     "Deception": -1,
+     "History": 10,
+     "Insight": 0,
+     "Intimidation": -1,
+     "Investigation": 10,
+     "Medicine": 0,
+     "Nature": 5,
+     "Perception": 0,
+     "Performance": -1,
+     "Persuasion": -1,
+     "Religion": 15,
+     "Sleight of Hand": 1,
+     "Stealth": 1,
+     "Survival": 0
+    },
+    "initiative": 1,
+    "passivePerception": 10,
+    "ac": 14,
+    "hpMax": 100,
+    "speed": 35,
+    "darkvision": 0,
+    "weaponMastery": 0,
+    "spellcasting": {
+     "ability": "int",
+     "dc": 18,
+     "attack": 10,
+     "prepared": 18,
+     "cantrips": 5,
+     "slots": [
+      4,
+      3,
+      3,
+      3,
+      2,
+      1,
+      1,
+      0,
+      0
+     ]
+    },
+    "alwaysPrepared": [
+     "Counterspell",
+     "Dispel Magic"
+    ],
+    "resources": {
+     "giantAncestry": 5
+    },
+    "attuned": [
+     "Ring of Protection",
+     "Bracers of Defense"
+    ]
+   },
+   "sources": [
+    "http://dnd2024.wikidot.com/background:sage",
+    "http://dnd2024.wikidot.com/magic-item:bracers-of-defense",
+    "http://dnd2024.wikidot.com/magic-item:ring-of-protection",
+    "http://dnd2024.wikidot.com/species:goliath",
+    "http://dnd2024.wikidot.com/wizard:abjurer",
+    "http://dnd2024.wikidot.com/wizard:main",
+    "https://roll20.net/compendium/dnd5e/Rules:Armor?expansion=33335"
+   ]
+  },
+  {
+   "id": "wizard-diviner",
+   "class_": "Wizard",
+   "subclass": "Diviner",
+   "level": 10,
+   "species": {
+    "name": "Orc"
+   },
+   "background": {
+    "name": "Noble",
+    "plus2": "int",
+    "plus1": "cha"
+   },
+   "skilled": {
+    "background": [
+     "Performance",
+     "Sleight of Hand",
+     "Athletics"
+    ]
+   },
+   "baseScores": {
+    "int": 15,
+    "con": 14,
+    "dex": 13,
+    "cha": 12,
+    "wis": 10,
+    "str": 8
+   },
+   "classSkills": [
+    "Religion",
+    "Insight"
+   ],
+   "levelUps": [
+    {
+     "level": 2,
+     "kind": "expertise",
+     "feature": "Scholar",
+     "skills": [
+      "Religion"
+     ]
+    },
+    {
+     "level": 3,
+     "kind": "subclass",
+     "name": "Diviner"
+    },
+    {
+     "level": 4,
+     "kind": "asi",
+     "abilities": {
+      "int": 2
+     }
+    },
+    {
+     "level": 8,
+     "kind": "asi",
+     "abilities": {
+      "int": 1,
+      "con": 1
+     }
+    }
+   ],
+   "equipment": [
+    {
+     "name": "Quarterstaff",
+     "equipped": true,
+     "ref": {
+      "name": "Quarterstaff",
+      "source": "XPHB"
+     }
+    },
+    {
+     "name": "Ioun Stone of Protection",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Ioun Stone, Protection",
+      "source": "XDMG"
+     }
+    },
+    {
+     "name": "Robe of the Archmagi",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Robe of the Archmagi",
+      "source": "XDMG"
+     }
+    },
+    {
+     "name": "Ioun Stone of Agility",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Ioun Stone, Agility",
+      "source": "XDMG"
+     }
+    }
+   ],
+   "expected": {
+    "level": 10,
+    "proficiencyBonus": 4,
+    "abilities": {
+     "int": 20,
+     "con": 15,
+     "dex": 15,
+     "cha": 13,
+     "wis": 10,
+     "str": 8
+    },
+    "saves": {
+     "str": -1,
+     "dex": 2,
+     "con": 2,
+     "int": 9,
+     "wis": 4,
+     "cha": 1
+    },
+    "skills": {
+     "Acrobatics": 2,
+     "Animal Handling": 0,
+     "Arcana": 5,
+     "Athletics": 3,
+     "Deception": 1,
+     "History": 9,
+     "Insight": 4,
+     "Intimidation": 1,
+     "Investigation": 5,
+     "Medicine": 0,
+     "Nature": 5,
+     "Perception": 0,
+     "Performance": 5,
+     "Persuasion": 5,
+     "Religion": 13,
+     "Sleight of Hand": 6,
+     "Stealth": 2,
+     "Survival": 0
+    },
+    "initiative": 2,
+    "passivePerception": 10,
+    "ac": 18,
+    "hpMax": 62,
+    "speed": 30,
+    "darkvision": 120,
+    "weaponMastery": 0,
+    "spellcasting": {
+     "ability": "int",
+     "dc": 19,
+     "attack": 11,
+     "prepared": 15,
+     "cantrips": 5,
+     "slots": [
+      4,
+      3,
+      3,
+      3,
+      2,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "alwaysPrepared": [],
+    "resources": {
+     "portent": 2,
+     "adrenalineRush": 4,
+     "relentlessEndurance": 1
+    },
+    "attuned": [
+     "Ioun Stone of Protection",
+     "Robe of the Archmagi",
+     "Ioun Stone of Agility"
+    ]
+   },
+   "sources": [
+    "http://dnd2024.wikidot.com/background:noble",
+    "http://dnd2024.wikidot.com/feat:skilled",
+    "http://dnd2024.wikidot.com/magic-item:ioun-stone",
+    "http://dnd2024.wikidot.com/magic-item:robe-of-the-archmagi",
+    "http://dnd2024.wikidot.com/species:orc",
+    "http://dnd2024.wikidot.com/wizard:diviner",
+    "http://dnd2024.wikidot.com/wizard:main",
+    "https://roll20.net/compendium/dnd5e/Rules:Armor?expansion=33335",
+    "https://www.dndbeyond.com/forums/rules-game-mechanics/49966-double-advantage-is-there-any-rule-against-it/next"
+   ]
+  },
+  {
+   "id": "wizard-evoker",
+   "class_": "Wizard",
+   "subclass": "Evoker",
+   "level": 9,
+   "species": {
+    "name": "Halfling"
+   },
+   "background": {
+    "name": "Acolyte",
+    "plus1": [
+     "cha",
+     "int",
+     "wis"
+    ]
+   },
+   "skilled": {},
+   "baseScores": {
+    "int": 15,
+    "con": 14,
+    "dex": 13,
+    "wis": 12,
+    "str": 10,
+    "cha": 8
+   },
+   "classSkills": [
+    "Investigation",
+    "History"
+   ],
+   "levelUps": [
+    {
+     "level": 2,
+     "kind": "expertise",
+     "feature": "Scholar",
+     "skills": [
+      "Religion"
+     ]
+    },
+    {
+     "level": 3,
+     "kind": "subclass",
+     "name": "Evoker"
+    },
+    {
+     "level": 4,
+     "kind": "asi",
+     "abilities": {
+      "int": 1,
+      "con": 1
+     }
+    },
+    {
+     "level": 8,
+     "kind": "asi",
+     "abilities": {
+      "int": 1,
+      "con": 1
+     }
+    }
+   ],
+   "equipment": [
+    {
+     "name": "Quarterstaff",
+     "equipped": true,
+     "ref": {
+      "name": "Quarterstaff",
+      "source": "XPHB"
+     }
+    }
+   ],
+   "expected": {
+    "level": 9,
+    "proficiencyBonus": 4,
+    "abilities": {
+     "int": 18,
+     "con": 16,
+     "dex": 13,
+     "wis": 13,
+     "str": 10,
+     "cha": 9
+    },
+    "saves": {
+     "str": 0,
+     "dex": 1,
+     "con": 3,
+     "int": 8,
+     "wis": 5,
+     "cha": -1
+    },
+    "skills": {
+     "Acrobatics": 1,
+     "Animal Handling": 1,
+     "Arcana": 4,
+     "Athletics": 0,
+     "Deception": -1,
+     "History": 8,
+     "Insight": 5,
+     "Intimidation": -1,
+     "Investigation": 8,
+     "Medicine": 1,
+     "Nature": 4,
+     "Perception": 1,
+     "Performance": -1,
+     "Persuasion": -1,
+     "Religion": 12,
+     "Sleight of Hand": 1,
+     "Stealth": 1,
+     "Survival": 1
+    },
+    "initiative": 1,
+    "passivePerception": 11,
+    "ac": 11,
+    "hpMax": 65,
+    "speed": 30,
+    "darkvision": 0,
+    "weaponMastery": 0,
+    "spellcasting": {
+     "ability": "int",
+     "dc": 16,
+     "attack": 8,
+     "prepared": 14,
+     "cantrips": 4,
+     "slots": [
+      4,
+      3,
+      3,
+      3,
+      1,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "alwaysPrepared": [],
+    "resources": {},
+    "attuned": []
+   },
+   "sources": [
+    "http://dnd2024.wikidot.com/background:acolyte",
+    "http://dnd2024.wikidot.com/species:halfling",
+    "http://dnd2024.wikidot.com/wizard:evoker",
+    "http://dnd2024.wikidot.com/wizard:main",
+    "https://roll20.net/compendium/dnd5e/Rules:Armor?expansion=33335"
+   ]
+  },
+  {
+   "id": "wizard-illusionist",
+   "class_": "Wizard",
+   "subclass": "Illusionist",
+   "level": 14,
+   "species": {
+    "name": "Human",
+    "skill": "Religion",
+    "originFeat": "Alert"
+   },
+   "background": {
+    "name": "Noble",
+    "plus1": [
+     "cha",
+     "int",
+     "str"
+    ]
+   },
+   "skilled": {
+    "background": [
+     "Athletics",
+     "Stealth",
+     "Sleight of Hand"
+    ]
+   },
+   "baseScores": {
+    "int": 15,
+    "con": 14,
+    "dex": 13,
+    "cha": 12,
+    "wis": 10,
+    "str": 8
+   },
+   "classSkills": [
+    "Medicine",
+    "Arcana"
+   ],
+   "levelUps": [
+    {
+     "level": 2,
+     "kind": "expertise",
+     "feature": "Scholar",
+     "skills": [
+      "Medicine"
+     ]
+    },
+    {
+     "level": 3,
+     "kind": "subclass",
+     "name": "Illusionist"
+    },
+    {
+     "level": 4,
+     "kind": "asi",
+     "abilities": {
+      "int": 1,
+      "con": 1
+     }
+    },
+    {
+     "level": 8,
+     "kind": "asi",
+     "abilities": {
+      "int": 2
+     }
+    },
+    {
+     "level": 12,
+     "kind": "asi",
+     "abilities": {
+      "int": 1,
+      "con": 1
+     }
+    }
+   ],
+   "equipment": [
+    {
+     "name": "Quarterstaff",
+     "equipped": true,
+     "ref": {
+      "name": "Quarterstaff",
+      "source": "XPHB"
+     }
+    },
+    {
+     "name": "Ioun Stone of Agility",
+     "equipped": true,
+     "attune": true,
+     "overLimit": false,
+     "ref": {
+      "name": "Ioun Stone, Agility",
+      "source": "XDMG"
+     }
+    }
+   ],
+   "expected": {
+    "level": 14,
+    "proficiencyBonus": 5,
+    "abilities": {
+     "int": 20,
+     "con": 16,
+     "dex": 15,
+     "cha": 13,
+     "wis": 10,
+     "str": 9
+    },
+    "saves": {
+     "str": -1,
+     "dex": 2,
+     "con": 3,
+     "int": 10,
+     "wis": 5,
+     "cha": 1
+    },
+    "skills": {
+     "Acrobatics": 2,
+     "Animal Handling": 0,
+     "Arcana": 10,
+     "Athletics": 4,
+     "Deception": 1,
+     "History": 10,
+     "Insight": 0,
+     "Intimidation": 1,
+     "Investigation": 5,
+     "Medicine": 10,
+     "Nature": 5,
+     "Perception": 0,
+     "Performance": 1,
+     "Persuasion": 6,
+     "Religion": 10,
+     "Sleight of Hand": 7,
+     "Stealth": 7,
+     "Survival": 0
+    },
+    "initiative": 7,
+    "passivePerception": 10,
+    "ac": 12,
+    "hpMax": 100,
+    "speed": 30,
+    "darkvision": 0,
+    "weaponMastery": 0,
+    "spellcasting": {
+     "ability": "int",
+     "dc": 18,
+     "attack": 10,
+     "prepared": 18,
+     "cantrips": 5,
+     "slots": [
+      4,
+      3,
+      3,
+      3,
+      2,
+      1,
+      1,
+      0,
+      0
+     ]
+    },
+    "alwaysPrepared": [
+     "Minor Illusion",
+     "Summon Beast",
+     "Summon Fey"
+    ],
+    "resources": {},
+    "attuned": [
+     "Ioun Stone of Agility"
+    ]
+   },
+   "sources": [
+    "http://dnd2024.wikidot.com/background:noble",
+    "http://dnd2024.wikidot.com/feat:alert",
+    "http://dnd2024.wikidot.com/feat:skilled",
+    "http://dnd2024.wikidot.com/magic-item:ioun-stone",
+    "http://dnd2024.wikidot.com/species:human",
+    "http://dnd2024.wikidot.com/wizard:illusionist",
+    "http://dnd2024.wikidot.com/wizard:main",
+    "https://roll20.net/compendium/dnd5e/Rules:Armor?expansion=33335",
+    "https://www.dndbeyond.com/forums/rules-game-mechanics/49966-double-advantage-is-there-any-rule-against-it/next"
+   ]
+  }
+ ]
+}

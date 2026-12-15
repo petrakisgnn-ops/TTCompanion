@@ -36,6 +36,8 @@ export interface LevelEntry {
 export interface EquippedItem {
   itemRef: RefId;
   equipped: boolean;
+  /** Attuned to it. Items that require attunement only apply their effects while attuned. */
+  attuned?: boolean;
 }
 
 /** A hand-made effect added by the player/DM (house rule, homebrew item, data gap). */
@@ -80,12 +82,26 @@ export type ScalingValue =
 export type Recharge = 'shortRest' | 'longRest' | 'dawn' | 'manual';
 
 /** When a conditional modifier applies (all listed must hold). */
-export type EffectCondition = 'wearingArmor' | 'notWearingArmor' | 'noShield';
+export type EffectCondition = 'wearingArmor' | 'notWearingArmor' | 'notWearingHeavyArmor' | 'noShield';
 
 export type ProficiencyCategory = 'skill' | 'save' | 'armor' | 'weapon' | 'tool' | 'language' | 'initiative';
 
-/** `hpMax` with a perLevel value covers Tough, Dwarven Toughness, Draconic Resilience. */
-export type ModifierTarget = 'ac' | 'initiative' | 'hpMax' | 'passivePerception' | `speed.${string}`;
+/**
+ * `hpMax` with a perLevel value covers Tough, Dwarven Toughness, Draconic Resilience.
+ * `save` adds to every saving throw, `save.<ability>` to one; `spellAttack` / `spellSaveDc` to every
+ * spellcasting line (Staff of Power, Robe of the Archmagi, Rod of the Pact Keeper).
+ */
+export type ModifierTarget =
+  | 'ac' | 'initiative' | 'hpMax' | 'passivePerception' | `speed.${string}`
+  | 'save' | `save.${Ability}` | 'spellAttack' | 'spellSaveDc'
+  /** Bonus to one skill's checks ("skill.Arcana") — Thaumaturge, Magician, Otherworldly Glamour. */
+  | `skill.${string}`;
+
+/** What an item does while worn/wielded (and attuned, if it needs to be). */
+export interface ItemEffects {
+  effects: Effect[];
+  requiresAttunement: boolean;
+}
 
 /**
  * The closed set of effect primitives. Adding a kind = add it here + register a handler
@@ -97,7 +113,8 @@ export type Effect =
   | { kind: 'acFormula'; label: string; base: number; abilities: Ability[]; allowsShield: boolean }
   | { kind: 'modifier'; target: ModifierTarget; value: ScalingValue; conditions?: EffectCondition[] }
   | { kind: 'speed'; mode: string; value: number }
-  | { kind: 'sense'; sense: string; range: number }
+  /** `orIncrease`: if the character already has this sense from elsewhere, extend it by this much instead (Umbral Sight). */
+  | { kind: 'sense'; sense: string; range: number; orIncrease?: number }
   | { kind: 'defense'; type: DefenseType; value: string }
   | { kind: 'resource'; id: string; label: string; max: ScalingValue; recharge: Recharge; shortRestRegain?: ScalingValue }
   | SpellEffect
@@ -107,7 +124,8 @@ export type Effect =
 
 export type DefenseType = 'resistance' | 'immunity' | 'vulnerability' | 'conditionImmunity';
 
-export type SpellGrantMode = 'known' | 'alwaysPrepared' | 'innate' | 'expanded';
+/** `spellbook`: written in a Wizard's spellbook — preparable, not castable until prepared. */
+export type SpellGrantMode = 'known' | 'alwaysPrepared' | 'innate' | 'expanded' | 'spellbook';
 
 /**
  * A granted spell. `ability: 'choice'` = the pick of the `spellAbility` choice on the same feature
@@ -143,6 +161,8 @@ export interface SpellcastingEffect {
   cantrips?: ScalingValue;
   prepared?: ScalingValue;
   known?: ScalingValue;
+  /** Prepares from a spellbook (Wizard) rather than from the whole class list. */
+  spellbook?: boolean;
 }
 
 /** Local id of the choice that `ability: 'choice'` reads. */
@@ -252,6 +272,11 @@ export interface SpellcastingLine {
   progression: CasterProgression;
   saveDc: number;
   attackBonus: number;
+  /** Prepares from a spellbook (Wizard) rather than from the whole class list. */
+  spellbook?: boolean;
+  /** Item/feature modifiers already included in saveDc / attackBonus. */
+  saveDcSources?: Source[];
+  attackSources?: Source[];
   cantrips?: number;
   prepared?: number;
   known?: number;
@@ -319,7 +344,8 @@ export type WarningCode =
   | 'unknownFeature'      // content references a feature id that doesn't exist
   | 'unknownClass'
   | 'unknownCustomEffect'
-  | 'expertiseWithoutProficiency';
+  | 'expertiseWithoutProficiency'
+  | 'attunementLimit';    // more than three items attuned
 
 export interface Warning {
   code: WarningCode;

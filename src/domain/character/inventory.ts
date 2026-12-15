@@ -25,6 +25,18 @@ export const setQuantity = (r: CharacterRecord, key: string, qty: number): Chara
 export const toggleEquipped = (r: CharacterRecord, key: string): CharacterRecord =>
   ({ ...r, inventory: r.inventory.map(i => (itemKey(i.itemRef) === key ? { ...i, equipped: !i.equipped } : i)) });
 
+/** A character can be attuned to at most this many magic items at once. */
+export const ATTUNEMENT_LIMIT = 3;
+export const attunedCount = (r: CharacterRecord): number => r.inventory.filter(i => i.attuned).length;
+
+/** Attune / end attunement. Attuning beyond ATTUNEMENT_LIMIT is refused (the record is returned unchanged). */
+export function toggleAttuned(r: CharacterRecord, key: string): CharacterRecord {
+  const item = r.inventory.find(i => itemKey(i.itemRef) === key);
+  if (!item) return r;
+  if (!item.attuned && attunedCount(r) >= ATTUNEMENT_LIMIT) return r;
+  return { ...r, inventory: r.inventory.map(i => (i === item ? { ...i, attuned: !i.attuned } : i)) };
+}
+
 /** Create or update a custom item; renaming keeps inventory entries pointing at it. */
 export function saveCustomItem(r: CharacterRecord, item: CustomItem, addToInventory = false): CharacterRecord {
   const previous = r.customItems.find(i => i.id === item.id);

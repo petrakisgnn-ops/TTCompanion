@@ -19,19 +19,22 @@ import {
   parseClassFeatureUid, parseSubclassFeatureUid, resolveClassJsonCopies, subclassOptions,
   type ClassJson, type RawClassFeature, type RawSubclassEntry, type RawSubclassFeature,
 } from '../../domain/reference/classFeatures';
-import { matchesEdition, type Edition } from '../../domain/rules/edition';
+import { entryEdition, matchesEdition, type Edition } from '../../domain/rules/edition';
 import { TABLE_RESOURCES } from './classPatches';
 import { CompileSink, compileEntity } from './entity';
 import { compileArmor, compileSkills, compileTools } from './grants';
 import { featCategoryLabel, rootId } from './ids';
 import { isAbility, titleCase, weaponName } from './names';
-import { ChoiceIds, isRaw, mergePieces, str, type Piece, type Raw } from './piece';
+import { ChoiceIds, asStrings, isRaw, mergePieces, str, type Piece, type Raw } from './piece';
+import { WOW_BOOK, WOW_CLASS_BASES, WOW_SOURCE, isWowPointerClass } from '../../domain/rules/wowClasses';
 
 export interface CompiledClasses {
   features: Feature[];
   classes: ClassDef[];
   /** Class versions compiled, for pickers. */
   classList: { ref: RefId; edition: Edition; reprintedAs?: unknown; hitDie: number }[];
+  /** D&D: World of Warcraft classes that are a D&D class + specialization (Mage = Wizard), for pickers. */
+  wowClasses: { name: string; base: RefId; specializations: string[] }[];
 }
 
 interface OptionalFeatureRaw extends Raw {
@@ -119,6 +122,34 @@ export interface ClassSources {
   optionalFeatures: OptionalFeatureRaw[];
 }
 
+/**
+ * WoW specializations with features of their own that the data files under a WoW pointer class
+ * (the Evoker's Draconic Sorcery) belong to the D&D class it points at: copy them into that class's
+ * file, as subclasses of it, so its subclass choice offers them.
+ */
+function rehomeWowSubclasses(files: ClassJson[], copies: ReadonlySet<string>): ClassJson[] {
+  const moved = files.flatMap(f => (f.subclass ?? []).filter(s =>
+    s.source === WOW_SOURCE && (s.subclassFeatures?.length ?? 0) > 0 && !copies.has(wowSubclassKey(s))
+    && isWowPointerClass({ name: s.className ?? '', source: s.classSource ?? '' })));
+  if (!moved.length) return files;
+  return files.map(f => {
+    const extra = moved.flatMap(s => {
+      const base = WOW_CLASS_BASES[s.className!];
+      return (f.class ?? []).some(c => eq(c.name, base.name) && eq(c.source, base.source)) ? [{ ...s, className: base.name, classSource: base.source }] : [];
+    });
+    return extra.length ? { ...f, subclass: [...(f.subclass ?? []), ...extra] } : f;
+  });
+}
+
+/** A `_copy` record that changes nothing: no fields of its own and no `_mod`. */
+function isPureCopy(s: RawSubclassEntry): boolean {
+  const { _copy: copy, name: _n, source: _s, shortName: _sh, className: _c, classSource: _cs, ...own } = s as RawSubclassEntry & { _copy?: { _mod?: object } };
+  void _n; void _s; void _sh; void _c; void _cs;
+  return !!copy && !copy._mod && Object.keys(own).length === 0;
+}
+
+const wowSubclassKey = (s: RawSubclassEntry) => `${refKey({ name: s.name, source: s.source })}|${s.className ?? ''}|${s.classSource ?? ''}`;
+
 export function compileClasses(raw: ClassSources, sink = new CompileSink()): CompiledClasses {
   const start = sink.features.length;
   const done = new Set<string>();
@@ -141,8 +172,23 @@ export function compileClasses(raw: ClassSources, sink = new CompileSink()): Com
     }],
   });
 
-  // Features are looked up across ALL files: some classes reuse another file's features (homebrew classes built on the 2024 Paladin).
-  const files = raw.classFiles.map(resolveClassJsonCopies);
+  // Features are looked up across ALL files: some classes reuse another file's features (the World of Warcraft Death Knight is built on the 2024 Paladin).
+  const classPool = raw.classFiles.flatMap(f => f.class ?? []);
+  // WoW subclasses that only copy another subclass, unchanged ("Oath of Devotion" under the WoW
+  // Paladin), are pointers, not content: the original is offered instead. Read before copies are
+  // resolved. Copies that add or change features (WoW Draconic Sorcery) are real subclasses.
+  const wowSubclassCopies = new Set(raw.classFiles.flatMap(f => (f.subclass ?? [])
+    .filter(s => s.source === WOW_SOURCE && isPureCopy(s))
+    .map(wowSubclassKey)));
+  const subclassPool = raw.classFiles.flatMap(f => f.subclass ?? []);
+  const files = rehomeWowSubclasses(raw.classFiles.map(f => resolveClassJsonCopies(f, classPool, subclassPool)), wowSubclassCopies);
+  /** The file that defines a class (for classes that include another class's subclasses). */
+  const fileOfClass = (ref: RefId) => files.find(f => (f.class ?? []).some(c => eq(c.name, ref.name) && eq(c.source, ref.source)));
+  const wowClasses = files.flatMap(f => (f.class ?? []).filter(isWowPointerClass).map(c => ({
+    name: c.name,
+    base: WOW_CLASS_BASES[c.name],
+    specializations: (f.subclass ?? []).filter(s => eq(s.className ?? '', c.name) && s.classSource === WOW_SOURCE).map(s => s.name),
+  })));
   const allClassFeatures = files.flatMap(f => f.classFeature ?? []);
   const allSubclassFeatures = files.flatMap(f => f.subclassFeature ?? []);
   /** Features granted through another feature's text — a root must not grant them again (they'd apply twice). */
@@ -159,17 +205,25 @@ export function compileClasses(raw: ClassSources, sink = new CompileSink()): Com
       const pool = allSubclassFeatures.filter(f => eq(f.name, u.name) && eq(f.subclassShortName, u.subclassShortName) && eq(f.subclassSource, u.subclassSource) && eq(f.classSource ?? 'PHB', u.classSource));
       return pool.find(f => f.level === u.level && eq(f.source ?? u.subclassSource, u.source)) ?? pool.find(f => f.level === u.level) ?? pool[0];
     };
-    const cfIdOf = (f: RawClassFeature) => `classfeature:${f.name}|${f.className}|${f.classSource ?? 'PHB'}|${f.level}|${f.source ?? f.classSource ?? 'PHB'}`.toLowerCase();
-    const scfIdOf = (f: RawSubclassFeature) =>
+    const cfIdBase = (f: RawClassFeature) => `classfeature:${f.name}|${f.className}|${f.classSource ?? 'PHB'}|${f.level}|${f.source ?? f.classSource ?? 'PHB'}`.toLowerCase();
+    const scfIdBase = (f: RawSubclassFeature) =>
       `subclassfeature:${f.name}|${f.className ?? ''}|${f.classSource ?? 'PHB'}|${f.subclassShortName ?? ''}|${f.subclassSource}|${f.level}|${f.source ?? f.subclassSource}`.toLowerCase();
 
     for (const cls of json.class ?? []) {
       const classRef: RefId = { name: cls.name, source: cls.source };
-      const edition: Edition = cls.edition === 'one' ? '5.5e' : '5e';
+      const edition: Edition = entryEdition(cls);
       const root = rootId('class', classRef);
+      if (isWowPointerClass(classRef)) continue; // a WoW Mage is built as a Wizard (see wowClasses)
       if (done.has(root)) continue;
       done.add(root);
       const origin = { kind: 'class' as const, ref: classRef };
+      // A feature belongs to the class that defines it. Another class reusing it (the WoW Death
+      // Knight, built on the 2024 Paladin) gets its own copy, so neither class's choices, edition rules or
+      // table columns leak into the other: the owner keeps the plain id, the borrower "…@class:<ref>".
+      const owns = (f: { className?: string; classSource?: string }) => eq(f.className ?? '', cls.name) && eq(f.classSource ?? 'PHB', cls.source);
+      const scoped = (base: string, f: { className?: string; classSource?: string }) => (owns(f) ? base : `${base}@${rootId('class', classRef)}`);
+      const cfIdOf = (f: RawClassFeature) => scoped(cfIdBase(f), f);
+      const scfIdOf = (f: RawSubclassFeature) => scoped(scfIdBase(f), f);
       const grants: string[] = [];
       const optionalProgressionNames = new Set(((cls.optionalfeatureProgression as Raw[] | undefined) ?? []).map(p => str(p.name)));
 
@@ -193,6 +247,7 @@ export function compileClasses(raw: ClassSources, sink = new CompileSink()): Com
       // Spellcasting.
       const casting = spellcastingEffect(cls, classRef, cls.classTableGroups);
       if (casting) sub('spellcasting', cls.casterProgression === 'pact' ? 'Pact Magic' : 'Spellcasting', { level: casting.level, effects: [casting.effect] });
+      if (casting && usesSpellbook(cls)) sub('spellbook', 'Spellbook', { level: 1, choices: spellbookChoices(str(cls.name)) });
 
       // Class-table resources.
       const tableEffects = tableColumnEffects(cls.classTableGroups, edition);
@@ -215,9 +270,14 @@ export function compileClasses(raw: ClassSources, sink = new CompileSink()): Com
       };
       featProgression.forEach((fp, i) => {
         const table = progressionTable(fp.progression);
+        const categories = [...new Set(((fp.category as string[] | undefined) ?? []).map(featCategoryLabel))];
+        // 2024 Epic Boon: "an Epic Boon feat or another feat of your choice for which you qualify".
+        if (edition === '5.5e' && categories.includes('Epic Boon')) {
+          categories.push('General', 'Origin', ...(hasFightingStyleFeats ? ['Fighting Style'] : []));
+        }
         attach(str(fp.name), {
           id: `featProgression${i}`, prompt: `${str(fp.name)}: choose a feat`, count: byLevel(table), minLevel: firstLevel(table),
-          options: { query: 'feat', categories: [...new Set(((fp.category as string[] | undefined) ?? []).map(featCategoryLabel))] },
+          options: { query: 'feat', categories },
         });
       });
       ((cls.optionalfeatureProgression as Raw[] | undefined) ?? []).forEach((op, i) => {
@@ -228,8 +288,27 @@ export function compileClasses(raw: ClassSources, sink = new CompileSink()): Com
 
       // Subclasses offered by this class version.
       const subclassRoot = (s: RefId) => `subclass:${refKey(s)}@${refKey(classRef)}`;
-      const offered = subclassOptions(json, cls.source, edition);
-      const subclassChoiceOptions: ChoiceOption[] = offered.map(s => ({ id: refKey(s), label: s.name, features: [subclassRoot(s)] }));
+      // Its own subclasses, plus those of any class it includes ("includeSubclassesFrom": a WoW
+      // Hunter offers the Ranger's). Featureless WoW entries only point at those, so they're skipped.
+      const sources: { ref: RefId; file: ClassJson; classSource: string; own: boolean }[] = [
+        ...subclassOptions(json, cls.source, edition).map(ref => ({ ref, file: json, classSource: cls.source, own: true })),
+        ...asStrings(cls.includeSubclassesFrom).flatMap(uid => {
+          const [name = '', source = 'PHB'] = uid.split('|');
+          const file = fileOfClass({ name, source });
+          return file ? subclassOptions(file, source, edition).map(ref => ({ ref, file, classSource: source, own: false })) : [];
+        }),
+      ].filter(s => {
+        const entry = (s.file.subclass ?? []).find(x => eq(x.name, s.ref.name) && eq(x.source, s.ref.source) && eq(x.classSource ?? 'PHB', s.classSource));
+        const pointer = s.ref.source === WOW_SOURCE
+          && (!(entry?.subclassFeatures?.length) || (!!entry && wowSubclassCopies.has(wowSubclassKey(entry))));
+        return !pointer;
+      // A class's own subclass wins over an included one of the same name (the WoW Hunter's own
+      // "Beast Master" over the Ranger's).
+      }).filter((s, _i, all) => s.own || !all.some(o => o.own && eq(o.ref.name, s.ref.name)));
+      const offered = sources.map(s => s.ref);
+      // Same-named versions (Draconic Sorcery from the PHB and from D&D: World of Warcraft) are told apart by book.
+      const label = (s: RefId) => (offered.filter(o => eq(o.name, s.name)).length > 1 && s.source === WOW_SOURCE ? `${s.name} (${WOW_BOOK})` : s.name);
+      const subclassChoiceOptions: ChoiceOption[] = offered.map(s => ({ id: refKey(s), label: label(s), features: [subclassRoot(s)] }));
 
       // Class features.
       const ensureClassFeature = (uid: string, listedName?: string, isSubclassGate = false): string | undefined => {
@@ -289,10 +368,10 @@ export function compileClasses(raw: ClassSources, sink = new CompileSink()): Com
       }
 
       // Subclass roots + their features.
-      for (const s of offered) {
+      for (const { ref: s, file, classSource } of sources) {
         const rec: RawSubclassEntry | undefined =
-          (json.subclass ?? []).find(x => eq(x.name, s.name) && eq(x.source, s.source) && eq(x.classSource ?? 'PHB', cls.source))
-          ?? (json.subclass ?? []).find(x => eq(x.name, s.name) && eq(x.source, s.source));
+          (file.subclass ?? []).find(x => eq(x.name, s.name) && eq(x.source, s.source) && eq(x.classSource ?? 'PHB', classSource))
+          ?? (file.subclass ?? []).find(x => eq(x.name, s.name) && eq(x.source, s.source));
         if (!rec) continue;
         const featureIds = (rec.subclassFeatures ?? []).map(uid => ensureSubclassFeature(uid, s))
           .filter((x): x is string => !!x && !referencedByText.has(x));
@@ -313,7 +392,7 @@ export function compileClasses(raw: ClassSources, sink = new CompileSink()): Com
     }
   }
 
-  return { features: sink.features.slice(start), classes, classList };
+  return { features: sink.features.slice(start), classes, classList, wowClasses };
 }
 
 // ── helpers ────────────────────────────────────────────────────────────────
@@ -381,6 +460,34 @@ function optionBlockChoices(
 }
 
 /** Class (or caster subclass) record → Spellcasting effect, plus the level it starts at. */
+/** Classes that prepare from a spellbook: the Wizard (both editions). */
+const usesSpellbook = (cls: Raw): boolean => str(cls.name) === 'Wizard' && cls.casterProgression === 'full';
+
+/**
+ * The Wizard's spellbook as choices on one class feature, gated by wizard level: six 1st-level
+ * spells at level 1, then two spells of a level you can cast at each wizard level after that.
+ * Each choice excludes spells already written by an earlier one. Spells copied from scrolls and
+ * other books are not levelling choices — they live on the character record (`copiedSpells`).
+ */
+export function spellbookChoices(className: string): ChoiceDef[] {
+  const grant = { mode: 'spellbook' as const };
+  const choices: ChoiceDef[] = [{
+    id: 'spellbook1', prompt: `Spellbook: six 1st-level ${className.toLowerCase()} spells`, count: 6,
+    options: { query: 'spell', filter: `level=1|class=${className}`, grant },
+  }];
+  for (let level = 2; level <= 20; level++) {
+    const top = Math.min(9, Math.ceil(level / 2));
+    const levels = Array.from({ length: top }, (_, i) => i + 1).join(';');
+    choices.push({
+      id: `spellbook${level}`, minLevel: level, count: 2,
+      prompt: `${className} level ${level}: add two ${className.toLowerCase()} spells (level ${top === 1 ? '1' : `1–${top}`}) to your spellbook`,
+      options: { query: 'spell', filter: `level=${levels}|class=${className}`, grant },
+      distinctFrom: choices.map(c => c.id),
+    });
+  }
+  return choices;
+}
+
 function spellcastingEffect(rec: Raw, classRef: RefId, tableGroups: unknown): { effect: Effect; level: number } | undefined {
   const progression = rec.casterProgression as CasterProgression | undefined;
   const ability = rec.spellcastingAbility;
@@ -411,6 +518,7 @@ function spellcastingEffect(rec: Raw, classRef: RefId, tableGroups: unknown): { 
     ...(cantripTable ? { cantrips: byLevel(cantripTable) } : {}),
     ...(prepared ? { prepared } : {}),
     ...(knownTable ? { known: byLevel(knownTable) } : {}),
+    ...(usesSpellbook(rec) ? { spellbook: true } : {}),
   };
   const starts = [
     slotTable ? slotTable.findIndex(r => r.some(n => n > 0)) + 1 : 0,

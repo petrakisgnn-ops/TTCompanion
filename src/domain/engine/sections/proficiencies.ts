@@ -62,14 +62,22 @@ export function computeProficiencies(ctx: SectionContext): {
     if (best.level === 'expertise' && !hasProficiency(ctx, 'skill', skill)) {
       warnings.push({ code: 'expertiseWithoutProficiency', message: `Expertise in ${skill} without proficiency in it.` });
     }
-    skills[skill] = { ability, level: best.level, bonus: abilityMod(scores[ability]) + profBonusFor(best.level, pb), sources: best.sources };
+    const extra = sumModifiers(ctx, `skill.${skill}`);
+    skills[skill] = { ability, level: best.level, bonus: abilityMod(scores[ability]) + profBonusFor(best.level, pb) + extra.total, sources: [...best.sources, ...extra.sources] };
   }
 
   // Jack of All Trades-style "half on everything" must not touch saves: saves only take explicit grants.
   const saveBest = bestByKey(ctx, 'save', sameName);
+  // Item/feature bonuses: `save` applies to all six, `save.<ability>` to one.
+  const allSaves = sumModifiers(ctx, 'save');
   const saves = Object.fromEntries(ABILITIES.map((a: Ability) => {
     const best = saveBest.get(a) ?? { level: 'none' as const, sources: [] as Source[] };
-    return [a, { level: best.level, bonus: abilityMod(scores[a]) + profBonusFor(best.level, pb), sources: best.sources }];
+    const one = sumModifiers(ctx, `save.${a}`);
+    return [a, {
+      level: best.level,
+      bonus: abilityMod(scores[a]) + profBonusFor(best.level, pb) + allSaves.total + one.total,
+      sources: [...best.sources, ...allSaves.sources, ...one.sources],
+    }];
   })) as DerivedSheet['saves'];
 
   const initBest = bestByKey(ctx, 'initiative', () => ['initiative']).get('initiative');

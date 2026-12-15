@@ -24,7 +24,8 @@ export class CompileSink {
   readonly patched: string[] = [];
 
   add(feature: Feature): Feature {
-    const patch = PATCHES[feature.id];
+    // A class's copy of another class's feature ("…@class:death knight|wow") gets the original's patch.
+    const patch = PATCHES[feature.id] ?? PATCHES[feature.id.replace(/@class:[^/]*$/, '')];
     if (patch) {
       this.patched.push(feature.id);
       feature.effects = [...feature.effects, ...(patch.effects ?? [])];

@@ -32,6 +32,11 @@ export interface CustomItem {
   ranged: boolean;
   /** Bonus to AC while equipped (magic armor/shield, or e.g. a ring). */
   acBonus: number;
+  /** Bonus to every saving throw while equipped (Cloak of Protection). Absent = 0. */
+  saveBonus?: number;
+  /** Bonus to spell attack rolls / spell save DC while equipped (Rod of the Pact Keeper). Absent = 0. */
+  spellAttackBonus?: number;
+  spellDcBonus?: number;
   /** Base AC for armor / flat bonus for a shield when there's no base item. */
   baseAc?: number;
   weight?: number;
@@ -99,6 +104,9 @@ export function customItemToItem(c: CustomItem, base?: Item | null): Item {
   }
   if (props.size > 0) item.property = [...props];
   if (c.acBonus) item.bonusAc = signed(c.acBonus);
+  if (c.saveBonus) item.bonusSavingThrow = signed(c.saveBonus);
+  if (c.spellAttackBonus) item.bonusSpellAttack = signed(c.spellAttackBonus);
+  if (c.spellDcBonus) item.bonusSpellSaveDc = signed(c.spellDcBonus);
   if (c.weight != null) item.weight = c.weight;
 
   const paragraphs: Entry[] = c.description.split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
@@ -115,6 +123,9 @@ export function customItemSummary(c: CustomItem): string {
     parts.push(c.attackBonus === c.damageBonus ? `${signed(c.attackBonus)} weapon` : `${signed(c.attackBonus)} atk / ${signed(c.damageBonus)} dmg`);
   }
   if (c.acBonus) parts.push(`${signed(c.acBonus)} AC`);
+  if (c.saveBonus) parts.push(`${signed(c.saveBonus)} saves`);
+  if (c.spellAttackBonus) parts.push(`${signed(c.spellAttackBonus)} spell atk`);
+  if (c.spellDcBonus) parts.push(`${signed(c.spellDcBonus)} spell DC`);
   if (c.requiresAttunement) parts.push('attunement');
   return parts.join(' · ');
 }

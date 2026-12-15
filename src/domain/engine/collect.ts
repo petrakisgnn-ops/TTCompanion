@@ -218,6 +218,27 @@ export function collect(build: CharacterBuild, content: ContentIndex, levels: Le
     for (const f of features) visit(f, f.id, classKey, 0);
   }
 
+  // Equipped items. Items that need attunement apply only while attuned — at most three; any
+  // beyond that (an imported or hand-edited record) are ignored, in inventory order, with a warning.
+  let attuned = 0;
+  build.equipment.forEach((item, i) => {
+    if (!item.equipped) return;
+    const fx = content.itemEffects(item.itemRef);
+    if (!fx?.effects.length || (fx.requiresAttunement && !item.attuned)) return;
+    if (fx.requiresAttunement && ++attuned > 3) return;
+    const feature: Feature = {
+      id: `item:${i}`,
+      name: item.itemRef.name,
+      origin: { kind: 'item', ref: item.itemRef },
+      effects: fx.effects,
+      choices: [],
+    };
+    visit(feature, feature.id, undefined, 0);
+  });
+  if (attuned > 3) {
+    warnings.push({ code: 'attunementLimit', message: `Attuned to ${attuned} items — only the first three work; a character can be attuned to at most three.` });
+  }
+
   (build.overrides ?? []).forEach((o, i) => {
     const feature: Feature = {
       id: `override:${i}`,

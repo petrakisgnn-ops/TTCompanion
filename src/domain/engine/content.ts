@@ -1,5 +1,5 @@
 import { refKey, type RefId } from '../reference/types';
-import type { ChoiceDef, ChoiceOption, ClassDef, Feature, FeatureId, OriginKind, ProficiencyLevel } from './types';
+import type { ChoiceDef, ChoiceOption, ClassDef, Feature, FeatureId, ItemEffects, OriginKind, ProficiencyLevel } from './types';
 
 /** Armor data the engine needs for AC. Same shape as `rules/ac.ts` ItemArmor. */
 export interface ArmorStats {
@@ -7,6 +7,8 @@ export interface ArmorStats {
   ac: number;
   dexCap?: number;
   bonus?: number;
+  /** Heavy armor's Strength requirement: below it, the wearer's Speed drops by 10 feet. */
+  strength?: number;
 }
 
 /**
@@ -20,6 +22,8 @@ export interface ContentIndex {
   /** Root features of an origin (a species' traits, a class's features at every level, …). */
   featuresOf(kind: OriginKind, ref: RefId): Feature[];
   armor(itemRef: RefId): ArmorStats | undefined;
+  /** Bonuses and other effects of a (magic) item while equipped. */
+  itemEffects(itemRef: RefId): ItemEffects | undefined;
   resolveOptions(choice: ChoiceDef): ChoiceOption[];
 }
 
@@ -58,6 +62,7 @@ export interface InMemoryContentInput {
   classes: ClassDef[];
   features: Feature[];
   armor?: { ref: RefId; stats: ArmorStats }[];
+  items?: { ref: RefId; effects: ItemEffects }[];
   /** Feat feature id → its categories ("Origin", "General", "Fighting Style", …). */
   featCategories?: Record<FeatureId, string[]>;
   /** Resolves a spell filter ("level=0|class=Wizard") to spells; required for `{ query: 'spell' }` choices. */
@@ -69,6 +74,7 @@ export function createInMemoryContent(input: InMemoryContentInput): ContentIndex
   const classes = new Map(input.classes.map(c => [refKey(c.ref), c]));
   const features = new Map(input.features.map(f => [f.id, f]));
   const armor = new Map((input.armor ?? []).map(a => [refKey(a.ref), a.stats]));
+  const items = new Map((input.items ?? []).map(i => [refKey(i.ref), i.effects]));
   const roots = new Map<string, Feature[]>();
   for (const f of input.features) {
     if (f.parent) continue; // sub-features are reached through their parent only
@@ -81,6 +87,7 @@ export function createInMemoryContent(input: InMemoryContentInput): ContentIndex
     getFeature: id => features.get(id),
     featuresOf: (kind, ref) => roots.get(`${kind}:${refKey(ref)}`) ?? [],
     armor: ref => armor.get(refKey(ref)),
+    itemEffects: ref => items.get(refKey(ref)),
     resolveOptions(choice) {
       const o = choice.options;
       if (Array.isArray(o)) return o;

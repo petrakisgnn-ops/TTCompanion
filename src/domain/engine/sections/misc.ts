@@ -10,17 +10,29 @@ export function computeSpeed(ctx: SectionContext): DerivedSheet['speed'] {
   }
   if (!base.has('walk')) base.set('walk', { value: 30, sources: [{ featureInstanceId: 'default', label: 'Default', amount: 30 }] });
 
+  // Heavy armor without the Strength it needs: Speed -10 ft (every mode).
+  const armor = ctx.gear.armor;
+  const tooHeavy = armor?.stats.strength && ctx.scores && ctx.scores.str < armor.stats.strength
+    ? { featureInstanceId: 'armor', label: `${armor.name} (needs Strength ${armor.stats.strength})`, amount: -10 } : undefined;
+
   const out: DerivedSheet['speed'] = {};
   for (const [mode, b] of base) {
     const mods = sumModifiers(ctx, `speed.${mode}`);
-    out[mode] = { value: b.value + mods.total, sources: [...b.sources, ...mods.sources] };
+    out[mode] = {
+      value: b.value + mods.total + (tooHeavy ? -10 : 0),
+      sources: [...b.sources, ...mods.sources, ...(tooHeavy ? [tooHeavy] : [])],
+    };
   }
   return out;
 }
 
 export function computeSenses(ctx: SectionContext): DerivedSheet['senses'] {
   const out: DerivedSheet['senses'] = {};
-  for (const s of ctx.acc.senses) out[s.effect.sense] = Math.max(out[s.effect.sense] ?? 0, s.effect.range);
+  for (const s of ctx.acc.senses) if (!s.effect.orIncrease) out[s.effect.sense] = Math.max(out[s.effect.sense] ?? 0, s.effect.range);
+  for (const s of ctx.acc.senses) {
+    const { sense, range, orIncrease } = s.effect;
+    if (orIncrease) out[sense] = out[sense] ? out[sense] + orIncrease : Math.max(out[sense] ?? 0, range);
+  }
   return out;
 }
 
