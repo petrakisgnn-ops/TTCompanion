@@ -509,3 +509,22 @@ The WoW sourcebook (source `WoW`) counts as official 2024 content, next to XPHB/
   classes with their subclasses and the WoW subclasses under 2024 classes. Public sources are thin
   (paid book); subclasses without an independent source should be marked untested, not checked
   against our own data.
+
+## 12. Character sheet PDF export (2026-12-19)
+
+"PDF" button in the sheet header saves the sheet as `<name>.pdf` (A4, black on white).
+Contents: header and combat strip, abilities/saves, skills, attacks, limited uses, proficiencies
+and defenses, details and notes; features & traits grouped by origin; spellcasting (DC/attack,
+slots, Pact Magic, every spell with level, school, time, range, duration, components and how the
+character has it); inventory with attunement and currency.
+
+- `features/character/export/sheetModel.ts` — pure: derived sheet + record + looked-up items and
+  spells → `SheetModel` (numbers and strings only).
+- `sheetPdfDocument.ts` — pure: `SheetModel` → pdfmake document definition (layout only).
+- `exportSheetPdf.ts` — looks up items/spells, then lazy-loads pdfmake + Roboto (Greek-capable)
+  and downloads. pdfmake (~315 KB gz) and fonts (~470 KB gz) are separate chunks, kept out of the
+  PWA precache and cached on first export (`pdf-export` runtime cache).
+- Shared helpers: `domain/reference/spellFormat.ts` (moved out of SpellDetailPage),
+  `rendering/plainText.ts` (5etools markup → plain text / blocks, no React).
+- Tests: `sheetPdf.realData.test.ts` (acceptance characters → model, document, real PDF render;
+  `PDF_OUT=<dir>` writes the PDFs), `plainText.test.ts`.

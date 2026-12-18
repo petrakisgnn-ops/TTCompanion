@@ -33,12 +33,21 @@ export default defineConfig({
       workbox: {
         // Precache app shell — JS/CSS/HTML only; data files are too large
         globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2}'],
+        // The PDF library and its fonts (~1.7 MB) load only when a sheet is exported: cached on
+        // first use (runtimeCaching below) instead of downloaded with the app.
+        globIgnores: ['**/pdfmake-*.js', '**/vfs_fonts-*.js'],
         // Raise the limit so large JS chunks aren't silently excluded
         maximumFileSizeToCacheInBytes: 10 * 1024 * 1024,
         // SPA: serve index.html for any navigation miss when offline
         navigateFallback: '/index.html',
         navigateFallbackDenylist: [/^\/data\//],
         runtimeCaching: [
+          {
+            // PDF export chunks (hashed names, so never stale) — cached the first time a sheet is exported.
+            urlPattern: /\/assets\/(pdfmake|vfs_fonts)-[\w-]+\.js$/,
+            handler: 'CacheFirst',
+            options: { cacheName: 'pdf-export', cacheableResponse: { statuses: [0, 200] }, expiration: { maxEntries: 4 } },
+          },
           {
             // Reference JSON data — cache on first access, serve from cache thereafter
             urlPattern: /\/data\/.*\.json$/,
@@ -63,5 +72,14 @@ export default defineConfig({
   ],
   resolve: {
     alias: { '@': resolve(__dirname, 'src') },
+  },
+  build: {
+    rolldownOptions: {
+      onwarn(warning, warn) {
+        // pdfmake's prebuilt bundle has /*#__PURE__*/ comments Rolldown can't place: harmless noise.
+        if (warning.code === 'INVALID_ANNOTATION' && warning.id?.includes('pdfmake')) return;
+        warn(warning);
+      },
+    },
   },
 });

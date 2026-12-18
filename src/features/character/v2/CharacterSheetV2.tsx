@@ -18,6 +18,7 @@ import { InventorySection } from './InventorySection';
 import { IdentitySection } from './IdentitySection';
 import { WeaponMastery } from './WeaponMastery';
 import { DeleteCharacterButton } from './DeleteCharacter';
+import { ExportPdfButton } from '../export/ExportPdfButton';
 import { MaxHpAdjustments } from './MaxHpAdjustments';
 import { useActiveCharacter } from '../engine/useActiveCharacter';
 import { openReference } from '../../../stores/referencePopupStore';
@@ -54,6 +55,7 @@ export function CharacterSheetV2({ id: idProp }: { id?: string }) {
         onBack={() => void navigate('/characters')}
         right={<div className="flex items-center gap-1">
           <DeleteCharacterButton record={record} onDeleted={() => void navigate('/characters')} />
+          {ch && <ExportPdfButton ch={ch} />}
           <SmallButton tone="gold" onClick={() => setLevelUp(true)}>Level</SmallButton>
         </div>} />
 

@@ -257,5 +257,6 @@ describe('sweep', () => {
     }
     console.info(`[sweep] ${builds} builds`);
     expect(problems.slice(0, 15).join('\n')).toBe('');
-  });
+    // Thousands of builds: about 5 s on a laptop, more under load.
+  }, 30_000);
 });
