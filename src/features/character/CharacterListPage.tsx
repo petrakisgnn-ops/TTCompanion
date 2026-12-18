@@ -4,7 +4,7 @@ import { useCharacterRecordStore } from '../../stores/characterRecordStore';
 import type { CharacterRecord } from '../../domain/character/record';
 import type { Character } from '../../domain/character/types';
 import { RecordList } from './v2/RecordList';
-import { convertCharacters } from './engine/legacyConversion';
+import { convertCharacters } from './engine/legacyConversionRules';
 
 interface ExportFile { version: 2; records: CharacterRecord[] }
 

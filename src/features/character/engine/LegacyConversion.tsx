@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { convertLegacyDatabase, type ConversionReport } from './legacyConversion';
+import { convertLegacyDatabase, type ConversionReport } from './legacyConversionRules';
 
 /**
  * Renders nothing until it has news: on startup, converts any classic characters to the rules

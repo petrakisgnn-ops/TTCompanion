@@ -1,5 +1,5 @@
 import { openReference } from '../stores/referencePopupStore';
-import { bookSpells } from '../features/character/v2/spellbook';
+import { bookSpells } from '../features/character/v2/spellbookRules';
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { db } from '../data/db';

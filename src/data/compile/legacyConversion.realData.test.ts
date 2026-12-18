@@ -9,7 +9,7 @@ const compiled = { '5.5e': compileContent(raw, '5.5e'), '5e': compileContent(raw
 vi.mock('../db', () => ({ db: {} }));
 vi.mock('../content/loadContent', () => ({ loadEngineContent: (e: '5e' | '5.5e') => Promise.resolve(compiled[e]) }));
 
-const { convertCharacters } = await import('../../features/character/engine/legacyConversion');
+const { convertCharacters } = await import('../../features/character/engine/legacyConversionRules');
 
 /** A minimal classic save, as an old version of the app wrote it (many later fields missing). */
 function oldSave(over: Partial<Character>): Character {

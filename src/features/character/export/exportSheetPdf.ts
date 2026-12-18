@@ -7,7 +7,7 @@ import { db } from '../../../data/db';
 import { refKey, type RefId, type Spell } from '../../../domain/reference/types';
 import type { ActiveCharacter } from '../engine/useActiveCharacter';
 import { resolveItems } from '../useResolvedItems';
-import { bookSpells } from '../v2/spellbook';
+import { bookSpells } from '../v2/spellbookRules';
 import { buildSheetModel, type SheetModel } from './sheetModel';
 import { pdfFileName, sheetDocDefinition } from './sheetPdfDocument';
 

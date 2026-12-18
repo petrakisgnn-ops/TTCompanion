@@ -5,7 +5,7 @@ import type { CharacterRecord } from '../../../domain/character/record';
 import type { CompiledContent } from '../../../data/compile';
 import { useCharacterRecordStore } from '../../../stores/characterRecordStore';
 import { Section } from './ui';
-import { bookSpells } from './spellbook';
+import { bookSpells } from './spellbookRules';
 
 const ORD = ['Cantrips', '1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th', '9th'];
 

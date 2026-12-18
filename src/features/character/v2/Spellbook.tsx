@@ -7,7 +7,7 @@ import { useCharacterRecordStore } from '../../../stores/characterRecordStore';
 import { Sheet } from '../../../ui/Sheet';
 import { openReference } from '../../../stores/referencePopupStore';
 import { Section, SmallButton } from './ui';
-import { bookSpells, classSpellsByLevel, copyCost } from './spellbook';
+import { bookSpells, classSpellsByLevel, copyCost } from './spellbookRules';
 
 const ORD = ['', '1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th', '9th'];
 

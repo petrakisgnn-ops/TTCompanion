@@ -354,7 +354,7 @@ Found along the way (pre-existing, not fixed): the build is served from `/TTComp
 
 ### F3 — classic character system retired
 - **Conversion**: on startup `LegacyConversion` converts every classic character not yet converted
-  (`features/character/engine/legacyConversion.ts`; skips ids already in a record's `migratedFrom`,
+  (`features/character/engine/legacyConversionRules.ts`; skips ids already in a record's `migratedFrom`,
   keeps the original id so links and DM initiative still match) and shows a one-line notice. The
   classic `characters` Dexie table is **left untouched as a backup**, read only by
   `data/legacy/legacyCharacters.ts` (which carries the old save normalization).
